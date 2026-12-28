@@ -153,6 +153,18 @@
   .idx-card-r { text-align: right; }
   .idx-card-r .idx-val { font-size: 16px; font-weight: 800; }
   .idx-card-r .idx-chg { font-size: 11px; font-weight: 700; }
+  .pulse-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: -4px; padding: 0 2px;
+  }
+  .pulse-toolbar-l { font-size: 12px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .src-tag {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px;
+    border: 1px solid transparent; letter-spacing: 0.02em;
+  }
+  .src-live { background: var(--bull-bg); color: var(--bull); border-color: rgba(16,185,129,0.35); }
+  .src-demo { background: var(--warn-bg); color: var(--warn); border-color: rgba(245,158,11,0.35); }
+  .src-load { background: rgba(59,130,246,0.16); color: #93c5fd; border-color: rgba(59,130,246,0.35); }
 
   .panel {
     background: var(--bg-card); border: 1px solid var(--border);
@@ -445,6 +457,13 @@
 
 <main class="container">
   <!-- 3 Major Indices Cross-Market Pulse Strip -->
+  <div class="pulse-toolbar">
+    <div class="pulse-toolbar-l">
+      <span>🌍 三大核心指數實盤脈搏（開啟頁面自動抓取）</span>
+      <span id="pulseStatusText" class="text-muted num" style="font-size:11px;font-weight:500;">初始化連線中...</span>
+    </div>
+    <button id="btnRefreshIndices" class="btn btn-sm btn-primary">🔄 刷新三大指數實盤</button>
+  </div>
   <section class="index-strip" id="indexPulseStrip">
     <!-- Populated by JS -->
   </section>
@@ -765,11 +784,12 @@
       <div class="field" style="margin-bottom:10px;">
         <label>優先連線模式</label>
         <select id="cfgProvider">
-          <option value="auto">自動選擇（有 Key 優先 API → 否則 Yahoo 代理 → 內置 Demo）</option>
-          <option value="twelvedata">Twelve Data API（推薦・無 CORS 限制）</option>
-          <option value="eodhd">EODHD API（支援 .INDX / .HK / .US）</option>
-          <option value="yahoo">Yahoo Finance（免 Key 查詢 ^HSI / ^IXIC / ^DJI / 港美股）</option>
-          <option value="demo">純離線 Demo 模式（內置三大指數 + 6 股或 CSV）</option>
+          <option value="auto">自動實盤（有 Key 優先 API → 免 Key 自動抓 Yahoo / Stooq 實盤 → 斷網才退回 Demo）</option>
+          <option value="yahoo">Yahoo Finance（免 Key 優先查詢 ^HSI / ^IXIC / ^DJI / 港美股）</option>
+          <option value="stooq">Stooq Daily CSV（免 Key 備用實盤源・支援三大指數與港美股）</option>
+          <option value="twelvedata">Twelve Data API（自備 Key・無 CORS 限制）</option>
+          <option value="eodhd">EODHD API（自備 Key・支援 .INDX / .HK / .US）</option>
+          <option value="demo">純離線 Demo 模式（不連網・僅用內置模擬或 CSV）</option>
         </select>
       </div>
       <div class="field" style="margin-bottom:10px;">
@@ -967,7 +987,11 @@
       unit: known ? known.unit : (isIndex ? '點' : ''),
       twelveSymbol: twelveMap[s] || (isHK ? `${s.replace('.HK', '')}:HKEX` : s),
       eodhdSymbol: eodhdMap[s] || (isHK ? s : `${s}.US`),
-      yahooSymbol: s
+      yahooSymbol: s,
+      stooqSymbol: s === '^HSI' ? '^hsi'
+        : (s === '^IXIC' ? '^ndq'
+        : (s === '^DJI' ? '^dji'
+        : (s.endsWith('.HK') ? `${parseInt(s.replace('.HK', ''), 10)}.hk` : `${s.toLowerCase()}.us`)))
     };
   }
 
@@ -1237,41 +1261,174 @@
     return { bars, source: 'EODHD Daily API', mode: 'live', name: meta.name };
   }
 
-  async function fetchYahooProxy(meta) {
-    const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(meta.yahooSymbol)}?range=18mo&interval=1d`;
-    const proxies = [
-      `https://corsproxy.io/?${encodeURIComponent(target)}`,
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`
-    ];
-    let lastErr = null;
-    for (const url of proxies) {
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 7000);
-        const res = await fetch(url, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (!res.ok) continue;
-        const json = await res.json();
-        const r = json && json.chart && json.chart.result && json.chart.result[0];
-        if (!r || !r.timestamp) continue;
-        const q = r.indicators.quote[0];
-        const bars = [];
-        for (let i = 0; i < r.timestamp.length; i++) {
-          const c = q.close[i];
-          if (c == null || !isFinite(c)) continue;
-          bars.push({
-            date: new Date(r.timestamp[i] * 1000).toISOString().slice(0, 10),
-            open: roundPrice(q.open[i] ?? c), high: roundPrice(q.high[i] ?? c),
-            low: roundPrice(q.low[i] ?? c), close: roundPrice(c),
-            volume: Math.round(q.volume[i] || 0)
-          });
-        }
-        if (bars.length >= 30) {
-          return { bars, source: 'Yahoo Finance Daily (EOD)', mode: 'live', name: (r.meta && (r.meta.shortName || r.meta.longName)) || meta.name };
-        }
-      } catch (e) { lastErr = e; }
+  async function fetchTextWithTimeout(url, timeoutMs = 7500) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.text();
+    } finally {
+      clearTimeout(timer);
     }
-    throw lastErr || new Error('Yahoo Finance 代理暫無法連線');
+  }
+
+  function parseYahooPayload(json, meta) {
+    const r = json && json.chart && json.chart.result && json.chart.result[0];
+    if (!r || !Array.isArray(r.timestamp) || !r.indicators || !r.indicators.quote || !r.indicators.quote[0]) {
+      throw new Error('Yahoo 回傳格式異常');
+    }
+    const q = r.indicators.quote[0];
+    const byDate = new Map();
+    for (let i = 0; i < r.timestamp.length; i++) {
+      const c = q.close[i];
+      if (c == null || !isFinite(c) || c <= 0) continue;
+      const d = new Date(r.timestamp[i] * 1000).toISOString().slice(0, 10);
+      const o = (q.open[i] != null && isFinite(q.open[i]) && q.open[i] > 0) ? q.open[i] : c;
+      const h = (q.high[i] != null && isFinite(q.high[i]) && q.high[i] > 0) ? q.high[i] : Math.max(o, c);
+      const l = (q.low[i] != null && isFinite(q.low[i]) && q.low[i] > 0) ? q.low[i] : Math.min(o, c);
+      byDate.set(d, {
+        date: d,
+        open: roundPrice(o),
+        high: roundPrice(Math.max(h, o, c)),
+        low: roundPrice(Math.min(l, o, c)),
+        close: roundPrice(c),
+        volume: Math.round(q.volume[i] || 0)
+      });
+    }
+    const bars = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+    if (bars.length < 30) throw new Error('Yahoo 有效日線不足');
+    return {
+      bars,
+      source: 'Yahoo Finance 實盤日線 (Live EOD)',
+      mode: 'live',
+      name: (KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : ((r.meta && (r.meta.shortName || r.meta.longName)) || meta.name))
+    };
+  }
+
+  async function raceAttempts(tasks) {
+    return new Promise((resolve, reject) => {
+      let remaining = tasks.length;
+      let lastErr = new Error('所有連線通道逾時');
+      if (remaining === 0) return reject(lastErr);
+      let settled = false;
+      tasks.forEach(fn => {
+        Promise.resolve().then(fn).then(res => {
+          if (!settled) { settled = true; resolve(res); }
+        }).catch(err => {
+          lastErr = err;
+          remaining -= 1;
+          if (!settled && remaining === 0) reject(lastErr);
+        });
+      });
+    });
+  }
+
+  async function fetchYahooProxy(meta) {
+    const q1 = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(meta.yahooSymbol)}?range=18mo&interval=1d`;
+    const q2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(meta.yahooSymbol)}?range=18mo&interval=1d`;
+
+    const attempts = [
+      async () => {
+        const txt = await fetchTextWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(q1)}`, 7500);
+        return parseYahooPayload(JSON.parse(txt), meta);
+      },
+      async () => {
+        const txt = await fetchTextWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(q2)}`, 8500);
+        const wrap = JSON.parse(txt);
+        if (!wrap || !wrap.contents) throw new Error('AllOrigins 無回傳內容');
+        return parseYahooPayload(JSON.parse(wrap.contents), meta);
+      },
+      async () => {
+        const txt = await fetchTextWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(q1)}`, 8500);
+        return parseYahooPayload(JSON.parse(txt), meta);
+      },
+      async () => {
+        const txt = await fetchTextWithTimeout(`https://corsproxy.io/?${encodeURIComponent(q2)}`, 8000);
+        return parseYahooPayload(JSON.parse(txt), meta);
+      }
+    ];
+    return await raceAttempts(attempts);
+  }
+
+  async function fetchStooqProxy(meta) {
+    const target = `https://stooq.com/q/d/l/?s=${encodeURIComponent(meta.stooqSymbol)}&i=d`;
+    const parseStooq = txt => {
+      if (!txt || !/date\s*,\s*open/i.test(txt)) throw new Error('Stooq 無有效 CSV 內容');
+      const { bars } = parseCsvText(txt, meta.symbol);
+      const sliced = bars.slice(-360);
+      if (sliced.length < 30) throw new Error('Stooq 數據筆數不足');
+      return {
+        bars: sliced,
+        source: 'Stooq 實盤日線 (Live EOD)',
+        mode: 'live',
+        name: KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : meta.name
+      };
+    };
+    const attempts = [
+      async () => parseStooq(await fetchTextWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(target)}`, 7500)),
+      async () => {
+        const txt = await fetchTextWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(target)}`, 8500);
+        const wrap = JSON.parse(txt);
+        return parseStooq(wrap && wrap.contents ? wrap.contents : '');
+      },
+      async () => parseStooq(await fetchTextWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(target)}`, 8500))
+    ];
+    return await raceAttempts(attempts);
+  }
+
+  async function fetchMarketData(meta, forceRefresh = false) {
+    const p = config.provider;
+    if (!forceRefresh && state.liveCache[meta.symbol]) {
+      const cached = state.liveCache[meta.symbol];
+      if (Date.now() - cached.ts < 10 * 60 * 1000) return cached.result;
+    }
+
+    if (p === 'demo') {
+      return {
+        bars: generateDemoBars(meta.symbol),
+        source: '純離線示範數據 (Demo EOD)',
+        mode: 'demo',
+        name: meta.name
+      };
+    }
+
+    const errors = [];
+    const tryChain = [];
+    if (p === 'twelvedata') {
+      tryChain.push(() => fetchTwelveData(meta));
+    } else if (p === 'eodhd') {
+      tryChain.push(() => fetchEodhd(meta));
+    } else if (p === 'yahoo') {
+      tryChain.push(() => fetchYahooProxy(meta), () => fetchStooqProxy(meta));
+    } else if (p === 'stooq') {
+      tryChain.push(() => fetchStooqProxy(meta), () => fetchYahooProxy(meta));
+    } else {
+      // 'auto': API key first if provided, then live Yahoo -> Stooq for ALL symbols (including ^HSI, ^IXIC, ^DJI)
+      if (config.twelveKey) tryChain.push(() => fetchTwelveData(meta));
+      if (config.eodhdKey) tryChain.push(() => fetchEodhd(meta));
+      tryChain.push(() => fetchYahooProxy(meta), () => fetchStooqProxy(meta));
+    }
+
+    for (const fetcher of tryChain) {
+      try {
+        const res = await fetcher();
+        if (res && res.bars && res.bars.length >= 25) {
+          state.liveCache[meta.symbol] = { result: res, ts: Date.now() };
+          return res;
+        }
+      } catch (err) {
+        errors.push(err && err.message ? err.message : String(err));
+      }
+    }
+
+    return {
+      bars: generateDemoBars(meta.symbol),
+      source: `離線示範備援（線上抓取失敗：${errors[0] || '網絡或代理受限'}）`,
+      mode: 'demo',
+      name: meta.name,
+      failedReason: errors[0] || '線上代理暫不可用'
+    };
   }
 
   function parseCsvText(text, filename) {
@@ -1635,28 +1792,105 @@
     activeReportTab: 'cbbc',
     layers: { sr: true, trendlines: true, swings: false, breakouts: true, candles: true, patterns: true, events: true, atrStop: true },
     isDragging: false, dragStartX: 0, dragStartView: 0,
-    indexCache: {}
+    indexCache: {},
+    indexMetaStatus: { '^HSI': 'loading', '^IXIC': 'loading', '^DJI': 'loading' },
+    liveCache: {}
   };
 
-  function initIndexPulse() {
-    ['^HSI', '^IXIC', '^DJI'].forEach(sym => {
-      const meta = normalizeSymbol(sym);
-      const bars = generateDemoBars(sym);
-      state.indexCache[sym] = analyzeStock(bars, meta);
-    });
+  function syncSpotHsiFromLive(hsiData, mode) {
+    if (mode === 'live' && hsiData && hsiData.last && isFinite(hsiData.last.close) && !reportsData.isVerifiedImport) {
+      reportsData.spotHsi = Math.round(hsiData.last.close);
+      reportsData.asOfDate = hsiData.last.date;
+    }
+  }
+
+  async function fetchThreeIndicesLive(forceRefresh = false) {
+    const syms = ['^HSI', '^IXIC', '^DJI'];
+    const statusEl = document.getElementById('pulseStatusText');
+    syms.forEach(s => { state.indexMetaStatus[s] = 'loading'; });
     renderIndexPulseStrip();
+    if (statusEl) statusEl.textContent = '正在連線同步三大指數最新實盤日線...';
+
+    let liveOkCount = 0;
+    await Promise.all(syms.map(async sym => {
+      const meta = normalizeSymbol(sym);
+      const res = await fetchMarketData(meta, forceRefresh);
+      meta.name = res.name || meta.name;
+      const analyzed = analyzeStock(res.bars, meta);
+      analyzed._mode = res.mode;
+      analyzed._source = res.source;
+      state.indexCache[sym] = analyzed;
+      state.indexMetaStatus[sym] = res.mode;
+      if (res.mode === 'live') liveOkCount += 1;
+
+      if (sym === '^HSI') {
+        syncSpotHsiFromLive(analyzed, res.mode);
+      }
+      if (state.symbol === sym) {
+        state.sourceLabel = res.source;
+        state.mode = res.mode;
+        state.data = analyzed;
+        if (!allEvents[sym]) {
+          allEvents[sym] = getDefaultDemoEvents(sym, res.bars);
+          saveJSON(STORAGE_KEYS.EVENTS, allEvents);
+        }
+        setViewportByTF(state.tfBars);
+        renderAll();
+      } else {
+        renderIndexPulseStrip();
+      }
+    }));
+
+    const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false });
+    if (statusEl) {
+      statusEl.innerHTML = liveOkCount === 3
+        ? `<span class="text-bull">✅ 三大指數已同步最新實盤（${nowStr}）</span>`
+        : (liveOkCount > 0
+          ? `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 實盤，其餘暫用離線備援（${nowStr}）</span>`
+          : `<span class="text-warn">⚠️ 目前未能連上免費實盤代理，已退回 Demo（建議於「設定」填入免費 Twelve Data Key 或匯入 CSV）</span>`);
+    }
+    if (liveOkCount === 3) showToast('✅ 恒指、納指、道指實盤行情已更新');
+    else if (liveOkCount === 0 && config.provider !== 'demo') showToast('線上實盤代理暫受限，已自動退回離線示範數據（可匯入 CSV 或填 API Key）', 4200);
   }
 
   function renderIndexPulseStrip() {
     const html = ['^HSI', '^IXIC', '^DJI'].map(sym => {
+      const meta = normalizeSymbol(sym);
       const d = state.indexCache[sym];
-      if (!d) return '';
+      const st = state.indexMetaStatus[sym] || 'loading';
       const isAct = state.symbol === sym;
+
+      if (!d || st === 'loading') {
+        return `
+          <div class="idx-card ${isAct ? 'active' : ''}" data-idx-sym="${sym}">
+            <div class="idx-card-l">
+              <div class="idx-title">
+                <span class="mkt-dot mkt-idx"></span>${meta.name}
+                <span class="num text-muted" style="font-size:11px;">${sym}</span>
+                <span class="src-tag src-load">抓取實盤中...</span>
+              </div>
+              <div class="idx-sub">正在向 Yahoo Finance / Stooq 取得最新收市日線...</div>
+            </div>
+            <div class="idx-card-r">
+              <div class="idx-val num text-muted">--</div>
+              <div class="idx-chg num text-muted">連線中</div>
+            </div>
+          </div>
+        `;
+      }
+
       const cls = d.chg >= 0 ? 'text-bull' : 'text-bear';
+      const tagHtml = d._mode === 'live'
+        ? `<span class="src-tag src-live">LIVE・${d.last.date}</span>`
+        : `<span class="src-tag src-demo">DEMO 離線</span>`;
       return `
         <div class="idx-card ${isAct ? 'active' : ''}" data-idx-sym="${sym}">
           <div class="idx-card-l">
-            <div class="idx-title"><span class="mkt-dot mkt-idx"></span>${d.meta.name} <span class="num text-muted" style="font-size:11px;">${sym}</span></div>
+            <div class="idx-title">
+              <span class="mkt-dot mkt-idx"></span>${d.meta.name}
+              <span class="num text-muted" style="font-size:11px;">${sym}</span>
+              ${tagHtml}
+            </div>
             <div class="idx-sub">${d.regime.label} ・ RSI ${d.curRsi != null ? d.curRsi.toFixed(1) : '--'} ・ ATR ${d.atrLast.toFixed(0)}</div>
           </div>
           <div class="idx-card-r">
@@ -1673,47 +1907,48 @@
     });
   }
 
-  async function loadTicker(rawInput) {
+  async function loadTicker(rawInput, forceRefresh = false) {
     const meta = normalizeSymbol(rawInput);
     if (!meta) return;
     state.symbol = meta.symbol;
     document.getElementById('tickerInput').value = meta.symbol;
     document.querySelectorAll('.ticker-chip').forEach(b => b.classList.toggle('active', b.dataset.sym === meta.symbol));
 
-    let result = null;
-    const p = config.provider;
-    try {
-      if (p === 'twelvedata' || (p === 'auto' && config.twelveKey)) {
-        showToast(`透過 Twelve Data 載入 ${meta.symbol}...`, 1800);
-        result = await fetchTwelveData(meta);
-      } else if (p === 'eodhd' || (p === 'auto' && config.eodhdKey)) {
-        showToast(`透過 EODHD 載入 ${meta.symbol}...`, 1800);
-        result = await fetchEodhd(meta);
-      } else if (p === 'yahoo' || (p === 'auto' && !KNOWN_ASSETS[meta.symbol])) {
-        showToast(`嘗試連線取得 ${meta.symbol} 線上數據...`, 2000);
-        result = await fetchYahooProxy(meta);
+    // If it's one of the 3 cached indices and not forcing refresh, switch instantaneously
+    if (!forceRefresh && state.indexCache[meta.symbol] && state.indexMetaStatus[meta.symbol] !== 'loading') {
+      const cached = state.indexCache[meta.symbol];
+      state.data = cached;
+      state.mode = cached._mode || 'demo';
+      state.sourceLabel = cached._source || '快取數據';
+      if (!allEvents[meta.symbol]) {
+        allEvents[meta.symbol] = getDefaultDemoEvents(meta.symbol, cached.bars);
+        saveJSON(STORAGE_KEYS.EVENTS, allEvents);
       }
-    } catch (err) {
-      showToast(`線上連線未成功（${err.message}），已切換離線示範數據`, 3200);
+      setViewportByTF(state.tfBars);
+      renderAll();
+      return;
     }
 
-    if (!result) {
-      const bars = generateDemoBars(meta.symbol);
-      result = {
-        bars,
-        source: KNOWN_ASSETS[meta.symbol] ? '內置專業示範數據 (Demo EOD)' : '離線模擬測試數據（請連線 API 或匯入 CSV 取得實盤）',
-        mode: 'demo',
-        name: meta.name
-      };
-    }
+    document.getElementById('dispSymbol').textContent = meta.symbol;
+    document.getElementById('dispName').textContent = meta.name;
+    document.getElementById('dispSource').textContent = '數據來源：正在抓取最新實盤行情...';
 
+    const result = await fetchMarketData(meta, forceRefresh);
     meta.name = result.name || meta.name;
     state.sourceLabel = result.source;
     state.mode = result.mode;
-    state.data = analyzeStock(result.bars, meta);
+    const analyzed = analyzeStock(result.bars, meta);
+    analyzed._mode = result.mode;
+    analyzed._source = result.source;
+    state.data = analyzed;
 
     if (['^HSI', '^IXIC', '^DJI'].includes(meta.symbol)) {
-      state.indexCache[meta.symbol] = state.data;
+      state.indexCache[meta.symbol] = analyzed;
+      state.indexMetaStatus[meta.symbol] = result.mode;
+      if (meta.symbol === '^HSI') syncSpotHsiFromLive(analyzed, result.mode);
+    }
+    if (result.mode === 'demo' && result.failedReason && config.provider !== 'demo') {
+      showToast(`${meta.symbol} 線上連線未成功（${result.failedReason}），已顯示離線示範數據`, 3600);
     }
     if (!allEvents[meta.symbol]) {
       allEvents[meta.symbol] = getDefaultDemoEvents(meta.symbol, result.bars);
@@ -1721,6 +1956,25 @@
     }
     setViewportByTF(state.tfBars);
     renderAll();
+  }
+
+  async function tryLoadRepoDailySnapshot() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const res = await fetch('./daily_snapshot.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const parsed = await res.json();
+      if (!parsed || typeof parsed !== 'object') return;
+      reportsData = {
+        ...DEFAULT_REPORTS, ...parsed,
+        isVerifiedImport: true,
+        cbbc: { ...DEFAULT_REPORTS.cbbc, ...(parsed.cbbc || {}) },
+        options: { ...DEFAULT_REPORTS.options, ...(parsed.options || {}) },
+        terminal: { ...DEFAULT_REPORTS.terminal, ...(parsed.terminal || {}) }
+      };
+      renderReportsHub();
+      showToast('已自動載入同目錄 daily_snapshot.json 最新盤後報告');
+    } catch { /* silent when no daily_snapshot.json exists */ }
   }
 
   function setViewportByTF(tfBars) {
@@ -2749,6 +3003,7 @@
 
   function buildCompactPayload() {
     // Exclude 40-day raw OHLCV, keep key fields + latestOhlcvVolume + 3 reports
+    if (!state.data) return { status: 'loading', message: '行情載入中，請稍候再複製' };
     const d = state.data, o = reportsData.options, sb = getWeightedSouthbound();
     return {
       symbol: d.meta.symbol,
@@ -2789,6 +3044,7 @@
   }
 
   function generateLocalJointReport() {
+    if (!state.data) { showToast('正在載入實盤行情，請稍候 1 秒再生成'); return; }
     const d = state.data, m = d.meta, o = reportsData.options, locked = isStaleLocked();
     const hsi = state.indexCache['^HSI'], ixic = state.indexCache['^IXIC'], dji = state.indexCache['^DJI'];
     const sb = getWeightedSouthbound();
@@ -2829,6 +3085,7 @@
   }
 
   async function generateLiveAI() {
+    if (!state.data) { showToast('正在載入實盤行情，請稍候 1 秒再生成'); return; }
     if (!config.aiKey) { showToast('尚未填寫 AI Key，已生成免費本地聯合報告'); generateLocalJointReport(); return; }
     const payload = buildCompactPayload();
     const prompt = `你是嚴謹的港股／美股量化研究分析師。請根據以下 JSON（含主圖技術指標、港股牛熊證報告、期權 OI 牆報告、HSI 終端 Stale Data 風控閘門），以繁體中文輸出專業聯合分析。嚴禁編造任何未提供數字，不可給買賣指令或回報保證：\n\n${JSON.stringify(payload, null, 2)}`;
@@ -2987,6 +3244,7 @@
   }));
 
   document.getElementById('btnAddEntry').addEventListener('click', () => {
+    if (!state.data) { showToast('行情載入中，請稍候'); return; }
     const date = document.getElementById('entryDate').value, price = parseFloat(document.getElementById('entryPrice').value);
     const qty = Math.max(1, parseInt(document.getElementById('entryQty').value || '1', 10)), note = document.getElementById('entryNote').value.trim();
     if (!date || !isFinite(price) || price <= 0) { showToast('請輸入有效日期與價格'); return; }
@@ -3002,6 +3260,7 @@
   });
 
   document.getElementById('btnAddEvent').addEventListener('click', () => {
+    if (!state.data) { showToast('行情載入中，請稍候'); return; }
     const date = document.getElementById('eventDate').value, title = document.getElementById('eventTitle').value.trim(), type = document.getElementById('eventType').value;
     if (!date || !title) { showToast('請填寫事件日期及標題'); return; }
     const s = state.data.meta.symbol; if (!allEvents[s]) allEvents[s] = [];
@@ -3059,7 +3318,15 @@
       colorScheme: document.getElementById('cfgColorScheme').value
     };
     saveJSON(STORAGE_KEYS.CFG, config); applyColorScheme(); sModal.classList.remove('open');
-    showToast('設定已套用'); loadTicker(state.symbol);
+    state.liveCache = {};
+    showToast('設定已儲存，正在重新抓取實盤數據...');
+    fetchThreeIndicesLive(true).then(() => {
+      if (!['^HSI', '^IXIC', '^DJI'].includes(state.symbol)) loadTicker(state.symbol, true);
+    });
+  });
+
+  document.getElementById('btnRefreshIndices').addEventListener('click', () => {
+    fetchThreeIndicesLive(true);
   });
 
   window.addEventListener('resize', () => {
@@ -3072,10 +3339,13 @@
     if (tab === 'fusion') drawFusionRadar();
   });
 
-  // Bootstrap
+  // Bootstrap: auto-fetch live ^HSI, ^IXIC, ^DJI immediately on load
   applyColorScheme();
-  initIndexPulse();
-  loadTicker('^HSI');
+  document.getElementById('tickerInput').value = '^HSI';
+  document.querySelectorAll('.ticker-chip').forEach(b => b.classList.toggle('active', b.dataset.sym === '^HSI'));
+  renderReportsHub();
+  tryLoadRepoDailySnapshot();
+  fetchThreeIndicesLive(false);
 })();
 </script>
 </body>
