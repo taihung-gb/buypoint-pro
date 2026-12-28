@@ -1,0 +1,52 @@
+name: Auto Fetch HK & US Live Market Data
+
+on:
+  workflow_dispatch:
+    inputs:
+      extra_symbols:
+        description: "額外抓取的港股或美股代號（可留空，多隻用逗號分隔，如 0388.HK,AMD,SPY）"
+        required: false
+        default: ""
+  schedule:
+    # 週一至週五 16:35 HKT (08:35 UTC) — 港股收市後自動更新恒指與港股
+    - cron: "35 8 * * 1-5"
+    # 週一至週五 06:15 HKT 次日 (22:15 UTC) — 美股收市後自動更新納指、道指與美股
+    - cron: "15 22 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-market-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Fetch live EOD data (HSI, IXIC, DJI & HK/US stocks)
+        env:
+          EXTRA_SYMBOLS: ${{ github.event.inputs.extra_symbols || '' }}
+        run: python fetch_market_data.py
+
+      - name: Commit and push updated market_data.json
+        run: |
+          if [ -z "$(git status --porcelain market_data.json)" ]; then
+            echo "No changes in market_data.json — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market_data.json
+          HKT_TIME=$(TZ=Asia/Hong_Kong date +"%Y-%m-%d %H:%M HKT")
+          git commit -m "chore: update live HK/US market data (${HKT_TIME})"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
