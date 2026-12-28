@@ -459,10 +459,13 @@
   <!-- 3 Major Indices Cross-Market Pulse Strip -->
   <div class="pulse-toolbar">
     <div class="pulse-toolbar-l">
-      <span>🌍 三大核心指數實盤脈搏（開啟頁面自動抓取）</span>
-      <span id="pulseStatusText" class="text-muted num" style="font-size:11px;font-weight:500;">初始化連線中...</span>
+      <span>🌍 三大核心指數實盤脈搏</span>
+      <span id="pulseStatusText" class="text-muted num" style="font-size:11px;font-weight:500;">檢查本機快取中...</span>
     </div>
-    <button id="btnRefreshIndices" class="btn btn-sm btn-primary">🔄 刷新三大指數實盤</button>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button id="btnClearCache" class="btn btn-sm" title="清除本機已儲存的行情快取">🗑️ 清空快取</button>
+      <button id="btnRefreshIndices" class="btn btn-sm btn-primary" title="立即向 GitHub 實盤檔或線上接口重新抓取最新數據">🔄 手動更新行情</button>
+    </div>
   </div>
   <section class="index-strip" id="indexPulseStrip">
     <!-- Populated by JS -->
@@ -794,6 +797,14 @@
         </select>
       </div>
       <div class="field" style="margin-bottom:10px;">
+        <label>更新頻率控制（防止重複連線導致限流）</label>
+        <select id="cfgUpdatePolicy">
+          <option value="manual">已更新就不再自動抓・按「🔄 手動更新行情」才更新（推薦）</option>
+          <option value="daily">每日最多自動更新一次（當日已更新則直接讀本機快取）</option>
+          <option value="always">每次開啟網頁都自動重新抓取</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:10px;">
         <label>Twelve Data API Key（選填）</label>
         <input id="cfgTwelveKey" type="password" placeholder="貼上 Twelve Data API Key" />
       </div>
@@ -875,11 +886,13 @@
     ENTRIES: 'buypoint_pro_v2_entries',
     EVENTS: 'buypoint_pro_v2_events',
     REPORTS: 'buypoint_pro_v2_reports',
-    CHECKLIST: 'buypoint_pro_v2_checklist'
+    CHECKLIST: 'buypoint_pro_v2_checklist',
+    MARKET_CACHE: 'buypoint_pro_v2_market_cache'
   };
 
   const DEFAULT_CFG = {
     provider: 'auto',
+    updatePolicy: 'manual',
     twelveKey: '',
     eodhdKey: '',
     aiProvider: 'gemini',
@@ -1387,22 +1400,114 @@
     return await raceAttempts(attempts);
   }
 
+  function getTodayHktDateStr() {
+    const d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function formatHktTimeNow() {
+    const d = new Date(Date.now() + 8 * 3600 * 1000);
+    return d.toISOString().slice(0, 16).replace('T', ' ') + ' HKT';
+  }
+
+  function loadPersistentMarketCache() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.MARKET_CACHE);
+      if (!raw) return { symbols: {}, lastUpdatedHkt: '', lastUpdatedDate: '' };
+      const parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === 'object' && parsed.symbols)
+        ? parsed
+        : { symbols: {}, lastUpdatedHkt: '', lastUpdatedDate: '' };
+    } catch {
+      return { symbols: {}, lastUpdatedHkt: '', lastUpdatedDate: '' };
+    }
+  }
+
+  function savePersistentSymbol(symbol, result) {
+    if (!result || result.mode !== 'live' || !Array.isArray(result.bars) || result.bars.length < 25) return;
+    const cache = loadPersistentMarketCache();
+    const today = getTodayHktDateStr();
+    const nowHkt = formatHktTimeNow();
+    cache.symbols[symbol] = {
+      bars: result.bars,
+      source: result.source,
+      mode: 'live',
+      fromRepo: !!result.fromRepo,
+      name: result.name || symbol,
+      savedDate: today,
+      savedAtHkt: nowHkt,
+      savedTs: Date.now()
+    };
+    cache.lastUpdatedDate = today;
+    cache.lastUpdatedHkt = nowHkt;
+    try {
+      localStorage.setItem(STORAGE_KEYS.MARKET_CACHE, JSON.stringify(cache));
+    } catch {
+      // If quota exceeded, keep 3 core indices + current symbol
+      const keep = ['^HSI', '^IXIC', '^DJI', symbol];
+      const trimmed = { symbols: {}, lastUpdatedDate: today, lastUpdatedHkt: nowHkt };
+      keep.forEach(k => { if (cache.symbols[k]) trimmed.symbols[k] = cache.symbols[k]; });
+      try { localStorage.setItem(STORAGE_KEYS.MARKET_CACHE, JSON.stringify(trimmed)); } catch {}
+    }
+  }
+
+  function getCachedLiveSymbol(symbol, ignorePolicy = false) {
+    const cache = loadPersistentMarketCache();
+    const entry = cache.symbols && cache.symbols[symbol];
+    if (!entry || !Array.isArray(entry.bars) || entry.bars.length < 25) return null;
+    const policy = config.updatePolicy || 'manual';
+    if (!ignorePolicy) {
+      if (policy === 'always') return null;
+      if (policy === 'daily' && entry.savedDate !== getTodayHktDateStr()) return null;
+    }
+    return {
+      bars: entry.bars,
+      source: `${entry.source} [本機快取・${entry.savedAtHkt || entry.savedDate}]`,
+      mode: 'live',
+      fromRepo: !!entry.fromRepo,
+      fromLocalCache: true,
+      savedAtHkt: entry.savedAtHkt || entry.savedDate,
+      name: (KNOWN_ASSETS[symbol] ? KNOWN_ASSETS[symbol].name : entry.name) || symbol
+    };
+  }
+
+  function detectGitHubRawMarketUrl() {
+    try {
+      const host = window.location.hostname || '';
+      if (!host.endsWith('.github.io')) return null;
+      const owner = host.replace('.github.io', '');
+      const segs = (window.location.pathname || '').split('/').filter(Boolean);
+      const repo = segs.length > 0 ? segs[0] : `${owner}.github.io`;
+      return `https://raw.githubusercontent.com/${owner}/${repo}/main/market_data.json`;
+    } catch {
+      return null;
+    }
+  }
+
   async function loadRepoMarketData(forceRefresh = false) {
     if (window.location.protocol === 'file:') return null;
     if (!forceRefresh && state.repoMarketData && state.repoMarketLoadedAt && (Date.now() - state.repoMarketLoadedAt < 5 * 60 * 1000)) {
       return state.repoMarketData;
     }
-    try {
-      const res = await fetch('./market_data.json?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return null;
-      const json = await res.json();
-      if (!json || typeof json !== 'object' || !json.symbols) return null;
-      state.repoMarketData = json;
-      state.repoMarketLoadedAt = Date.now();
-      return json;
-    } catch {
-      return null;
+    const rawUrl = detectGitHubRawMarketUrl();
+    const urls = [];
+    // Prefer raw.githubusercontent.com first when force refreshing (zero Pages rebuild delay!)
+    if (forceRefresh && rawUrl) urls.push(`${rawUrl}?t=${Date.now()}`);
+    urls.push(`./market_data.json?t=${Date.now()}`);
+    if (!forceRefresh && rawUrl) urls.push(`${rawUrl}?t=${Date.now()}`);
+
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (!json || typeof json !== 'object' || !json.symbols) continue;
+        state.repoMarketData = json;
+        state.repoMarketLoadedAt = Date.now();
+        return json;
+      } catch { /* try next */ }
     }
+    return null;
   }
 
   function lookupRepoSymbol(meta) {
@@ -1422,9 +1527,17 @@
 
   async function fetchMarketData(meta, forceRefresh = false) {
     const p = config.provider;
-    if (!forceRefresh && state.liveCache[meta.symbol]) {
-      const cached = state.liveCache[meta.symbol];
-      if (Date.now() - cached.ts < 10 * 60 * 1000) return cached.result;
+
+    // 1. Check persistent localStorage cache first (respects 'manual' & 'daily' update policies)
+    if (!forceRefresh && p !== 'demo') {
+      const persisted = getCachedLiveSymbol(meta.symbol, false);
+      if (persisted) {
+        state.liveCache[meta.symbol] = { result: persisted, ts: Date.now() };
+        return persisted;
+      }
+      if (state.liveCache[meta.symbol] && (Date.now() - state.liveCache[meta.symbol].ts < 10 * 60 * 1000)) {
+        return state.liveCache[meta.symbol].result;
+      }
     }
 
     if (p === 'demo') {
@@ -1436,7 +1549,7 @@
       };
     }
 
-    // Priority 1: Local GitHub Pages ./market_data.json (0ms CORS, zero timeout!)
+    // 2. Priority: GitHub Actions market_data.json (local Pages or raw.githubusercontent.com)
     if (p === 'auto' || p === 'repo') {
       if (forceRefresh || !state.repoMarketData) {
         await loadRepoMarketData(forceRefresh);
@@ -1444,9 +1557,12 @@
       const repoRes = lookupRepoSymbol(meta);
       if (repoRes) {
         state.liveCache[meta.symbol] = { result: repoRes, ts: Date.now() };
+        savePersistentSymbol(meta.symbol, repoRes);
         return repoRes;
       }
       if (p === 'repo') {
+        const staleCache = getCachedLiveSymbol(meta.symbol, true);
+        if (staleCache) return staleCache;
         return {
           bars: generateDemoBars(meta.symbol),
           source: 'market_data.json 暫未收錄此代號（請在 GitHub Actions 執行抓取或切回自動模式）',
@@ -1468,7 +1584,6 @@
     } else if (p === 'stooq') {
       tryChain.push(() => fetchStooqProxy(meta), () => fetchYahooProxy(meta));
     } else {
-      // 'auto' fallback if symbol not in market_data.json: API key -> Yahoo/Stooq proxy
       if (config.twelveKey) tryChain.push(() => fetchTwelveData(meta));
       if (config.eodhdKey) tryChain.push(() => fetchEodhd(meta));
       tryChain.push(() => fetchYahooProxy(meta), () => fetchStooqProxy(meta));
@@ -1479,11 +1594,21 @@
         const res = await fetcher();
         if (res && res.bars && res.bars.length >= 25) {
           state.liveCache[meta.symbol] = { result: res, ts: Date.now() };
+          savePersistentSymbol(meta.symbol, res);
           return res;
         }
       } catch (err) {
         errors.push(err && err.message ? err.message : String(err));
       }
+    }
+
+    // If live refresh failed, fall back to any previous cached real data before Demo!
+    const fallbackCached = getCachedLiveSymbol(meta.symbol, true);
+    if (fallbackCached) {
+      return {
+        ...fallbackCached,
+        source: `${fallbackCached.source}（本次連線失敗・沿用上次實盤）`
+      };
     }
 
     return {
@@ -1873,17 +1998,25 @@
   async function fetchThreeIndicesLive(forceRefresh = false) {
     const syms = ['^HSI', '^IXIC', '^DJI'];
     const statusEl = document.getElementById('pulseStatusText');
-    syms.forEach(s => { state.indexMetaStatus[s] = 'loading'; });
-    renderIndexPulseStrip();
-    if (statusEl) statusEl.textContent = '正在讀取 GitHub 實盤快照 / 線上最新日線...';
 
-    // Load ./market_data.json once first before parallel symbol fetches
-    if (config.provider === 'auto' || config.provider === 'repo') {
-      await loadRepoMarketData(forceRefresh);
+    // Check if all 3 core indices are already cached locally (zero network requests!)
+    const allCached = !forceRefresh && config.provider !== 'demo' && syms.every(s => !!getCachedLiveSymbol(s, false));
+
+    if (!allCached) {
+      syms.forEach(s => { state.indexMetaStatus[s] = 'loading'; });
+      renderIndexPulseStrip();
+      if (statusEl) statusEl.textContent = forceRefresh ? '正在手動重新抓取最新實盤行情...' : '首次載入・正在讀取 GitHub 實盤快照 / 線上最新日線...';
+
+      if (config.provider === 'auto' || config.provider === 'repo') {
+        await loadRepoMarketData(forceRefresh);
+      }
     }
 
     let liveOkCount = 0;
     let fromRepoCount = 0;
+    let fromCacheCount = 0;
+    let latestCacheStamp = '';
+
     await Promise.all(syms.map(async sym => {
       const meta = normalizeSymbol(sym);
       const res = await fetchMarketData(meta, forceRefresh);
@@ -1895,6 +2028,10 @@
       state.indexMetaStatus[sym] = res.mode;
       if (res.mode === 'live') liveOkCount += 1;
       if (res.fromRepo) fromRepoCount += 1;
+      if (res.fromLocalCache) {
+        fromCacheCount += 1;
+        if (res.savedAtHkt) latestCacheStamp = res.savedAtHkt;
+      }
 
       if (sym === '^HSI') {
         syncSpotHsiFromLive(analyzed, res.mode);
@@ -1917,16 +2054,23 @@
     const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false });
     const repoStamp = state.repoMarketData && state.repoMarketData.generatedAtHkt ? state.repoMarketData.generatedAtHkt : nowStr;
     if (statusEl) {
-      statusEl.innerHTML = liveOkCount === 3
-        ? (fromRepoCount === 3
-          ? `<span class="text-bull">✅ 已從 GitHub Actions 實盤檔同步三大指數（更新：${escapeHtml(repoStamp)}・共收錄 ${state.repoMarketData.symbolCount || 19} 標的）</span>`
-          : `<span class="text-bull">✅ 三大指數已同步最新實盤（${nowStr}）</span>`)
-        : (liveOkCount > 0
-          ? `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 實盤，其餘暫用離線備援（${nowStr}）</span>`
-          : `<span class="text-warn">⚠️ 尚未偵測到 market_data.json 且免費代理逾時，已退回 Demo（請於 GitHub Actions 執行一次更新或匯入 CSV）</span>`);
+      if (fromCacheCount === 3) {
+        statusEl.innerHTML = `<span class="text-cyan">📦 已載入本機快取（上次更新：${escapeHtml(latestCacheStamp || '已儲存')}・未發起網絡請求，需要時請按「🔄 手動更新行情」）</span>`;
+      } else if (liveOkCount === 3) {
+        statusEl.innerHTML = fromRepoCount === 3
+          ? `<span class="text-bull">✅ 已同步最新 GitHub 實盤並存入本機快取（${escapeHtml(repoStamp)}・下次開啟免重抓）</span>`
+          : `<span class="text-bull">✅ 三大指數已更新最新實盤並存入本機快取（${nowStr}）</span>`;
+      } else if (liveOkCount > 0) {
+        statusEl.innerHTML = `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 實盤，其餘暫用離線備援（${nowStr}）</span>`;
+      } else {
+        statusEl.innerHTML = `<span class="text-warn">⚠️ 尚未偵測到 market_data.json 且免費代理逾時，已退回 Demo（請按「🔄 手動更新行情」或匯入 CSV）</span>`;
+      }
     }
-    if (liveOkCount === 3) showToast(fromRepoCount === 3 ? '✅ 已載入 GitHub Actions 最新實盤行情' : '✅ 恒指、納指、道指實盤行情已更新');
-    else if (liveOkCount === 0 && config.provider !== 'demo') showToast('線上實盤代理暫受限，已自動退回離線示範數據（可匯入 CSV 或填 API Key）', 4200);
+
+    if (forceRefresh) {
+      if (liveOkCount === 3) showToast('✅ 已完成手動更新並儲存至本機快取');
+      else if (liveOkCount === 0 && config.provider !== 'demo') showToast('手動更新未連上實盤源，已保留備援數據', 3800);
+    }
   }
 
   function renderIndexPulseStrip() {
@@ -3373,6 +3517,7 @@
   const sModal = document.getElementById('settingsModal');
   document.getElementById('btnSettings').addEventListener('click', () => {
     document.getElementById('cfgProvider').value = config.provider;
+    document.getElementById('cfgUpdatePolicy').value = config.updatePolicy || 'manual';
     document.getElementById('cfgTwelveKey').value = config.twelveKey;
     document.getElementById('cfgEodhdKey').value = config.eodhdKey;
     document.getElementById('cfgAiProvider').value = config.aiProvider;
@@ -3386,6 +3531,7 @@
   document.getElementById('btnSaveSettings').addEventListener('click', () => {
     config = {
       provider: document.getElementById('cfgProvider').value,
+      updatePolicy: document.getElementById('cfgUpdatePolicy').value,
       twelveKey: document.getElementById('cfgTwelveKey').value.trim(),
       eodhdKey: document.getElementById('cfgEodhdKey').value.trim(),
       aiProvider: document.getElementById('cfgAiProvider').value,
@@ -3402,7 +3548,22 @@
   });
 
   document.getElementById('btnRefreshIndices').addEventListener('click', () => {
-    fetchThreeIndicesLive(true);
+    state.liveCache = {};
+    fetchThreeIndicesLive(true).then(() => {
+      if (!['^HSI', '^IXIC', '^DJI'].includes(state.symbol)) {
+        loadTicker(state.symbol, true);
+      }
+    });
+  });
+
+  document.getElementById('btnClearCache').addEventListener('click', () => {
+    try { localStorage.removeItem(STORAGE_KEYS.MARKET_CACHE); } catch {}
+    state.liveCache = {};
+    state.repoMarketData = null;
+    state.repoMarketLoadedAt = 0;
+    showToast('已清空本機行情快取，下次按「🔄 手動更新行情」將重新抓取');
+    const statusEl = document.getElementById('pulseStatusText');
+    if (statusEl) statusEl.innerHTML = '<span class="text-warn">快取已清空・請按右側「🔄 手動更新行情」抓取最新實盤</span>';
   });
 
   window.addEventListener('resize', () => {
