@@ -784,7 +784,8 @@
       <div class="field" style="margin-bottom:10px;">
         <label>優先連線模式</label>
         <select id="cfgProvider">
-          <option value="auto">自動實盤（有 Key 優先 API → 免 Key 自動抓 Yahoo / Stooq 實盤 → 斷網才退回 Demo）</option>
+          <option value="auto">自動實盤（優先讀 GitHub Actions 實盤檔 → 自備 API Key → 免費代理 → 斷網退回 Demo）</option>
+          <option value="repo">只讀 GitHub Actions 實盤檔（market_data.json・最快零逾時）</option>
           <option value="yahoo">Yahoo Finance（免 Key 優先查詢 ^HSI / ^IXIC / ^DJI / 港美股）</option>
           <option value="stooq">Stooq Daily CSV（免 Key 備用實盤源・支援三大指數與港美股）</option>
           <option value="twelvedata">Twelve Data API（自備 Key・無 CORS 限制）</option>
@@ -945,9 +946,18 @@
     '9988.HK': { name: '阿里巴巴-W', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 84, vol: 0.025, drift: 0.00045, seed: 9988, avgVol: 48000000 },
     '2800.HK': { name: '盈富基金', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 19.6, vol: 0.013, drift: 0.00035, seed: 2800, avgVol: 320000000 },
     '3690.HK': { name: '美團-W', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 148, vol: 0.029, drift: 0.0004, seed: 3690, avgVol: 31000000 },
+    '1810.HK': { name: '小米集團-W', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 28.5, vol: 0.026, drift: 0.0006, seed: 1810, avgVol: 140000000 },
+    '0005.HK': { name: '滙豐控股', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 74.0, vol: 0.014, drift: 0.0003, seed: 5, avgVol: 16000000 },
+    '0941.HK': { name: '中國移動', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 76.0, vol: 0.012, drift: 0.00025, seed: 941, avgVol: 18000000 },
+    '1299.HK': { name: '友邦保險', market: 'HK', isIndex: false, currency: 'HKD', prefix: 'HK$', unit: '', base: 58.0, vol: 0.019, drift: 0.0002, seed: 1299, avgVol: 25000000 },
     'NVDA':    { name: 'NVIDIA Corp.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 132, vol: 0.032, drift: 0.00075, seed: 101, avgVol: 245000000 },
     'AAPL':    { name: 'Apple Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 292, vol: 0.017, drift: 0.00055, seed: 202, avgVol: 42000000 },
-    'TSLA':    { name: 'Tesla Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 268, vol: 0.038, drift: 0.0006, seed: 303, avgVol: 88000000 }
+    'TSLA':    { name: 'Tesla Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 268, vol: 0.038, drift: 0.0006, seed: 303, avgVol: 88000000 },
+    'MSFT':    { name: 'Microsoft Corp.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 435, vol: 0.016, drift: 0.0004, seed: 404, avgVol: 21000000 },
+    'QQQ':     { name: 'Invesco QQQ Trust', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 510, vol: 0.014, drift: 0.00045, seed: 505, avgVol: 36000000 },
+    'AMZN':    { name: 'Amazon.com Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 220, vol: 0.021, drift: 0.0005, seed: 606, avgVol: 39000000 },
+    'META':    { name: 'Meta Platforms Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 600, vol: 0.023, drift: 0.00055, seed: 707, avgVol: 14000000 },
+    'GOOGL':   { name: 'Alphabet Inc.', market: 'US', isIndex: false, currency: 'USD', prefix: '$', unit: '', base: 192, vol: 0.019, drift: 0.00045, seed: 808, avgVol: 24000000 }
   };
 
   function normalizeSymbol(raw) {
@@ -1377,6 +1387,39 @@
     return await raceAttempts(attempts);
   }
 
+  async function loadRepoMarketData(forceRefresh = false) {
+    if (window.location.protocol === 'file:') return null;
+    if (!forceRefresh && state.repoMarketData && state.repoMarketLoadedAt && (Date.now() - state.repoMarketLoadedAt < 5 * 60 * 1000)) {
+      return state.repoMarketData;
+    }
+    try {
+      const res = await fetch('./market_data.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return null;
+      const json = await res.json();
+      if (!json || typeof json !== 'object' || !json.symbols) return null;
+      state.repoMarketData = json;
+      state.repoMarketLoadedAt = Date.now();
+      return json;
+    } catch {
+      return null;
+    }
+  }
+
+  function lookupRepoSymbol(meta) {
+    const repo = state.repoMarketData;
+    if (!repo || !repo.symbols) return null;
+    const item = repo.symbols[meta.symbol];
+    if (!item || !Array.isArray(item.bars) || item.bars.length < 25) return null;
+    const updatedTag = repo.generatedAtHkt ? `・${repo.generatedAtHkt}` : '';
+    return {
+      bars: item.bars,
+      source: `GitHub Actions 實盤 (${item.source || 'Yahoo Finance'}${updatedTag})`,
+      mode: 'live',
+      fromRepo: true,
+      name: (KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : item.name) || meta.name
+    };
+  }
+
   async function fetchMarketData(meta, forceRefresh = false) {
     const p = config.provider;
     if (!forceRefresh && state.liveCache[meta.symbol]) {
@@ -1393,6 +1436,27 @@
       };
     }
 
+    // Priority 1: Local GitHub Pages ./market_data.json (0ms CORS, zero timeout!)
+    if (p === 'auto' || p === 'repo') {
+      if (forceRefresh || !state.repoMarketData) {
+        await loadRepoMarketData(forceRefresh);
+      }
+      const repoRes = lookupRepoSymbol(meta);
+      if (repoRes) {
+        state.liveCache[meta.symbol] = { result: repoRes, ts: Date.now() };
+        return repoRes;
+      }
+      if (p === 'repo') {
+        return {
+          bars: generateDemoBars(meta.symbol),
+          source: 'market_data.json 暫未收錄此代號（請在 GitHub Actions 執行抓取或切回自動模式）',
+          mode: 'demo',
+          name: meta.name,
+          failedReason: 'market_data.json 未包含此代號'
+        };
+      }
+    }
+
     const errors = [];
     const tryChain = [];
     if (p === 'twelvedata') {
@@ -1404,7 +1468,7 @@
     } else if (p === 'stooq') {
       tryChain.push(() => fetchStooqProxy(meta), () => fetchYahooProxy(meta));
     } else {
-      // 'auto': API key first if provided, then live Yahoo -> Stooq for ALL symbols (including ^HSI, ^IXIC, ^DJI)
+      // 'auto' fallback if symbol not in market_data.json: API key -> Yahoo/Stooq proxy
       if (config.twelveKey) tryChain.push(() => fetchTwelveData(meta));
       if (config.eodhdKey) tryChain.push(() => fetchEodhd(meta));
       tryChain.push(() => fetchYahooProxy(meta), () => fetchStooqProxy(meta));
@@ -1794,7 +1858,9 @@
     isDragging: false, dragStartX: 0, dragStartView: 0,
     indexCache: {},
     indexMetaStatus: { '^HSI': 'loading', '^IXIC': 'loading', '^DJI': 'loading' },
-    liveCache: {}
+    liveCache: {},
+    repoMarketData: null,
+    repoMarketLoadedAt: 0
   };
 
   function syncSpotHsiFromLive(hsiData, mode) {
@@ -1809,9 +1875,15 @@
     const statusEl = document.getElementById('pulseStatusText');
     syms.forEach(s => { state.indexMetaStatus[s] = 'loading'; });
     renderIndexPulseStrip();
-    if (statusEl) statusEl.textContent = '正在連線同步三大指數最新實盤日線...';
+    if (statusEl) statusEl.textContent = '正在讀取 GitHub 實盤快照 / 線上最新日線...';
+
+    // Load ./market_data.json once first before parallel symbol fetches
+    if (config.provider === 'auto' || config.provider === 'repo') {
+      await loadRepoMarketData(forceRefresh);
+    }
 
     let liveOkCount = 0;
+    let fromRepoCount = 0;
     await Promise.all(syms.map(async sym => {
       const meta = normalizeSymbol(sym);
       const res = await fetchMarketData(meta, forceRefresh);
@@ -1822,6 +1894,7 @@
       state.indexCache[sym] = analyzed;
       state.indexMetaStatus[sym] = res.mode;
       if (res.mode === 'live') liveOkCount += 1;
+      if (res.fromRepo) fromRepoCount += 1;
 
       if (sym === '^HSI') {
         syncSpotHsiFromLive(analyzed, res.mode);
@@ -1842,14 +1915,17 @@
     }));
 
     const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false });
+    const repoStamp = state.repoMarketData && state.repoMarketData.generatedAtHkt ? state.repoMarketData.generatedAtHkt : nowStr;
     if (statusEl) {
       statusEl.innerHTML = liveOkCount === 3
-        ? `<span class="text-bull">✅ 三大指數已同步最新實盤（${nowStr}）</span>`
+        ? (fromRepoCount === 3
+          ? `<span class="text-bull">✅ 已從 GitHub Actions 實盤檔同步三大指數（更新：${escapeHtml(repoStamp)}・共收錄 ${state.repoMarketData.symbolCount || 19} 標的）</span>`
+          : `<span class="text-bull">✅ 三大指數已同步最新實盤（${nowStr}）</span>`)
         : (liveOkCount > 0
           ? `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 實盤，其餘暫用離線備援（${nowStr}）</span>`
-          : `<span class="text-warn">⚠️ 目前未能連上免費實盤代理，已退回 Demo（建議於「設定」填入免費 Twelve Data Key 或匯入 CSV）</span>`);
+          : `<span class="text-warn">⚠️ 尚未偵測到 market_data.json 且免費代理逾時，已退回 Demo（請於 GitHub Actions 執行一次更新或匯入 CSV）</span>`);
     }
-    if (liveOkCount === 3) showToast('✅ 恒指、納指、道指實盤行情已更新');
+    if (liveOkCount === 3) showToast(fromRepoCount === 3 ? '✅ 已載入 GitHub Actions 最新實盤行情' : '✅ 恒指、納指、道指實盤行情已更新');
     else if (liveOkCount === 0 && config.provider !== 'demo') showToast('線上實盤代理暫受限，已自動退回離線示範數據（可匯入 CSV 或填 API Key）', 4200);
   }
 
@@ -1869,7 +1945,7 @@
                 <span class="num text-muted" style="font-size:11px;">${sym}</span>
                 <span class="src-tag src-load">抓取實盤中...</span>
               </div>
-              <div class="idx-sub">正在向 Yahoo Finance / Stooq 取得最新收市日線...</div>
+              <div class="idx-sub">正在讀取 GitHub Actions 實盤檔 / 線上最新日線...</div>
             </div>
             <div class="idx-card-r">
               <div class="idx-val num text-muted">--</div>
