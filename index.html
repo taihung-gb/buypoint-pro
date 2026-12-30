@@ -1025,11 +1025,34 @@
     return `${meta ? meta.prefix : ''}${v.toFixed(d)}`;
   }
   function fmtVol(v) {
-    if (!v) return '0';
+    if (v == null || !isFinite(v) || v <= 0) return '--';
     if (v >= 1e8) return (v / 1e8).toFixed(2) + '億';
     if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
     if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
-    return String(v);
+    return String(Math.round(v));
+  }
+  function calcPositiveVolSMA(vols, p = 20) {
+    const out = new Array(vols.length).fill(null);
+    for (let i = 0; i < vols.length; i++) {
+      const start = Math.max(0, i - p + 1);
+      let sum = 0, cnt = 0;
+      for (let j = start; j <= i; j++) {
+        if (vols[j] != null && isFinite(vols[j]) && vols[j] > 0) {
+          sum += vols[j];
+          cnt += 1;
+        }
+      }
+      if (cnt >= Math.min(5, p)) out[i] = sum / cnt;
+    }
+    return out;
+  }
+  function calcVolRatio(vol, smaVal) {
+    if (vol == null || !isFinite(vol) || vol <= 0) return null;
+    if (smaVal == null || !isFinite(smaVal) || smaVal <= 0) return null;
+    return vol / smaVal;
+  }
+  function fmtVolRatio(v, emptyText = '未能核實') {
+    return (v != null && isFinite(v) && v > 0) ? `${v.toFixed(2)}×` : emptyText;
   }
   function roundPrice(v) { return v < 10 ? Math.round(v * 1000) / 1000 : Math.round(v * 100) / 100; }
 
@@ -1157,10 +1180,12 @@
   const DEFAULT_REPORTS = {
     isVerifiedImport: false,
     asOfDate: '2026-12-24',
-    staleMinutes: 4280,
+    updatedAtUtc: null,
     staleLimitMinutes: 1440,
     spotHsi: 23380,
+    spotHsiDate: '2026-12-24',
     cbbc: {
+      asOfDate: '2026-12-24',
       sourceNote: '中銀國際牛熊證街貨結構（示範快照・導入實盤 JSON 即覆蓋）',
       isEventDay: false,
       bullRatioPct: 56.4,
@@ -1181,6 +1206,7 @@
       ]
     },
     options: {
+      asOfDate: '2026-12-24',
       sourceNote: 'HKEX 恒指期權 OI 牆與跨月轉倉（V4.8.3 / V8 口徑示範快照）',
       ivRank: 38.5,
       ivPct: 19.4,
@@ -1212,6 +1238,7 @@
       }
     },
     terminal: {
+      asOfDate: '2026-12-24',
       version: 'HSI Futures Research Terminal V8 / v2',
       regimeSummary: '中性震盪・等待放量突破 23,800 或回測 23,000',
       strategyName: 'PA-Adaptive Hull + PVT + WBB + 2×ATR Stop',
@@ -1814,17 +1841,19 @@
 
     for (let i = start; i < n; i++) {
       const b = bars[i], p = bars[i - 1];
-      const vR = volSma20[i] ? b.volume / volSma20[i] : 1;
-      const volOk = vR >= 1.2, curA = atr[i] || b.close * 0.015;
+      const vR = calcVolRatio(b.volume, volSma20[i]);
+      const volOk = (vR != null && vR >= 1.2), curA = atr[i] || b.close * 0.015;
       for (const lv of levels) {
         const vn = lv.getVal(i), vp = lv.getVal(i - 1);
         if (!isFinite(vn) || vn <= 0) continue;
         if (p.close <= vp && b.close > vn * 1.002) {
           const failed = (i + 2 < n && bars[i + 2].close < vn * 0.995);
-          events.push({ idx: i, date: b.date, code: failed ? 'FB' : 'BO', direction: failed ? 'bear' : 'bull', title: failed ? `假突破 ${lv.label}` : `向上突破 ${lv.label}`, level: roundPrice(vn), volRatio: vR, status: failed ? '假突破失效' : (volOk ? '放量確認' : '縮量待確認') });
+          const boStatus = failed ? '假突破失效' : (vR == null ? '已突破（缺量能數據）' : (volOk ? '放量確認' : '縮量待確認'));
+          events.push({ idx: i, date: b.date, code: failed ? 'FB' : 'BO', direction: failed ? 'bear' : 'bull', title: failed ? `假突破 ${lv.label}` : `向上突破 ${lv.label}`, level: roundPrice(vn), volRatio: vR, status: boStatus });
         } else if (p.close >= vp && b.close < vn * 0.998) {
           const failed = (i + 2 < n && bars[i + 2].close > vn * 1.005);
-          events.push({ idx: i, date: b.date, code: failed ? 'FB' : 'BD', direction: failed ? 'bull' : 'bear', title: failed ? `假跌破 ${lv.label}` : `向下跌破 ${lv.label}`, level: roundPrice(vn), volRatio: vR, status: failed ? '假跌破收回' : (volOk ? '放量確認' : '已確認') });
+          const bdStatus = failed ? '假跌破收回' : (vR == null ? '已跌破（缺量能數據）' : (volOk ? '放量確認' : '已確認'));
+          events.push({ idx: i, date: b.date, code: failed ? 'FB' : 'BD', direction: failed ? 'bull' : 'bear', title: failed ? `假跌破 ${lv.label}` : `向下跌破 ${lv.label}`, level: roundPrice(vn), volRatio: vR, status: bdStatus });
         } else if (Math.abs(b.low - vn) <= curA * 0.25 && b.close > vn && p.close > vp) {
           events.push({ idx: i, date: b.date, code: 'RT', direction: 'bull', title: `回測支持 ${lv.label}`, level: roundPrice(vn), volRatio: vR, status: '回測守穩' });
         }
@@ -1887,7 +1916,7 @@
 
   function analyzeStock(bars, meta) {
     const closes = bars.map(b => b.close), vols = bars.map(b => b.volume), n = bars.length;
-    const sma20 = calcSMA(closes, 20), sma50 = calcSMA(closes, 50), volSma20 = calcSMA(vols, 20);
+    const sma20 = calcSMA(closes, 20), sma50 = calcSMA(closes, 50), volSma20 = calcPositiveVolSMA(vols, 20);
     const rsi14 = calcWilderRSI(closes, 14), macdObj = calcMACD(closes, 12, 26, 9);
     const atr14 = calcATR(bars, 14), adx14 = calcADX(bars, 14);
 
@@ -1912,7 +1941,7 @@
     const chg = last.close - prev.close, chgPct = prev.close ? (chg / prev.close) * 100 : 0;
     const s20 = sma20[n - 1], s50 = sma50[n - 1];
     const s20Delta5 = (s20 != null && sma20[Math.max(0, n - 6)] != null) ? (s20 - sma20[Math.max(0, n - 6)]) : 0;
-    const volRatio = (volSma20[n - 1] > 0) ? (last.volume / volSma20[n - 1]) : 1;
+    const volRatio = calcVolRatio(last.volume, volSma20[n - 1]);
 
     let regime = { code: 'CHOP', label: '橫行整固 / 方向不明', badge: 'pill-neutral', trendTag: '中性' };
     if (s20 != null && s50 != null) {
@@ -1942,8 +1971,12 @@
       else if (curRsi >= 50) bullFactors.push(`RSI ${curRsi.toFixed(1)} ≥ 50 偏強`);
       else bearFactors.push(`RSI ${curRsi.toFixed(1)} < 50 偏弱`);
     }
-    if (chgPct > 0.5 && volRatio < 0.85) { bearFactors.push(`縮量上漲（量比 ${volRatio.toFixed(2)}×）`); riskNotes.push(`縮量反彈（量比 ${volRatio.toFixed(2)}×），續航力待驗證`); }
-    else if (chgPct > 0.8 && volRatio >= 1.25) bullFactors.push(`放量上行（量比 ${volRatio.toFixed(2)}×）`);
+    if (volRatio != null) {
+      if (chgPct > 0.5 && volRatio < 0.85) { bearFactors.push(`縮量上漲（量比 ${volRatio.toFixed(2)}×）`); riskNotes.push(`縮量反彈（量比 ${volRatio.toFixed(2)}×），續航力待驗證`); }
+      else if (chgPct > 0.8 && volRatio >= 1.25) bullFactors.push(`放量上行（量比 ${volRatio.toFixed(2)}×）`);
+    } else {
+      riskNotes.push('最新交易日缺少有效成交量，20日量比未能核實（不作縮量或放量判定）');
+    }
 
     const nearR = sr.resistances[0], nearS = sr.supports[0];
     if (nearR && Math.abs(nearR.distAtr) < 1.0) riskNotes.push(`收市距上方阻力 ${nearR.price} 不足 1×ATR`);
@@ -1985,13 +2018,15 @@
     indexMetaStatus: { '^HSI': 'loading', '^IXIC': 'loading', '^DJI': 'loading' },
     liveCache: {},
     repoMarketData: null,
-    repoMarketLoadedAt: 0
+    repoMarketLoadedAt: 0,
+    staleTestOverride: null // null = auto-computed | 'force_open' | 'force_locked'
   };
 
   function syncSpotHsiFromLive(hsiData, mode) {
     if (mode === 'live' && hsiData && hsiData.last && isFinite(hsiData.last.close) && !reportsData.isVerifiedImport) {
       reportsData.spotHsi = Math.round(hsiData.last.close);
-      reportsData.asOfDate = hsiData.last.date;
+      reportsData.spotHsiDate = hsiData.last.date;
+      // Do NOT overwrite reportsData.asOfDate or sub-report dates!
     }
   }
 
@@ -2494,9 +2529,84 @@
     // STRICT DATA-HYGIENE RULE: cap magnet rate at 90.0% max!
     return Math.min(90.0, Number(reportsData.cbbc.rawMagnetRatePct || 0));
   }
-  function isStaleLocked() {
-    return Number(reportsData.staleMinutes) > Number(reportsData.staleLimitMinutes);
+  function getSubReportDate(key) {
+    return (reportsData[key] && reportsData[key].asOfDate) || reportsData.asOfDate || '未能核實';
   }
+
+  function parseAsOfToMs(val) {
+    if (!val || typeof val !== 'string') return null;
+    const s = val.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+      const ms = Date.parse(`${s}T16:30:00+08:00`);
+      return isFinite(ms) ? ms : null;
+    }
+    const ms = Date.parse(s);
+    return isFinite(ms) ? ms : null;
+  }
+
+  function computeStaleInfo() {
+    const limit = Number(reportsData.staleLimitMinutes || 1440);
+    const cbbcDate = getSubReportDate('cbbc');
+    const optDate = getSubReportDate('options');
+    const termDate = getSubReportDate('terminal');
+
+    // Use exact timestamp if supplied in imported snapshot, otherwise derive from oldest sub-report date (HKEX 16:30 HKT close)
+    const candidates = [
+      { label: '牛熊證報告', raw: (reportsData.cbbc && reportsData.cbbc.updatedAtUtc) || cbbcDate, date: cbbcDate },
+      { label: '期權報告', raw: (reportsData.options && reportsData.options.updatedAtUtc) || optDate, date: optDate },
+      { label: 'HSI終端報告', raw: (reportsData.terminal && reportsData.terminal.updatedAtUtc) || reportsData.updatedAtUtc || termDate, date: termDate }
+    ];
+
+    let oldestMs = null;
+    let oldestItem = candidates[2];
+    let missingAny = false;
+    for (const item of candidates) {
+      const ms = parseAsOfToMs(item.raw);
+      if (ms == null) {
+        missingAny = true;
+      } else if (oldestMs == null || ms < oldestMs) {
+        oldestMs = ms;
+        oldestItem = item;
+      }
+    }
+
+    const computedMinutes = oldestMs != null ? Math.max(0, Math.round((Date.now() - oldestMs) / 60000)) : null;
+    const autoLocked = missingAny || computedMinutes == null || computedMinutes > limit;
+
+    let locked = autoLocked;
+    let modeLabel = '自動計算';
+    if (state.staleTestOverride === 'force_open') {
+      locked = false;
+      modeLabel = '手動測試放行（原自動計算為' + (autoLocked ? '鎖定' : '放行') + '）';
+    } else if (state.staleTestOverride === 'force_locked') {
+      locked = true;
+      modeLabel = '手動測試鎖定';
+    }
+
+    const mainDate = state.data && state.data.last ? state.data.last.date : null;
+    const dateMismatch = Boolean(mainDate && (cbbcDate !== mainDate || optDate !== mainDate || termDate !== mainDate));
+
+    return {
+      minutes: computedMinutes,
+      limit,
+      locked,
+      autoLocked,
+      modeLabel,
+      isOverride: state.staleTestOverride !== null,
+      oldestLabel: oldestItem.label,
+      oldestDate: oldestItem.date,
+      cbbcDate,
+      optDate,
+      termDate,
+      mainDate,
+      dateMismatch
+    };
+  }
+
+  function isStaleLocked() {
+    return computeStaleInfo().locked;
+  }
+
   function getWeightedSouthbound() {
     // STRICT RULE: non-ETF 100% + ETF 20% as primary score, raw total alongside
     const ne = Number(reportsData.cbbc.southboundNonEtfBn || 0);
@@ -2505,10 +2615,14 @@
   }
 
   function renderReportsHub() {
-    // Status badge
+    const stale = computeStaleInfo();
+    const tagTxt = reportsData.isVerifiedImport ? '實盤導入' : '示範快照';
+    const mismatchHtml = stale.dateMismatch
+      ? ` <span class="text-warn">｜⚠️ 與主圖最新日期 (${escapeHtml(stale.mainDate)}) 不一致</span>`
+      : '';
     document.getElementById('reportsDataBadge').innerHTML = reportsData.isVerifiedImport
-      ? `目前報告數據狀態：<strong class="text-bull">已導入用戶自訂報告快照（日期：${escapeHtml(reportsData.asOfDate)}）</strong>`
-      : `目前報告數據狀態：<strong class="text-warn">內置結構化示範快照（${escapeHtml(reportsData.asOfDate)} 基準・請按「📥 導入報告 JSON」貼入你的最新實盤快照）</strong>`;
+      ? `子報告日期（<strong class="text-bull">${tagTxt}</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`
+      : `子報告日期（<strong class="text-warn">${tagTxt}・請按「📥 導入報告 JSON」貼入實盤</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`;
 
     renderCbbcTab();
     renderOptionsTab();
@@ -2551,11 +2665,14 @@
       </div>
     `;
 
-    document.getElementById('cbbcAuditTag').textContent = c.isEventDay ? '事件日標註（不乘 0.5）' : '標準風控口徑';
+    const cbbcDate = getSubReportDate('cbbc');
+    const spotDate = reportsData.spotHsiDate || (state.indexCache['^HSI'] && state.indexCache['^HSI'].last ? state.indexCache['^HSI'].last.date : '未能核實');
+    document.getElementById('cbbcAuditTag').textContent = `📅 ${cbbcDate}・${c.isEventDay ? '事件日標註' : '標準口徑'}`;
     document.getElementById('cbbcAuditDetail').innerHTML = `
       <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">牛熊證報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(cbbcDate)}（${reportsData.isVerifiedImport ? '實盤導入' : '示範快照'}）</span></div>
         <div class="kv-row"><span class="kv-k">數據來源與屬性</span><span class="kv-v text-muted">${escapeHtml(c.sourceNote)}</span></div>
-        <div class="kv-row"><span class="kv-k">恒指現貨參考</span><span class="kv-v num text-cyan">${spot.toLocaleString()} 點</span></div>
+        <div class="kv-row"><span class="kv-k">恒指現貨參考</span><span class="kv-v num text-cyan">${spot.toLocaleString()} 點（日期：${escapeHtml(spotDate)}）</span></div>
         <div class="kv-row"><span class="kv-k">南向主分口徑 (非ETF 100% + ETF 20%)</span><span class="kv-v num text-bull">+${sb.primaryWeighted.toFixed(2)} 億港元</span></div>
         <div class="kv-row"><span class="kv-k">南向原始總額並列對照</span><span class="kv-v num">+${sb.rawTotal.toFixed(2)} 億 (非ETF ${sb.nonEtf.toFixed(2)} / ETF ${sb.etf.toFixed(2)})</span></div>
         <div class="kv-row"><span class="kv-k">事件日處理規則</span><span class="kv-v ${c.isEventDay ? 'text-warn' : 'text-muted'}">${c.isEventDay ? '已標註重大事件日（權重不疊加乘 0.5）' : '常規交易日'}</span></div>
@@ -2634,7 +2751,8 @@
     const spot = Number(reportsData.spotHsi || 23380);
     const dirUnclear = o.futuresOiDirection === 'UNCLEAR';
 
-    document.getElementById('optRangePill').textContent = `95% CI: ${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}`;
+    const optDate = getSubReportDate('options');
+    document.getElementById('optRangePill').textContent = `📅 ${optDate}｜95% CI: ${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}`;
     document.getElementById('optOiDirPill').textContent = dirUnclear ? 'OI 方向未明・拒給方向分' : `OI 方向：${o.futuresOiDirection}`;
     document.getElementById('optOiDirPill').className = `pill ${dirUnclear ? 'pill-warn' : 'pill-bull'}`;
 
@@ -2666,6 +2784,7 @@
 
     document.getElementById('optStrategyPanel').innerHTML = `
       <div class="kv-list">
+        <div class="kv-row"><span class="kv-k">期權 OI 報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(optDate)}（${reportsData.isVerifiedImport ? '實盤導入' : '示範快照'}）</span></div>
         <div class="kv-row"><span class="kv-k">95% 置信目標區間</span><span class="kv-v num text-cyan">${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}（現貨 ${spot.toLocaleString()}）</span></div>
         <div class="kv-row"><span class="kv-k">期貨 OI 方向規則</span><span class="kv-v ${dirUnclear ? 'text-warn' : 'text-bull'}">${dirUnclear ? '方向未明 → 嚴格拒給方向性分數' : o.futuresOiDirection}</span></div>
         <div class="kv-row"><span class="kv-k">大戶異動 (UOA)</span><span class="kv-v" style="font-weight:500;color:#cbd5e1;">${escapeHtml(o.uoaAlert)}</span></div>
@@ -2783,13 +2902,15 @@
 
   function renderTerminalTab() {
     const t = reportsData.terminal;
-    const locked = isStaleLocked();
+    const stale = computeStaleInfo();
+    const locked = stale.locked;
+    const minTxt = stale.minutes != null ? `${stale.minutes.toLocaleString()} 分鐘` : '未能核實（缺日期）';
 
     const banner = document.getElementById('staleGateBanner');
     banner.className = `gate-banner ${locked ? 'gate-locked' : 'gate-open'}`;
     banner.innerHTML = locked
-      ? `<div><strong>⛔ STALE DATA 硬性風控閘門已觸發：</strong>當前數據延遲 <strong>${Number(reportsData.staleMinutes).toLocaleString()} 分鐘</strong>（超過上限 ${reportsData.staleLimitMinutes} 分鐘）→ 系統強制鎖定建議倉位為 <strong>0 張</strong>，禁止開倉。</div><span class="pill pill-bear">倉位鎖定：0 張</span>`
-      : `<div><strong>✅ 數據時效通過審計：</strong>數據延遲 ${reportsData.staleMinutes} 分鐘（在 ${reportsData.staleLimitMinutes} 分鐘門檻內），可進行 ATR 風險倉位研究試算（仍嚴禁自動落盤）。</div><span class="pill pill-bull">風控閘門：放行研究</span>`;
+      ? `<div><strong>⛔ STALE DATA 硬性風控閘門已觸發（${escapeHtml(stale.modeLabel)}）：</strong>依最舊子報告（${escapeHtml(stale.oldestLabel)}・日期 <strong>${escapeHtml(stale.oldestDate)}</strong>）計算，距今延遲 <strong>${minTxt}</strong>（上限 ${stale.limit.toLocaleString()} 分鐘）→ 系統強制鎖定核准倉位為 <strong>0 張</strong>。</div><span class="pill pill-bear">倉位鎖定：0 張</span>`
+      : `<div><strong>✅ 數據時效通過審計（${escapeHtml(stale.modeLabel)}）：</strong>子報告日期 <strong>${escapeHtml(stale.termDate)}</strong>，距今延遲 <strong>${minTxt}</strong>（上限 ${stale.limit.toLocaleString()} 分鐘），可作 ATR 風險研究試算（嚴禁自動落盤）。</div><span class="pill pill-bull">風控閘門：放行研究</span>`;
 
     document.getElementById('termKpis').innerHTML = `
       <div class="kpi-box">
@@ -2923,19 +3044,22 @@
   }
 
   function renderFusionTab() {
-    const locked = isStaleLocked();
+    const stale = computeStaleInfo();
+    const locked = stale.locked;
     const cappedMag = getCappedMagnetRate();
     const o = reportsData.options;
     const sb = getWeightedSouthbound();
     const curD = state.data;
+    const staleMinTxt = stale.minutes != null ? `${stale.minutes.toLocaleString()}分` : '未能核實';
 
     document.getElementById('fusionSummaryContent').innerHTML = `
       <div class="kv-list">
-        <div class="kv-row"><span class="kv-k">當前檢視標的狀態</span><span class="kv-v text-cyan">${curD ? `${curD.meta.symbol} (${curD.regime.label})` : '--'}</span></div>
-        <div class="kv-row"><span class="kv-k">1. 牛熊證報告重點</span><span class="kv-v">牛熊比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}% ・ 磁吸率 ${cappedMag.toFixed(1)}% (封頂)</span></div>
-        <div class="kv-row"><span class="kv-k">2. 期權 OI 牆重點</span><span class="kv-v">95% CI ${o.ci95Low}~${o.ci95High} ・ IV Rank ${o.ivRank}% ・ ${o.futuresOiDirection === 'UNCLEAR' ? '方向未明不給分' : o.futuresOiDirection}</span></div>
-        <div class="kv-row"><span class="kv-k">3. HSI 終端風控閘門</span><span class="kv-v ${locked ? 'text-bear' : 'text-bull'}">${locked ? `Stale Data 攔截 (${reportsData.staleMinutes}分) → 倉位強制 0 張` : '時效合規・允許研究試算'}</span></div>
+        <div class="kv-row"><span class="kv-k">主圖行情日期與狀態</span><span class="kv-v text-cyan">${curD ? `${curD.meta.symbol} [${curD.last.date}]・${curD.regime.label}` : '--'}</span></div>
+        <div class="kv-row"><span class="kv-k">1. 牛熊證報告 [${escapeHtml(stale.cbbcDate)}]</span><span class="kv-v">牛熊比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}% ・ 磁吸率 ${cappedMag.toFixed(1)}% (封頂)</span></div>
+        <div class="kv-row"><span class="kv-k">2. 期權 OI 牆 [${escapeHtml(stale.optDate)}]</span><span class="kv-v">95% CI ${o.ci95Low}~${o.ci95High} ・ IV Rank ${o.ivRank}% ・ ${o.futuresOiDirection === 'UNCLEAR' ? '方向未明不給分' : o.futuresOiDirection}</span></div>
+        <div class="kv-row"><span class="kv-k">3. HSI 終端閘門 [${escapeHtml(stale.termDate)}]</span><span class="kv-v ${locked ? 'text-bear' : 'text-bull'}">${locked ? `Stale Data 自動攔截 (${staleMinTxt}) → 倉位強制 0 張` : `時效合規 (${staleMinTxt})・允許研究試算`}</span></div>
         <div class="kv-row"><span class="kv-k">南向分解主分對照</span><span class="kv-v num">+${sb.primaryWeighted.toFixed(2)} 億 (加權) / +${sb.rawTotal.toFixed(2)} 億 (原始)</span></div>
+        ${stale.dateMismatch ? `<div class="kv-row"><span class="kv-k text-warn">⚠️ 日期一致性警告</span><span class="kv-v text-warn">主圖 (${escapeHtml(stale.mainDate)}) 與子報告 (${escapeHtml(stale.oldestDate)}) 日期不同，嚴禁混算</span></div>` : ''}
       </div>
       <div class="card-footnote" style="margin-top:12px;">
         <strong>聯合解讀紀律：</strong>三大報告並非單純相加得分，而是「<strong>門檻閘門制</strong>」——① 終端 Stale Data 紅燈擁有最高否決權（鎖定 0 張）；② 期貨 OI 方向未明時不輸出方向高分；③ 僅在主圖趨勢確認（非單純縮量反彈）、牛熊重貨區與期權 OI 牆共振時，才具備高盈虧比觀察價值。
@@ -3031,7 +3155,7 @@
     const notes = [];
     candlePatterns.filter(c => c.idx === idx).forEach(c => notes.push(`<strong>[C] ${c.name}</strong>：${c.note}`));
     chartPatterns.filter(p => p.endIdx === idx).forEach(p => notes.push(`<strong>[${p.code}] ${p.name}</strong>：${p.note}`));
-    breakouts.filter(bo => bo.idx === idx).forEach(bo => notes.push(`<strong>[${bo.code}] ${bo.title}</strong>（量比 ${bo.volRatio.toFixed(2)}×・${bo.status}）`));
+    breakouts.filter(bo => bo.idx === idx).forEach(bo => notes.push(`<strong>[${bo.code}] ${bo.title}</strong>（量比 ${fmtVolRatio(bo.volRatio)}・${bo.status}）`));
     (allEvents[meta.symbol] || []).filter(e => findClosestBarIdx(bars, e.date) === idx).forEach(e => notes.push(`<strong>[E] ${escapeHtml(e.title)}</strong>`));
     const banner = document.getElementById('inspectorBanner');
     banner.innerHTML = notes.length
@@ -3061,7 +3185,9 @@
     document.getElementById('dispSource').textContent = `數據來源：${state.sourceLabel}`;
     document.getElementById('dispDate').textContent = d.last.date;
     document.getElementById('dispAtr').textContent = `${fmtVal(d.atrLast, m)} (${((d.atrLast / d.last.close) * 100).toFixed(2)}%)`;
-    document.getElementById('dispVolRatio').textContent = `${d.volRatio.toFixed(2)}×`;
+    const vrEl = document.getElementById('dispVolRatio');
+    vrEl.textContent = fmtVolRatio(d.volRatio, '未能核實');
+    vrEl.style.color = d.volRatio != null ? 'var(--text-secondary)' : 'var(--warn)';
 
     const mb = document.getElementById('modeBadge');
     if (state.mode === 'live') { mb.textContent = 'LIVE 線上數據'; mb.className = 'mode-badge mode-live'; }
@@ -3098,7 +3224,7 @@
   function calcEventMetrics(ev) {
     const { bars, volSma20 } = state.data, idx = findClosestBarIdx(bars, ev.date), b = bars[idx], p = bars[Math.max(0, idx - 1)];
     const dayRet = p.close ? ((b.close - p.close) / p.close) * 100 : 0;
-    const volR = volSma20[idx] ? b.volume / volSma20[idx] : 1;
+    const volR = calcVolRatio(b.volume, volSma20[idx]);
     const ret5 = idx + 5 < bars.length ? ((bars[idx + 5].close - b.close) / b.close) * 100 : null;
     const ret10 = idx + 10 < bars.length ? ((bars[idx + 10].close - b.close) / b.close) * 100 : null;
     return { idx, bar: b, dayRet, volR, ret5, ret10 };
@@ -3117,7 +3243,7 @@
         const m = calcEventMetrics(ev), cls = m.dayRet >= 0 ? 'text-bull' : 'text-bear';
         const r5 = m.ret5 != null ? `${m.ret5 >= 0 ? '+' : ''}${m.ret5.toFixed(1)}%` : '--';
         const r10 = m.ret10 != null ? `${m.ret10 >= 0 ? '+' : ''}${m.ret10.toFixed(1)}%` : '--';
-        return `<tr><td class="num">${ev.date}</td><td><span class="pill pill-blue" style="margin-right:4px;">${escapeHtml(ev.type)}</span>${escapeHtml(ev.title)}</td><td class="num ${cls}">${m.dayRet >= 0 ? '+' : ''}${m.dayRet.toFixed(2)}%</td><td class="num">${m.volR.toFixed(2)}×</td><td class="num">${r5} / ${r10}</td><td style="text-align:right;"><button class="btn btn-sm" onclick="window.__delEvent('${ev.id}')">刪除</button></td></tr>`;
+        return `<tr><td class="num">${ev.date}</td><td><span class="pill pill-blue" style="margin-right:4px;">${escapeHtml(ev.type)}</span>${escapeHtml(ev.title)}</td><td class="num ${cls}">${m.dayRet >= 0 ? '+' : ''}${m.dayRet.toFixed(2)}%</td><td class="num">${fmtVolRatio(m.volR, '--')}</td><td class="num">${r5} / ${r10}</td><td style="text-align:right;"><button class="btn btn-sm" onclick="window.__delEvent('${ev.id}')">刪除</button></td></tr>`;
       }).join('')
     }</tbody></table></div>`;
 
@@ -3130,7 +3256,7 @@
       <div class="compare-metrics">
         <div class="metric-mini"><div class="lbl">區間變化</div><div class="val num ${diff >= 0 ? 'text-bull' : 'text-bear'}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%</div></div>
         <div class="metric-mini"><div class="lbl">相隔交易日</div><div class="val num">${Math.abs(mb.idx - ma.idx)} 日</div></div>
-        <div class="metric-mini"><div class="lbl">事件量比</div><div class="val num">${ma.volR.toFixed(2)}× → ${mb.volR.toFixed(2)}×</div></div>
+        <div class="metric-mini"><div class="lbl">事件量比</div><div class="val num">${fmtVolRatio(ma.volR, '--')} → ${fmtVolRatio(mb.volR, '--')}</div></div>
       </div>
     `;
   }
@@ -3225,6 +3351,7 @@
     // Exclude 40-day raw OHLCV, keep key fields + latestOhlcvVolume + 3 reports
     if (!state.data) return { status: 'loading', message: '行情載入中，請稍候再複製' };
     const d = state.data, o = reportsData.options, sb = getWeightedSouthbound();
+    const stale = computeStaleInfo();
     return {
       symbol: d.meta.symbol,
       name: d.meta.name,
@@ -3232,15 +3359,17 @@
       latestDate: d.last.date,
       close: d.last.close,
       dailyChangePct: Number(d.chgPct.toFixed(2)),
-      latestOhlcvVolume: d.last.volume,
-      volRatio20d: Number(d.volRatio.toFixed(2)),
+      latestOhlcvVolume: (d.last.volume > 0 ? d.last.volume : null),
+      volRatio20d: (d.volRatio != null ? Number(d.volRatio.toFixed(2)) : null),
       regime: d.regime.label,
       sma20: d.s20 ? Number(d.s20.toFixed(2)) : null,
       sma50: d.s50 ? Number(d.s50.toFixed(2)) : null,
       rsi14: d.curRsi ? Number(d.curRsi.toFixed(2)) : null,
       atr14: Number(d.atrLast.toFixed(2)),
       reportsVerified: reportsData.isVerifiedImport,
+      dateMismatchWarning: stale.dateMismatch,
       cbbcReport: {
+        asOfDate: stale.cbbcDate,
         bullBearRatio: `${reportsData.cbbc.bullRatioPct}% / ${reportsData.cbbc.bearRatioPct}%`,
         magnetRateCappedPct: getCappedMagnetRate(),
         southboundPrimaryWeightedBn: Number(sb.primaryWeighted.toFixed(2)),
@@ -3248,15 +3377,20 @@
         isEventDay: reportsData.cbbc.isEventDay
       },
       optionsReport: {
+        asOfDate: stale.optDate,
         ivRank: o.ivRank, maxPain: o.maxPain,
         ci95: [o.ci95Low, o.ci95High],
         futuresOiDirection: o.futuresOiDirection,
         rolloverNextPct: o.rollover.rollPct
       },
       hsiTerminalGate: {
-        staleMinutes: reportsData.staleMinutes,
-        staleLocked: isStaleLocked(),
-        approvedPositionContracts: isStaleLocked() ? 0 : 'RESEARCH_ONLY',
+        asOfDate: stale.termDate,
+        staleSource: stale.isOverride ? 'manual_test_override' : 'auto_computed',
+        staleReferenceDate: stale.oldestDate,
+        staleMinutes: stale.minutes,
+        staleLimitMinutes: stale.limit,
+        staleLocked: stale.locked,
+        approvedPositionContracts: stale.locked ? 0 : 'RESEARCH_ONLY',
         oosSharpe: reportsData.terminal.oosSharpe,
         looReturnPct: reportsData.terminal.looReturnPct
       }
@@ -3265,7 +3399,8 @@
 
   function generateLocalJointReport() {
     if (!state.data) { showToast('正在載入實盤行情，請稍候 1 秒再生成'); return; }
-    const d = state.data, m = d.meta, o = reportsData.options, locked = isStaleLocked();
+    const d = state.data, m = d.meta, o = reportsData.options;
+    const stale = computeStaleInfo(), locked = stale.locked;
     const hsi = state.indexCache['^HSI'], ixic = state.indexCache['^IXIC'], dji = state.indexCache['^DJI'];
     const sb = getWeightedSouthbound();
 
@@ -3274,21 +3409,21 @@
         <div class="ai-block">
           <h4>1. 三大指數跨市場脈搏 + 當前標的定性</h4>
           <ul>
-            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${d.volRatio.toFixed(2)}×。</li>
+            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> [${d.last.date}] 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${fmtVolRatio(d.volRatio, '未能核實（缺成交量）')}。</li>
             <li>跨市場對照：恒指 ${hsi ? `${fmtVal(hsi.last.close, hsi.meta)} (${hsi.regime.trendTag})` : '未能核實'} ｜ 納指 ${ixic ? `${fmtVal(ixic.last.close, ixic.meta)} (${ixic.regime.trendTag})` : '未能核實'} ｜ 道指 ${dji ? `${fmtVal(dji.last.close, dji.meta)} (${dji.regime.trendTag})` : '未能核實'}。</li>
           </ul>
         </div>
         <div class="ai-block">
           <h4>2. 港股牛熊證 + 期權 OI 牆聯合審計</h4>
           <ul>
-            <li>牛熊結構：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨磁吸率已封頂於 <strong>${getCappedMagnetRate().toFixed(1)}%</strong>；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
-            <li>期權結構：IV Rank ${o.ivRank}%，95% 置信區間 <strong>${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}</strong>，Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
+            <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨磁吸率已封頂於 <strong>${getCappedMagnetRate().toFixed(1)}%</strong>；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
+            <li>期權結構 [${escapeHtml(stale.optDate)}]：IV Rank ${o.ivRank}%，95% 置信區間 <strong>${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}</strong>，Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
           </ul>
         </div>
         <div class="ai-block">
-          <h4>3. HSI 終端計劃與風控閘門</h4>
+          <h4>3. HSI 終端計劃與風控閘門 [${escapeHtml(stale.termDate)}]</h4>
           <ul>
-            <li>Stale Data 閘門：延遲 ${reportsData.staleMinutes} 分鐘 → <strong>${locked ? '已強制鎖定核准倉位為 0 張' : '時效合規，可作 ATR 風險試算'}</strong>。</li>
+            <li>Stale Data 閘門（${escapeHtml(stale.modeLabel)}）：距最舊子報告 (${escapeHtml(stale.oldestDate)}) 延遲 ${stale.minutes != null ? stale.minutes.toLocaleString() + ' 分鐘' : '未能核實'} → <strong>${locked ? '已強制鎖定核准倉位為 0 張' : '時效合規，可作 ATR 風險試算'}</strong>。</li>
             <li>策略穩健度：Walk-Forward 累計回報 +${reportsData.terminal.cumReturnPct}%（LOO 剔除測試後仍保留 +${reportsData.terminal.looReturnPct}%，OOS Sharpe ${reportsData.terminal.oosSharpe}，最大回撤 ${reportsData.terminal.maxDrawdownPct}%）。</li>
           </ul>
         </div>
@@ -3400,10 +3535,19 @@
   });
 
   document.getElementById('btnToggleStaleTest').addEventListener('click', () => {
-    reportsData.staleMinutes = isStaleLocked() ? 18 : 4280;
-    saveJSON(STORAGE_KEYS.REPORTS, reportsData);
+    const cur = computeStaleInfo();
+    if (state.staleTestOverride === null) {
+      state.staleTestOverride = cur.autoLocked ? 'force_open' : 'force_locked';
+    } else {
+      state.staleTestOverride = null;
+    }
     renderReportsHub();
-    showToast(isStaleLocked() ? '已觸發 Stale Data 攔截（倉位鎖定 0 張）' : '已切換為時效合規狀態（研究放行）');
+    const next = computeStaleInfo();
+    showToast(
+      state.staleTestOverride === null
+        ? `已恢復自動計算 Stale 閘門（延遲 ${next.minutes != null ? next.minutes.toLocaleString() + ' 分鐘' : '未能核實'}）`
+        : (next.locked ? '測試模式：強制觸發 Stale Data 鎖定 (0 張)' : '測試模式：暫時模擬時效放行（再按即恢復自動計算）')
+    );
   });
 
   document.getElementById('btnCopyCompactJson').addEventListener('click', async () => {
