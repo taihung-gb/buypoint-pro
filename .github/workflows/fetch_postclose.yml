@@ -1,0 +1,39 @@
+name: Fetch HK Post-Close Reports (Options, Southbound, Terminal)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - fetch_postclose_reports.py
+      - market_data.json
+      - .github/workflows/fetch_postclose.yml
+  schedule:
+    - cron: "15 11 * * 1-5"
+    - cron: "30 13 * * 1-5"
+
+permissions:
+  contents: write
+
+jobs:
+  postclose-reports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Fetch HKEX Options, Southbound and recompute HSI Terminal
+        run: python fetch_postclose_reports.py
+      - name: Commit updated report JSONs and debug logs
+        run: |
+          if [ -z "$(git status --porcelain options_data.json southbound_data.json terminal_data.json debug_options debug_southbound)" ]; then
+            echo "No changes in post-close reports"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add options_data.json southbound_data.json terminal_data.json debug_options debug_southbound
+          git commit -m "chore: update options, southbound and terminal EOD reports"
+          git push
