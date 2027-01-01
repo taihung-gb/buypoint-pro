@@ -231,7 +231,7 @@ def normalize_buckets(raw_buckets: List[Dict[str, Any]]) -> List[Dict[str, Any]]
 
 
 def parse_boci_html(html_text: str) -> Optional[Dict[str, Any]]:
-    """Dedicated parser for BOCI (bocifp.com/tc/cbbc/cbbc-hsi-os) street inventory page."""
+    """Dedicated parser for BOCI (bocifp.com/tc/cbbc/cbbc-hsi-os) with HTML class audit for Bull/Bear ratio order."""
     plain = re.sub(r"<[^>]+>", " ", html_text)
     plain = re.sub(r"\s+", " ", plain)
 
@@ -249,16 +249,54 @@ def parse_boci_html(html_text: str) -> Optional[Dict[str, Any]]:
     if m_spot:
         spot = parse_number(m_spot.group(1))
 
+    # Audit raw HTML around 牛熊證比例 to determine whether 1st % is Bull or Bear!
     bull_ratio = None
     bear_ratio = None
-    m_ratio = re.search(r"牛熊證比例\s*(\d{1,2}(?:\.\d+)?)%\s*(\d{1,2}(?:\.\d+)?)%", plain)
-    if m_ratio:
-        r1, r2 = float(m_ratio.group(1)), float(m_ratio.group(2))
-        if abs((r1 + r2) - 100.0) <= 1.5:
-            bull_ratio, bear_ratio = round(r1, 1), round(r2, 1)
+    ratio_order_verified = False
+    ratio_audit_note = "未於 HTML 屬性找到明確牛/熊標籤"
+
+    m_raw_block = re.search(r"牛熊證比例[\s\S]{0,1200}", html_text)
+    raw_snippet = m_raw_block.group(0) if m_raw_block else ""
+    if raw_snippet:
+        sub_dir = DEBUG_DIR / "boci"
+        sub_dir.mkdir(parents=True, exist_ok=True)
+        (sub_dir / "ratio_audit.txt").write_text(raw_snippet, encoding="utf-8", errors="replace")
+
+        # Find tags immediately preceding the two percentages
+        pct_matches = list(re.finditer(r"(<[^>]{0,220}>\s*)(\d{1,2}(?:\.\d+)?)%", raw_snippet))
+        if len(pct_matches) >= 2:
+            tag1 = pct_matches[0].group(1).lower()
+            v1 = round(float(pct_matches[0].group(2)), 1)
+            tag2 = pct_matches[1].group(1).lower()
+            v2 = round(float(pct_matches[1].group(2)), 1)
+            if abs((v1 + v2) - 100.0) <= 1.5:
+                is_t1_bear = any(k in tag1 for k in ("bear", "short", "put", "熊", "red", "down"))
+                is_t1_bull = any(k in tag1 for k in ("bull", "long", "call", "牛", "green", "up"))
+                is_t2_bear = any(k in tag2 for k in ("bear", "short", "put", "熊", "red", "down"))
+                is_t2_bull = any(k in tag2 for k in ("bull", "long", "call", "牛", "green", "up"))
+                if (is_t1_bear and not is_t1_bull) or (is_t2_bull and not is_t2_bear):
+                    bear_ratio, bull_ratio = v1, v2
+                    ratio_order_verified = True
+                    ratio_audit_note = f"HTML class 驗證：首項為熊 {v1}%、次項為牛 {v2}%"
+                elif (is_t1_bull and not is_t1_bear) or (is_t2_bear and not is_t2_bull):
+                    bull_ratio, bear_ratio = v1, v2
+                    ratio_order_verified = True
+                    ratio_audit_note = f"HTML class 驗證：首項為牛 {v1}%、次項為熊 {v2}%"
+                else:
+                    bull_ratio, bear_ratio = v1, v2
+                    ratio_order_verified = False
+                    ratio_audit_note = f"HTML 無明確牛/熊 class（暫讀首項 {v1}% / 次項 {v2}%，需與可見區間及他行對照）"
+
+    if bull_ratio is None or bear_ratio is None:
+        m_ratio = re.search(r"牛熊證比例\s*(\d{1,2}(?:\.\d+)?)%\s*(\d{1,2}(?:\.\d+)?)%", plain)
+        if m_ratio:
+            r1, r2 = float(m_ratio.group(1)), float(m_ratio.group(2))
+            if abs((r1 + r2) - 100.0) <= 1.5:
+                bull_ratio, bear_ratio = round(r1, 1), round(r2, 1)
+                ratio_order_verified = False
+                ratio_audit_note = f"純文字提取（未核實牛/熊左右次序：首項 {bull_ratio}% / 次項 {bear_ratio}%）"
 
     buckets: List[Dict[str, Any]] = []
-    # Pattern: 22,900 - 22,999 收回價:22,900至22,999 街貨量(百萬份):367.26 街貨相對期指張數(張):695.21 695(124)
     row_re = re.compile(
         r"(\d{2},\d{3})\s*-\s*(\d{2},\d{3})\s*收回價[:：]\s*[\d,]+至[\d,]+\s*"
         r"街貨量\(百萬份\)[:：]\s*[\d,.]+\s*街貨相對期指張數\(張\)[:：]\s*([\d,.]+)\s*"
@@ -278,17 +316,22 @@ def parse_boci_html(html_text: str) -> Optional[Dict[str, Any]]:
 
     norm = normalize_buckets(buckets)
     if len(norm) >= 4:
-        if (bull_ratio is None or bear_ratio is None):
-            tb = sum(x["bull"] for x in norm)
-            tr = sum(x["bear"] for x in norm)
-            if (tb + tr) > 0:
-                bull_ratio = round(tb / (tb + tr) * 100, 1)
-                bear_ratio = round(100.0 - bull_ratio, 1)
+        tb = sum(x["bull"] for x in norm)
+        tr = sum(x["bear"] for x in norm)
+        vis_bull_pct = round(tb / (tb + tr) * 100, 1) if (tb + tr) > 0 else None
+        vis_bear_pct = round(100.0 - vis_bull_pct, 1) if vis_bull_pct is not None else None
+        if bull_ratio is None or bear_ratio is None:
+            bull_ratio, bear_ratio = vis_bull_pct, vis_bear_pct
+            ratio_audit_note = "頁面無總比例，改由可見區間對沖張數加總計算"
         return {
             "asOfDate": as_of,
             "spotHsi": spot,
             "bullRatioPct": bull_ratio,
             "bearRatioPct": bear_ratio,
+            "visibleZonesBullPct": vis_bull_pct,
+            "visibleZonesBearPct": vis_bear_pct,
+            "ratioOrderVerified": ratio_order_verified,
+            "ratioAuditNote": ratio_audit_note,
             "buckets": norm,
         }
     return None
@@ -606,6 +649,10 @@ def main() -> None:
                 "spotHsi": result.get("spotHsi"),
                 "bullRatioPct": result.get("bullRatioPct"),
                 "bearRatioPct": result.get("bearRatioPct"),
+                "visibleZonesBullPct": result.get("visibleZonesBullPct"),
+                "visibleZonesBearPct": result.get("visibleZonesBearPct"),
+                "ratioOrderVerified": result.get("ratioOrderVerified", True),
+                "ratioAuditNote": result.get("ratioAuditNote"),
                 "buckets": result.get("buckets", []),
                 "methodology": meta["methodology"],
                 "errorMessage": None,
@@ -652,6 +699,39 @@ def main() -> None:
     if default_id is None:
         default_id = next((s for s in PRIORITY_ORDER if sources_out[s]["isRealData"]), None)
 
+    # Cross-source direction consistency audit (detect opposite Bull/Bear bias across issuers)
+    valid_ratios = []
+    for sid in PRIORITY_ORDER:
+        it = sources_out[sid]
+        if it.get("isRealData") and it.get("bullRatioPct") is not None and it.get("bearRatioPct") is not None:
+            valid_ratios.append({
+                "id": sid,
+                "name": it["name"],
+                "asOfDate": it.get("asOfDate"),
+                "bullRatioPct": float(it["bullRatioPct"]),
+                "bearRatioPct": float(it["bearRatioPct"]),
+                "direction": "BULL_HEAVY" if float(it["bullRatioPct"]) > 50 else ("BEAR_HEAVY" if float(it["bullRatioPct"]) < 50 else "BALANCED"),
+                "ratioOrderVerified": it.get("ratioOrderVerified", True),
+            })
+    dirs = {x["direction"] for x in valid_ratios if x["direction"] != "BALANCED"}
+    max_spread = (max(x["bullRatioPct"] for x in valid_ratios) - min(x["bullRatioPct"] for x in valid_ratios)) if len(valid_ratios) >= 2 else 0.0
+    has_unverified = any(not x["ratioOrderVerified"] for x in valid_ratios)
+    direction_conflict = (len(dirs) > 1) or (max_spread >= 10.0)
+
+    cross_audit = {
+        "hasConflict": direction_conflict,
+        "hasUnverifiedOrder": has_unverified,
+        "maxBullRatioSpreadPct": round(max_spread, 1),
+        "comparedSources": valid_ratios,
+        "warningText": (
+            "來源間方向不一致，慎用（不同券商牛熊比方向相反或差距 ≥10%，請核對原始頁面與口徑）"
+            if direction_conflict else (
+                "部分來源牛熊比左右次序未由 HTML class 核實，請對照可見區間與他行比例慎用"
+                if has_unverified else None
+            )
+        ),
+    }
+
     top_payload: Dict[str, Any] = {
         "schemaVersion": 2,
         "defaultPriority": PRIORITY_ORDER,
@@ -659,6 +739,7 @@ def main() -> None:
         "succeededSources": succeeded,
         "failedSources": failed,
         "defaultSourceId": default_id,
+        "crossSourceAudit": cross_audit,
         "sources": sources_out,
     }
 
