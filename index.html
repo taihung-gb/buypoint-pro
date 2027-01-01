@@ -150,6 +150,14 @@
   .idx-card.active { border-color: #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,0.35); }
   .idx-card-l .idx-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
   .idx-card-l .idx-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .idx-card-l .idx-src { font-size: 10px; color: var(--accent-cyan); margin-top: 2px; opacity: 0.9; }
+  .sub-card { position: relative; }
+  .corner-badge {
+    font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+    border: 1px solid; white-space: nowrap; letter-spacing: 0.02em;
+  }
+  .corner-demo { background: var(--warn-bg); color: var(--warn); border-color: rgba(245,158,11,0.4); }
+  .corner-verified { background: var(--bull-bg); color: var(--bull); border-color: rgba(16,185,129,0.4); }
   .idx-card-r { text-align: right; }
   .idx-card-r .idx-val { font-size: 16px; font-weight: 800; }
   .idx-card-r .idx-chg { font-size: 11px; font-weight: 700; }
@@ -459,12 +467,12 @@
   <!-- 3 Major Indices Cross-Market Pulse Strip -->
   <div class="pulse-toolbar">
     <div class="pulse-toolbar-l">
-      <span>🌍 三大核心指數實盤脈搏</span>
+      <span>🌍 三大核心指數 EOD 收市脈搏</span>
       <span id="pulseStatusText" class="text-muted num" style="font-size:11px;font-weight:500;">檢查本機快取中...</span>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button id="btnClearCache" class="btn btn-sm" title="清除本機已儲存的行情快取">🗑️ 清空快取</button>
-      <button id="btnRefreshIndices" class="btn btn-sm btn-primary" title="立即向 GitHub 實盤檔或線上接口重新抓取最新數據">🔄 手動更新行情</button>
+      <button id="btnRefreshIndices" class="btn btn-sm btn-primary" title="立即向 GitHub EOD 數據檔或線上接口重新抓取最新收市數據">🔄 手動更新 EOD 行情</button>
     </div>
   </div>
   <section class="index-strip" id="indexPulseStrip">
@@ -551,7 +559,7 @@
       <div>
         <div class="section-title" style="font-size:16px;">🧭 三大專業報告聯合分析中心（圖表視覺化 + 風控審計）</div>
         <div class="section-sub" id="reportsDataBadge">
-          目前報告數據狀態：<strong class="text-warn">內置結構化示範快照（2026-12-24 盤後基準・未核實實盤請按「📥 導入報告 JSON」貼入你的最新快照）</strong>
+          目前報告數據狀態：<strong class="text-warn">內置結構化示範快照（2026-12-24 盤後基準・請按「📥 導入報告 JSON」貼入你的最新 EOD 快照）</strong>
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -560,6 +568,7 @@
       </div>
     </div>
 
+    <div id="nonHsiReportsWarning" class="gate-banner gate-locked" style="display:none;margin-bottom:10px;"></div>
     <div class="hub-tabs" id="hubTabs">
       <button class="hub-tab active" data-tab="cbbc">🐂🐻 1. 港股牛熊證報告</button>
       <button class="hub-tab" data-tab="options">⚖️ 2. 期權牛熊證聯合報告</button>
@@ -574,11 +583,11 @@
         <div class="sub-card">
           <h4>
             <span>港股牛熊證街貨分佈圖（重貨區 vs 恒指現貨參考）</span>
-            <span class="pill pill-warn">磁吸率封頂 ≤ 90.0%</span>
+            <span class="corner-badge corner-demo" id="cbbcCornerBadge">示範快照</span>
           </h4>
           <div class="chart-shell"><canvas id="cbbcCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
-            綠色向右＝熊證重貨區（上方屠熊磁吸）；紅色向左＝牛證重貨區（下方殺牛磁吸）；金色虛線＝恒指現貨參考位。資金分解主分口徑採「非 ETF 100% + ETF 20%」，事件日僅作標註不疊加乘 0.5。
+            綠色向右＝熊證重貨區（上方密集區）；紅色向左＝牛證重貨區（下方密集區）；金色虛線＝恒指現貨參考位。重貨集中度指數（非概率）公式：<code>min(90%, (最重熊區＋最重牛區) ÷ 總街貨 × 100%)</code>；資金分解主分口徑採「非 ETF 100% + ETF 20%」，事件日僅作標註不疊加乘 0.5。
           </div>
         </div>
         <div class="sub-card">
@@ -611,12 +620,12 @@
       <div class="report-grid-2">
         <div class="sub-card">
           <h4>
-            <span>HKEX 恒指期權 OI 牆（Call / Put Open Interest）+ 95% 置信區間</span>
+            <span id="optChartTitle">HKEX 恒指期權 OI 牆（Call / Put Open Interest）</span>
             <span class="pill pill-purple" id="optRangePill">95% CI</span>
           </h4>
           <div class="chart-shell"><canvas id="optionsOiCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
-            上方紅柱＝Call OI 阻力牆；下方綠柱＝Put OI 支持牆；半透明青色帶＝95% 置信目標波幅區間；紫色虛線＝Max Pain；白色虛線＝現貨位。
+            上方紅柱＝Call OI 阻力牆；下方綠柱＝Put OI 支持牆；紫色虛線＝Max Pain；金色虛線＝現貨位；95% 置信區間僅於同時具備計算方法與到期日時才顯示。
           </div>
         </div>
         <div class="sub-card">
@@ -638,7 +647,7 @@
         <div class="sub-card">
           <h4>
             <span>Walk-Forward 策略回測（IS 樣本內 / OOS 樣本外權益 & 回撤曲線）</span>
-            <span class="pill pill-blue">PA-Adaptive Hull / ATR</span>
+            <span class="corner-badge corner-demo" id="termEqCornerBadge">示範快照</span>
           </h4>
           <div class="chart-shell"><canvas id="equityCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
@@ -648,7 +657,7 @@
         <div class="sub-card">
           <h4>
             <span>量化因子 IC 值與多重檢定穩健度（Factor IC Audit）</span>
-            <span class="pill pill-purple">Leave-One-Out 驗證</span>
+            <span class="corner-badge corner-demo" id="termIcCornerBadge">示範快照</span>
           </h4>
           <div class="chart-shell"><canvas id="factorIcCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
@@ -670,11 +679,11 @@
     <div class="tab-pane" id="tab-fusion">
       <div class="report-grid-2">
         <div class="sub-card">
-          <h4><span>五維度共振雷達與結構對照圖（指數技術 × 牛熊街貨 × 期權 OI × 終端風控）</span></h4>
+          <h4><span>五維度共振雷達與結構對照圖（指數技術 × 牛熊街貨 × 期權 OI × 終端風控）</span><span class="corner-badge corner-demo" id="fusionRadarCornerBadge">示範快照</span></h4>
           <div class="chart-shell"><canvas id="fusionRadarCanvas" class="chart-canvas"></canvas></div>
         </div>
         <div class="sub-card">
-          <h4><span>三大報告聯合審計結論（嚴格數據衛生標準）</span></h4>
+          <h4><span>三大報告聯合審計結論（嚴格數據衛生標準）</span><span class="corner-badge corner-demo" id="fusionSumCornerBadge">示範快照</span></h4>
           <div id="fusionSummaryContent"></div>
         </div>
       </div>
@@ -770,7 +779,7 @@
   </section>
 
   <div class="disclaimer-bar">
-    ⚠️ 數據衛生與合規聲明：本系統所有指數、個股、牛熊證街貨、期權 OI 牆及終端回測數據均嚴格區分「示範模擬」與「用戶導入實盤」，未提供數據一律標記「未能核實」。本平台僅供量化研究與教學用途，不提供自動下單、不作任何回報保證，亦不構成投資建議。
+    ⚠️ 數據衛生與合規聲明：本系統所有指數、個股、牛熊證街貨、期權 OI 牆及終端回測數據均為 EOD 收市數據或示範快照（非即時盤口），嚴格區分「示範模擬」與「用戶導入快照」，未提供數據一律標記「未能核實」。本平台僅供量化研究與教學用途，不提供自動下單、不作任何回報保證，亦不構成投資建議。
   </div>
 </main>
 
@@ -787,10 +796,10 @@
       <div class="field" style="margin-bottom:10px;">
         <label>優先連線模式</label>
         <select id="cfgProvider">
-          <option value="auto">自動實盤（優先讀 GitHub Actions 實盤檔 → 自備 API Key → 免費代理 → 斷網退回 Demo）</option>
-          <option value="repo">只讀 GitHub Actions 實盤檔（market_data.json・最快零逾時）</option>
+          <option value="auto">自動 EOD 收市（優先讀 GitHub Actions EOD 檔 → 自備 API Key → 免費代理 → 斷網退回 Demo）</option>
+          <option value="repo">只讀 GitHub Actions EOD 數據檔（market_data.json・最快零逾時）</option>
           <option value="yahoo">Yahoo Finance（免 Key 優先查詢 ^HSI / ^IXIC / ^DJI / 港美股）</option>
-          <option value="stooq">Stooq Daily CSV（免 Key 備用實盤源・支援三大指數與港美股）</option>
+          <option value="stooq">Stooq Daily CSV（免 Key 備用 EOD 數據源・支援三大指數與港美股）</option>
           <option value="twelvedata">Twelve Data API（自備 Key・無 CORS 限制）</option>
           <option value="eodhd">EODHD API（自備 Key・支援 .INDX / .HK / .US）</option>
           <option value="demo">純離線 Demo 模式（不連網・僅用內置模擬或 CSV）</option>
@@ -862,7 +871,7 @@
         <textarea id="reportJsonTextarea" rows="12" class="num" style="font-size:11px;"></textarea>
       </div>
       <div class="help-txt">
-        可貼上來自你本地 <code>hsi-options-terminal</code>、<code>hk-futures-v43</code> 或盤後審計工具輸出的 JSON；欄位缺失會自動保留並標註 <code>未能核實</code>，磁吸率會自動強制封頂於 90%。
+        可貼上來自你本地 <code>hsi-options-terminal</code>、<code>hk-futures-v43</code> 或盤後審計工具輸出的 JSON；欄位缺失會自動標註 <code>未能核實</code>，重貨集中度指數上限封頂 90%，95% 置信區間須同時具備方法與到期日才會顯示。
       </div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
@@ -1056,6 +1065,59 @@
   }
   function roundPrice(v) { return v < 10 ? Math.round(v * 1000) / 1000 : Math.round(v * 100) / 100; }
 
+  function formatAgeFromDate(dateStr) {
+    const ms = parseAsOfToMs(dateStr);
+    if (ms == null) return '距今未知';
+    const diffMin = Math.max(0, Math.round((Date.now() - ms) / 60000));
+    if (diffMin < 60) return `距今 ${diffMin} 分鐘`;
+    const hrs = Math.floor(diffMin / 60);
+    if (hrs < 48) return `距今 ${hrs} 小時`;
+    const days = Math.floor(hrs / 24);
+    const remH = hrs % 24;
+    return remH > 0 ? `距今 ${days} 天 ${remH} 小時` : `距今 ${days} 天`;
+  }
+
+  function getShortSourceName(raw) {
+    const s = String(raw || '');
+    if (!s) return '未知來源';
+    if (s.includes('GitHub Actions')) {
+      const m = s.match(/\(([^・)]+)/);
+      return `GitHub Actions (${m ? m[1] : 'EOD'})`;
+    }
+    if (s.includes('Yahoo')) return 'Yahoo Finance EOD';
+    if (s.includes('Stooq')) return 'Stooq EOD';
+    if (s.includes('Twelve Data')) return 'Twelve Data EOD';
+    if (s.includes('EODHD')) return 'EODHD EOD';
+    if (s.includes('CSV')) return '本地 CSV 匯入';
+    if (s.includes('示範') || s.includes('Demo')) return '離線示範模擬';
+    return s.slice(0, 28);
+  }
+
+  function isDemoEvent(ev) {
+    return Boolean(ev && (ev.isDemo || String(ev.id || '').startsWith('demo_')));
+  }
+
+  function isHsiSelected() {
+    return Boolean(state.data && state.data.meta && state.data.meta.symbol === '^HSI');
+  }
+
+  function drawCanvasWatermark(ctx, w, h, mainText, subText = '', isAlert = false) {
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-Math.PI / 12);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `800 ${w < 420 ? 18 : 24}px sans-serif`;
+    ctx.fillStyle = isAlert ? 'rgba(239, 68, 68, 0.28)' : 'rgba(245, 158, 11, 0.16)';
+    ctx.fillText(mainText, 0, subText ? -10 : 0);
+    if (subText) {
+      ctx.font = `700 ${w < 420 ? 11 : 13}px ui-monospace, monospace`;
+      ctx.fillStyle = isAlert ? 'rgba(252, 165, 165, 0.34)' : 'rgba(253, 224, 71, 0.18)';
+      ctx.fillText(subText, 0, 14);
+    }
+    ctx.restore();
+  }
+
   /* =========================================================
      3. DEMO DATA GENERATOR (INDICES + HK/US STOCKS)
      ========================================================= */
@@ -1155,7 +1217,7 @@
         { date: bars[n - 10].date, title: '新一代 AI 晶片架構與訂單確認', type: '財報' }
       ]
     };
-    return (map[symbol] || []).map((e, idx) => ({ id: 'demo_' + idx + '_' + e.date, ...e }));
+    return (map[symbol] || []).map((e, idx) => ({ id: 'demo_' + idx + '_' + e.date, isDemo: true, ...e }));
   }
 
   /* =========================================================
@@ -1186,11 +1248,11 @@
     spotHsiDate: '2026-12-24',
     cbbc: {
       asOfDate: '2026-12-24',
-      sourceNote: '中銀國際牛熊證街貨結構（示範快照・導入實盤 JSON 即覆蓋）',
+      sourceNote: '中銀國際牛熊證街貨結構（示範快照・導入 EOD 快照 JSON 即覆蓋）',
       isEventDay: false,
       bullRatioPct: 56.4,
       bearRatioPct: 43.6,
-      rawMagnetRatePct: 94.2, // deliberately >90% to demonstrate 90% cap rule!
+      rawConcentrationPct: null, // auto-computed from buckets; capped <= 90%
       southboundNonEtfBn: 4.82,
       southboundEtfBn: 2.40,
       buckets: [
@@ -1214,6 +1276,8 @@
       maxPain: 23400,
       ci95Low: 22680,
       ci95High: 24120,
+      ci95Method: 'BS 隱含波幅 IV×√(DTE/252)×1.96σ',
+      ci95Expiry: '2026-12-30 (近月結算)',
       futuresOiDirection: 'UNCLEAR', // 'BULL' | 'BEAR' | 'UNCLEAR'
       putCallParityBasis: -18,
       breakevenPopPct: 61.5,
@@ -1268,7 +1332,7 @@
         { name: 'HullMA 斜率', ic: 0.071, passed: true },
         { name: 'VWAP 偏離', ic: 0.062, passed: true },
         { name: '2×ATR 波幅過濾', ic: 0.055, passed: true },
-        { name: '牛熊重貨磁吸', ic: 0.048, passed: true },
+        { name: '牛熊重貨集中度', ic: 0.048, passed: true },
         { name: 'RSI14 反轉', ic: 0.029, passed: false },
         { name: '單日南向總額', ic: 0.018, passed: false }
       ]
@@ -1350,7 +1414,7 @@
     if (bars.length < 30) throw new Error('Yahoo 有效日線不足');
     return {
       bars,
-      source: 'Yahoo Finance 實盤日線 (Live EOD)',
+      source: 'Yahoo Finance EOD 收市日線',
       mode: 'live',
       name: (KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : ((r.meta && (r.meta.shortName || r.meta.longName)) || meta.name))
     };
@@ -1410,7 +1474,7 @@
       if (sliced.length < 30) throw new Error('Stooq 數據筆數不足');
       return {
         bars: sliced,
-        source: 'Stooq 實盤日線 (Live EOD)',
+        source: 'Stooq EOD 收市日線',
         mode: 'live',
         name: KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : meta.name
       };
@@ -1545,7 +1609,7 @@
     const updatedTag = repo.generatedAtHkt ? `・${repo.generatedAtHkt}` : '';
     return {
       bars: item.bars,
-      source: `GitHub Actions 實盤 (${item.source || 'Yahoo Finance'}${updatedTag})`,
+      source: `GitHub Actions EOD (${item.source || 'Yahoo Finance'}${updatedTag})`,
       mode: 'live',
       fromRepo: true,
       name: (KNOWN_ASSETS[meta.symbol] ? KNOWN_ASSETS[meta.symbol].name : item.name) || meta.name
@@ -1634,7 +1698,7 @@
     if (fallbackCached) {
       return {
         ...fallbackCached,
-        source: `${fallbackCached.source}（本次連線失敗・沿用上次實盤）`
+        source: `${fallbackCached.source}（本次連線失敗・沿用上次 EOD 快取）`
       };
     }
 
@@ -2040,7 +2104,7 @@
     if (!allCached) {
       syms.forEach(s => { state.indexMetaStatus[s] = 'loading'; });
       renderIndexPulseStrip();
-      if (statusEl) statusEl.textContent = forceRefresh ? '正在手動重新抓取最新實盤行情...' : '首次載入・正在讀取 GitHub 實盤快照 / 線上最新日線...';
+      if (statusEl) statusEl.textContent = forceRefresh ? '正在手動重新抓取最新 EOD 收市數據...' : '首次載入・正在讀取 GitHub EOD 數據檔 / 線上日線...';
 
       if (config.provider === 'auto' || config.provider === 'repo') {
         await loadRepoMarketData(forceRefresh);
@@ -2093,18 +2157,18 @@
         statusEl.innerHTML = `<span class="text-cyan">📦 已載入本機快取（上次更新：${escapeHtml(latestCacheStamp || '已儲存')}・未發起網絡請求，需要時請按「🔄 手動更新行情」）</span>`;
       } else if (liveOkCount === 3) {
         statusEl.innerHTML = fromRepoCount === 3
-          ? `<span class="text-bull">✅ 已同步最新 GitHub 實盤並存入本機快取（${escapeHtml(repoStamp)}・下次開啟免重抓）</span>`
-          : `<span class="text-bull">✅ 三大指數已更新最新實盤並存入本機快取（${nowStr}）</span>`;
+          ? `<span class="text-bull">✅ 已同步 GitHub Actions EOD 收市數據並存入本機快取（更新：${escapeHtml(repoStamp)}・下次開啟免重抓）</span>`
+          : `<span class="text-bull">✅ 三大指數已更新 EOD 收市數據並存入本機快取（${nowStr}）</span>`;
       } else if (liveOkCount > 0) {
-        statusEl.innerHTML = `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 實盤，其餘暫用離線備援（${nowStr}）</span>`;
+        statusEl.innerHTML = `<span class="text-warn">⚠️ 已同步 ${liveOkCount}/3 個 EOD 收市數據，其餘暫用離線模擬（${nowStr}）</span>`;
       } else {
-        statusEl.innerHTML = `<span class="text-warn">⚠️ 尚未偵測到 market_data.json 且免費代理逾時，已退回 Demo（請按「🔄 手動更新行情」或匯入 CSV）</span>`;
+        statusEl.innerHTML = `<span class="text-warn">⚠️ 尚未偵測到 market_data.json 且免費代理逾時，已退回 Demo 模擬（請按「🔄 手動更新 EOD 行情」或匯入 CSV）</span>`;
       }
     }
 
     if (forceRefresh) {
       if (liveOkCount === 3) showToast('✅ 已完成手動更新並儲存至本機快取');
-      else if (liveOkCount === 0 && config.provider !== 'demo') showToast('手動更新未連上實盤源，已保留備援數據', 3800);
+      else if (liveOkCount === 0 && config.provider !== 'demo') showToast('手動更新未連上 EOD 數據源，已保留備援數據', 3800);
     }
   }
 
@@ -2122,9 +2186,9 @@
               <div class="idx-title">
                 <span class="mkt-dot mkt-idx"></span>${meta.name}
                 <span class="num text-muted" style="font-size:11px;">${sym}</span>
-                <span class="src-tag src-load">抓取實盤中...</span>
+                <span class="src-tag src-load">讀取 EOD 中...</span>
               </div>
-              <div class="idx-sub">正在讀取 GitHub Actions 實盤檔 / 線上最新日線...</div>
+              <div class="idx-sub">正在讀取 GitHub Actions EOD 數據檔 / 線上日線...</div>
             </div>
             <div class="idx-card-r">
               <div class="idx-val num text-muted">--</div>
@@ -2135,9 +2199,11 @@
       }
 
       const cls = d.chg >= 0 ? 'text-bull' : 'text-bear';
+      const ageStr = formatAgeFromDate(d.last.date);
+      const srcShort = getShortSourceName(d._source);
       const tagHtml = d._mode === 'live'
-        ? `<span class="src-tag src-live">LIVE・${d.last.date}</span>`
-        : `<span class="src-tag src-demo">DEMO 離線</span>`;
+        ? `<span class="src-tag src-live">EOD 收市・${d.last.date}・${ageStr}</span>`
+        : `<span class="src-tag src-demo">DEMO 模擬・${d.last.date}・${ageStr}</span>`;
       return `
         <div class="idx-card ${isAct ? 'active' : ''}" data-idx-sym="${sym}">
           <div class="idx-card-l">
@@ -2147,6 +2213,7 @@
               ${tagHtml}
             </div>
             <div class="idx-sub">${d.regime.label} ・ RSI ${d.curRsi != null ? d.curRsi.toFixed(1) : '--'} ・ ATR ${d.atrLast.toFixed(0)}</div>
+            <div class="idx-src">來源：${escapeHtml(srcShort)}</div>
           </div>
           <div class="idx-card-r">
             <div class="idx-val num">${fmtVal(d.last.close, d.meta)}</div>
@@ -2186,7 +2253,7 @@
 
     document.getElementById('dispSymbol').textContent = meta.symbol;
     document.getElementById('dispName').textContent = meta.name;
-    document.getElementById('dispSource').textContent = '數據來源：正在抓取最新實盤行情...';
+    document.getElementById('dispSource').textContent = '數據來源：正在抓取最新 EOD 收市數據...';
 
     const result = await fetchMarketData(meta, forceRefresh);
     meta.name = result.name || meta.name;
@@ -2525,9 +2592,50 @@
   /* =========================================================
      9. THREE REPORTS VISUALIZATION ENGINE (4 DEDICATED CANVASES)
      ========================================================= */
-  function getCappedMagnetRate() {
-    // STRICT DATA-HYGIENE RULE: cap magnet rate at 90.0% max!
-    return Math.min(90.0, Number(reportsData.cbbc.rawMagnetRatePct || 0));
+  function getHeavyZoneConcentration() {
+    const c = reportsData.cbbc || {};
+    const buckets = Array.isArray(c.buckets) ? c.buckets : [];
+    const totalVol = buckets.reduce((acc, b) => acc + Math.max(0, Number(b.bear || 0)) + Math.max(0, Number(b.bull || 0)), 0);
+    const maxBear = buckets.reduce((mx, b) => Math.max(mx, Number(b.bear || 0)), 0);
+    const maxBull = buckets.reduce((mx, b) => Math.max(mx, Number(b.bull || 0)), 0);
+    let rawPct = null;
+    if (totalVol > 0) {
+      rawPct = ((maxBear + maxBull) / totalVol) * 100;
+    } else if (isFinite(Number(c.rawConcentrationPct))) {
+      rawPct = Number(c.rawConcentrationPct);
+    } else if (isFinite(Number(c.rawMagnetRatePct))) {
+      rawPct = Number(c.rawMagnetRatePct);
+    }
+    const cappedPct = rawPct != null ? Math.min(90.0, Math.max(0, rawPct)) : null;
+    return {
+      rawPct,
+      cappedPct,
+      maxBear,
+      maxBull,
+      totalVol,
+      formula: 'min(90%, (最重熊區＋最重牛區) ÷ 總街貨 × 100%)'
+    };
+  }
+
+  function getValidCi95(o) {
+    if (!o) return null;
+    const low = Number(o.ci95Low), high = Number(o.ci95High);
+    const method = typeof o.ci95Method === 'string' ? o.ci95Method.trim() : '';
+    const expiry = typeof o.ci95Expiry === 'string' ? o.ci95Expiry.trim() : '';
+    if (!isFinite(low) || !isFinite(high) || high <= low || !method || !expiry) return null;
+    return { low, high, method, expiry };
+  }
+
+  function setCornerBadge(elId, dateStr) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    if (reportsData.isVerifiedImport) {
+      el.textContent = `導入快照 ${dateStr}`;
+      el.className = 'corner-badge corner-verified';
+    } else {
+      el.textContent = `示範快照 ${dateStr}`;
+      el.className = 'corner-badge corner-demo';
+    }
   }
   function getSubReportDate(key) {
     return (reportsData[key] && reportsData[key].asOfDate) || reportsData.asOfDate || '未能核實';
@@ -2616,13 +2724,35 @@
 
   function renderReportsHub() {
     const stale = computeStaleInfo();
-    const tagTxt = reportsData.isVerifiedImport ? '實盤導入' : '示範快照';
-    const mismatchHtml = stale.dateMismatch
-      ? ` <span class="text-warn">｜⚠️ 與主圖最新日期 (${escapeHtml(stale.mainDate)}) 不一致</span>`
+    const tagTxt = reportsData.isVerifiedImport ? '導入快照' : '示範快照';
+    const hsiActive = isHsiSelected();
+    const curSym = state.data && state.data.meta ? state.data.meta.symbol : state.symbol;
+    const curName = state.data && state.data.meta ? state.data.meta.name : '';
+
+    // P0-6: Non-HSI banner
+    const warnEl = document.getElementById('nonHsiReportsWarning');
+    if (warnEl) {
+      if (!hsiActive && state.data) {
+        warnEl.style.display = 'flex';
+        warnEl.innerHTML = `<div><strong>⚠️ 非 ^HSI 標的隔離警告：</strong>目前分析標的為 <strong>${escapeHtml(curSym)} (${escapeHtml(curName)})</strong>。以下牛熊證、期權 OI 牆及 HSI 終端僅適用於恒生指數 (^HSI)，<strong>三報告聯合結論已自動停用</strong>，避免跨標的誤判。</div><button class="btn btn-sm btn-primary" onclick="window.__switchToHsi()">切換回 ^HSI</button>`;
+      } else {
+        warnEl.style.display = 'none';
+      }
+    }
+
+    const mismatchHtml = (hsiActive && stale.dateMismatch)
+      ? ` <span class="text-warn">｜⚠️ 與主圖日期 (${escapeHtml(stale.mainDate)}) 不一致</span>`
       : '';
     document.getElementById('reportsDataBadge').innerHTML = reportsData.isVerifiedImport
       ? `子報告日期（<strong class="text-bull">${tagTxt}</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`
-      : `子報告日期（<strong class="text-warn">${tagTxt}・請按「📥 導入報告 JSON」貼入實盤</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`;
+      : `子報告日期（<strong class="text-warn">${tagTxt}・請按「📥 導入報告 JSON」貼入最新 EOD 快照</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`;
+
+    // P0-2: Set corner badges on every sub-report card
+    setCornerBadge('cbbcCornerBadge', stale.cbbcDate);
+    setCornerBadge('termEqCornerBadge', stale.termDate);
+    setCornerBadge('termIcCornerBadge', stale.termDate);
+    setCornerBadge('fusionRadarCornerBadge', stale.oldestDate);
+    setCornerBadge('fusionSumCornerBadge', stale.oldestDate);
 
     renderCbbcTab();
     renderOptionsTab();
@@ -2633,7 +2763,7 @@
   function renderCbbcTab() {
     const c = reportsData.cbbc;
     const spot = Number(reportsData.spotHsi || 23380);
-    const cappedMagnet = getCappedMagnetRate();
+    const conc = getHeavyZoneConcentration();
     const sb = getWeightedSouthbound();
 
     document.getElementById('inpCbbcSpot').value = spot;
@@ -2646,12 +2776,12 @@
       <div class="kpi-box">
         <div class="k-lbl">牛熊證街貨比例 (牛 / 熊)</div>
         <div class="k-val num"><span class="text-bear">${c.bullRatioPct.toFixed(1)}%</span> / <span class="text-bull">${c.bearRatioPct.toFixed(1)}%</span></div>
-        <div class="k-sub">${c.bullRatioPct > 55 ? '牛證偏重・留意下方殺牛風險' : (c.bearRatioPct > 55 ? '熊證偏重・上方具備屠熊動力' : '牛熊街貨相對均衡')}</div>
+        <div class="k-sub">${c.bullRatioPct > 55 ? '牛證偏重・留意下方密集區風險' : (c.bearRatioPct > 55 ? '熊證偏重・上方密集區較重' : '牛熊街貨相對均衡')}</div>
       </div>
       <div class="kpi-box">
-        <div class="k-lbl">重貨區磁吸率（已封頂 ≤90%）</div>
-        <div class="k-val num text-warn">${cappedMagnet.toFixed(1)}%</div>
-        <div class="k-sub">原始計算 ${Number(c.rawMagnetRatePct).toFixed(1)}% → 依風控規則上限封頂 90.0%</div>
+        <div class="k-lbl">重貨集中度指數（非概率・上限 90%）</div>
+        <div class="k-val num text-warn">${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'}</div>
+        <div class="k-sub">${conc.totalVol > 0 ? `(${conc.maxBear}+${conc.maxBull})÷${conc.totalVol}・僅衡量集中度，非觸價概率` : conc.formula}</div>
       </div>
       <div class="kpi-box">
         <div class="k-lbl">上方熊證最重貨區</div>
@@ -2667,10 +2797,13 @@
 
     const cbbcDate = getSubReportDate('cbbc');
     const spotDate = reportsData.spotHsiDate || (state.indexCache['^HSI'] && state.indexCache['^HSI'].last ? state.indexCache['^HSI'].last.date : '未能核實');
-    document.getElementById('cbbcAuditTag').textContent = `📅 ${cbbcDate}・${c.isEventDay ? '事件日標註' : '標準口徑'}`;
+    const cbbcTagEl = document.getElementById('cbbcAuditTag');
+    cbbcTagEl.textContent = `${reportsData.isVerifiedImport ? '導入快照' : '示範快照'} ${cbbcDate}`;
+    cbbcTagEl.className = `corner-badge ${reportsData.isVerifiedImport ? 'corner-verified' : 'corner-demo'}`;
     document.getElementById('cbbcAuditDetail').innerHTML = `
       <div class="kv-list">
-        <div class="kv-row"><span class="kv-k">牛熊證報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(cbbcDate)}（${reportsData.isVerifiedImport ? '實盤導入' : '示範快照'}）</span></div>
+        <div class="kv-row"><span class="kv-k">牛熊證報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(cbbcDate)}（${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}）</span></div>
+        <div class="kv-row"><span class="kv-k">重貨集中度公式（非概率）</span><span class="kv-v text-muted">${conc.formula}</span></div>
         <div class="kv-row"><span class="kv-k">數據來源與屬性</span><span class="kv-v text-muted">${escapeHtml(c.sourceNote)}</span></div>
         <div class="kv-row"><span class="kv-k">恒指現貨參考</span><span class="kv-v num text-cyan">${spot.toLocaleString()} 點（日期：${escapeHtml(spotDate)}）</span></div>
         <div class="kv-row"><span class="kv-k">南向主分口徑 (非ETF 100% + ETF 20%)</span><span class="kv-v num text-bull">+${sb.primaryWeighted.toFixed(2)} 億港元</span></div>
@@ -2744,17 +2877,29 @@
       ctx.fillText(`HSI 現貨 ${spot}`, w - padR - 4, spotLineY - 4);
       ctx.restore();
     }
+    if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('cbbc')}`, 'DEMO SNAPSHOT');
+    }
   }
 
   function renderOptionsTab() {
     const o = reportsData.options;
     const spot = Number(reportsData.spotHsi || 23380);
     const dirUnclear = o.futuresOiDirection === 'UNCLEAR';
-
     const optDate = getSubReportDate('options');
-    document.getElementById('optRangePill').textContent = `📅 ${optDate}｜95% CI: ${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}`;
-    document.getElementById('optOiDirPill').textContent = dirUnclear ? 'OI 方向未明・拒給方向分' : `OI 方向：${o.futuresOiDirection}`;
-    document.getElementById('optOiDirPill').className = `pill ${dirUnclear ? 'pill-warn' : 'pill-bull'}`;
+    const ci = getValidCi95(o);
+
+    const optTitleEl = document.getElementById('optChartTitle');
+    if (optTitleEl) {
+      optTitleEl.textContent = ci
+        ? 'HKEX 恒指期權 OI 牆（Call / Put OI）+ 95% 置信區間'
+        : 'HKEX 恒指期權 OI 牆（Call / Put Open Interest）';
+    }
+    const optPill = document.getElementById('optRangePill');
+    optPill.textContent = `${reportsData.isVerifiedImport ? '導入快照' : '示範快照'} ${optDate}`;
+    optPill.className = `corner-badge ${reportsData.isVerifiedImport ? 'corner-verified' : 'corner-demo'}`;
+    document.getElementById('optOiDirPill').textContent = `${reportsData.isVerifiedImport ? '導入快照' : '示範快照'} ${optDate}・${dirUnclear ? 'OI方向未明' : o.futuresOiDirection}`;
+    document.getElementById('optOiDirPill').className = `corner-badge ${reportsData.isVerifiedImport ? 'corner-verified' : 'corner-demo'}`;
 
     const maxCall = o.strikes.slice().sort((a, b) => b.callOi - a.callOi)[0];
     const maxPut  = o.strikes.slice().sort((a, b) => b.putOi - a.putOi)[0];
@@ -2782,10 +2927,13 @@
       </div>
     `;
 
+    const ciRowHtml = ci
+      ? `<div class="kv-row"><span class="kv-k">95% 置信區間 (${escapeHtml(ci.expiry)})</span><span class="kv-v num text-cyan">${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}<br><span style="font-size:10px;color:var(--text-muted);">方法：${escapeHtml(ci.method)}</span></span></div>`
+      : '';
     document.getElementById('optStrategyPanel').innerHTML = `
       <div class="kv-list">
-        <div class="kv-row"><span class="kv-k">期權 OI 報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(optDate)}（${reportsData.isVerifiedImport ? '實盤導入' : '示範快照'}）</span></div>
-        <div class="kv-row"><span class="kv-k">95% 置信目標區間</span><span class="kv-v num text-cyan">${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}（現貨 ${spot.toLocaleString()}）</span></div>
+        <div class="kv-row"><span class="kv-k">期權 OI 報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(optDate)}（${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}）</span></div>
+        ${ciRowHtml}
         <div class="kv-row"><span class="kv-k">期貨 OI 方向規則</span><span class="kv-v ${dirUnclear ? 'text-warn' : 'text-bull'}">${dirUnclear ? '方向未明 → 嚴格拒給方向性分數' : o.futuresOiDirection}</span></div>
         <div class="kv-row"><span class="kv-k">大戶異動 (UOA)</span><span class="kv-v" style="font-weight:500;color:#cbd5e1;">${escapeHtml(o.uoaAlert)}</span></div>
         <div class="kv-row"><span class="kv-k">四大價差策略篩選</span><span class="kv-v text-purple">${o.ivRank > 45 ? 'Bull Put / Bear Call Credit Spread 優先' : '寬跨/鐵鷹觀望，等待突破 OI 牆再部署 Debit Spread'}</span></div>
@@ -2816,14 +2964,17 @@
       return padL + step * 0.5 + ratio * (plotW - step);
     };
 
-    // 95% CI shaded band
-    const xLow = Math.max(padL, strikeToX(o.ci95Low));
-    const xHigh = Math.min(w - padR, strikeToX(o.ci95High));
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
-    ctx.fillRect(xLow, padT, Math.max(2, xHigh - xLow), plotH);
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.setLineDash([3, 3]);
-    ctx.strokeRect(xLow, padT, Math.max(2, xHigh - xLow), plotH);
-    ctx.setLineDash([]);
+    // 95% CI shaded band — ONLY drawn when method & expiry are explicitly provided
+    const ci = getValidCi95(o);
+    if (ci) {
+      const xLow = Math.max(padL, strikeToX(ci.low));
+      const xHigh = Math.min(w - padR, strikeToX(ci.high));
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+      ctx.fillRect(xLow, padT, Math.max(2, xHigh - xLow), plotH);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)'; ctx.setLineDash([3, 3]);
+      ctx.strokeRect(xLow, padT, Math.max(2, xHigh - xLow), plotH);
+      ctx.setLineDash([]);
+    }
 
     // Horizontal grid
     ctx.font = '10px ui-monospace, monospace'; ctx.strokeStyle = 'rgba(30,41,59,0.5)';
@@ -2865,7 +3016,12 @@
     ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
     ctx.fillStyle = '#ef4444'; ctx.fillText('■ Call OI (阻力牆)', padL + 4, 15);
     ctx.fillStyle = '#10b981'; ctx.fillText('■ Put OI (支持牆)', padL + 115, 15);
-    ctx.fillStyle = '#38bdf8'; ctx.fillText('▒ 95% 置信區間', padL + 220, 15);
+    if (ci) {
+      ctx.fillStyle = '#38bdf8'; ctx.fillText(`▒ 95% CI (${ci.expiry})`, padL + 220, 15);
+    }
+    if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('options')}`, 'DEMO SNAPSHOT');
+    }
   }
 
   function drawRolloverChart() {
@@ -2898,6 +3054,9 @@
     ctx.fillStyle = '#d8b4fe'; ctx.fillText(`● ${rv.nextLabel}: ${rv.nextOi.toLocaleString()} 張`, padX, 114);
     ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
     ctx.fillText(pNext >= 35 ? '提示：已進入跨月轉倉高峰期，宜同步對照下月合約避免單月 OI 失真。' : '提示：主力倉位仍集中在近月合約。', padX, 136);
+    if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('options')}`);
+    }
   }
 
   function renderTerminalTab() {
@@ -3006,6 +3165,9 @@
     ctx.fillStyle = '#60a5fa'; ctx.fillText('━ IS 樣本內', padL + 4, 15);
     ctx.fillStyle = '#10b981'; ctx.fillText('━ OOS 樣本外', padL + 84, 15);
     ctx.fillStyle = '#38bdf8'; ctx.fillText('┅ LOO 剔除測試', padL + 172, 15);
+    if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('terminal')}`, 'DEMO BACKTEST');
+    }
   }
 
   function drawFactorIcChart() {
@@ -3041,28 +3203,47 @@
       ctx.fillStyle = f.passed ? '#e0f2fe' : '#94a3b8'; ctx.font = 'bold 10px ui-monospace, monospace'; ctx.textAlign = 'left';
       ctx.fillText(f.ic.toFixed(3), padL + bw + 6, cy + 3);
     });
+    if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('terminal')}`, 'DEMO FACTOR IC');
+    }
   }
 
   function renderFusionTab() {
     const stale = computeStaleInfo();
     const locked = stale.locked;
-    const cappedMag = getCappedMagnetRate();
+    const conc = getHeavyZoneConcentration();
     const o = reportsData.options;
+    const ci = getValidCi95(o);
     const sb = getWeightedSouthbound();
     const curD = state.data;
     const staleMinTxt = stale.minutes != null ? `${stale.minutes.toLocaleString()}分` : '未能核實';
 
+    // P0-6: Disable HSI 3-report joint conclusion when viewing non-HSI symbol
+    if (curD && !isHsiSelected()) {
+      document.getElementById('fusionSummaryContent').innerHTML = `
+        <div class="gate-banner gate-locked" style="margin-bottom:10px;">
+          <div>
+            <strong>⛔ 已停用 HSI 三報告聯合結論：</strong>當前分析標的為 <strong>${escapeHtml(curD.meta.symbol)} (${escapeHtml(curD.meta.name)})</strong>，並非恒生指數 (^HSI)。牛熊證街貨、HKEX 期權 OI 牆與 HSI 終端回測均不適用於此標的，為防跨標的誤判，系統已停用聯合共振計算。
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="window.__switchToHsi()">🔄 切換回 ^HSI 查看三報告共振</button>
+      `;
+      drawFusionRadar();
+      return;
+    }
+
+    const ciTxt = ci ? `95% CI ${ci.low}~${ci.high} (${escapeHtml(ci.expiry)}) ・ ` : '';
     document.getElementById('fusionSummaryContent').innerHTML = `
       <div class="kv-list">
-        <div class="kv-row"><span class="kv-k">主圖行情日期與狀態</span><span class="kv-v text-cyan">${curD ? `${curD.meta.symbol} [${curD.last.date}]・${curD.regime.label}` : '--'}</span></div>
-        <div class="kv-row"><span class="kv-k">1. 牛熊證報告 [${escapeHtml(stale.cbbcDate)}]</span><span class="kv-v">牛熊比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}% ・ 磁吸率 ${cappedMag.toFixed(1)}% (封頂)</span></div>
-        <div class="kv-row"><span class="kv-k">2. 期權 OI 牆 [${escapeHtml(stale.optDate)}]</span><span class="kv-v">95% CI ${o.ci95Low}~${o.ci95High} ・ IV Rank ${o.ivRank}% ・ ${o.futuresOiDirection === 'UNCLEAR' ? '方向未明不給分' : o.futuresOiDirection}</span></div>
-        <div class="kv-row"><span class="kv-k">3. HSI 終端閘門 [${escapeHtml(stale.termDate)}]</span><span class="kv-v ${locked ? 'text-bear' : 'text-bull'}">${locked ? `Stale Data 自動攔截 (${staleMinTxt}) → 倉位強制 0 張` : `時效合規 (${staleMinTxt})・允許研究試算`}</span></div>
+        <div class="kv-row"><span class="kv-k">主圖 EOD 日期與狀態</span><span class="kv-v text-cyan">${curD ? `${curD.meta.symbol} [${curD.last.date}]・${curD.regime.label}` : '--'}</span></div>
+        <div class="kv-row"><span class="kv-k">1. 牛熊證報告 [${escapeHtml(stale.cbbcDate)}]</span><span class="kv-v">牛熊比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}% ・ 重貨集中度指數 ${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'} (非概率)</span></div>
+        <div class="kv-row"><span class="kv-k">2. 期權 OI 牆 [${escapeHtml(stale.optDate)}]</span><span class="kv-v">${ciTxt}IV Rank ${o.ivRank}% ・ ${o.futuresOiDirection === 'UNCLEAR' ? '方向未明不給分' : o.futuresOiDirection}</span></div>
+        <div class="kv-row"><span class="kv-k">3. HSI 終端閘門 [${escapeHtml(stale.termDate)}]</span><span class="kv-v ${locked ? 'text-bear' : 'text-bull'}">${locked ? `Stale Data 自動攔截 (${staleMinTxt}) → 倉位強制 0 張（雷達已灰化）` : `時效合規 (${staleMinTxt})・允許研究試算`}</span></div>
         <div class="kv-row"><span class="kv-k">南向分解主分對照</span><span class="kv-v num">+${sb.primaryWeighted.toFixed(2)} 億 (加權) / +${sb.rawTotal.toFixed(2)} 億 (原始)</span></div>
         ${stale.dateMismatch ? `<div class="kv-row"><span class="kv-k text-warn">⚠️ 日期一致性警告</span><span class="kv-v text-warn">主圖 (${escapeHtml(stale.mainDate)}) 與子報告 (${escapeHtml(stale.oldestDate)}) 日期不同，嚴禁混算</span></div>` : ''}
       </div>
       <div class="card-footnote" style="margin-top:12px;">
-        <strong>聯合解讀紀律：</strong>三大報告並非單純相加得分，而是「<strong>門檻閘門制</strong>」——① 終端 Stale Data 紅燈擁有最高否決權（鎖定 0 張）；② 期貨 OI 方向未明時不輸出方向高分；③ 僅在主圖趨勢確認（非單純縮量反彈）、牛熊重貨區與期權 OI 牆共振時，才具備高盈虧比觀察價值。
+        <strong>聯合解讀紀律：</strong>三大報告並非單純相加得分，而是「<strong>門檻閘門制</strong>」——① 終端 Stale Data 紅燈擁有最高否決權（鎖定 0 張並灰化雷達）；② 期貨 OI 方向未明時不輸出方向高分；③ 重貨集中度指數僅反映張數集中程度，並非觸價概率。
       </div>
     `;
     drawFusionRadar();
@@ -3076,24 +3257,30 @@
 
     const cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * 0.34;
     const curD = state.data;
+    const nonHsi = Boolean(curD && !isHsiSelected());
+    const stale = computeStaleInfo();
+    const isGreyed = nonHsi || stale.locked;
+
     const techScore = curD ? Math.max(15, Math.min(95, 50 + curD.netScore * 12)) : 50;
-    const cbbcScore = Math.min(90, getCappedMagnetRate());
+    const conc = getHeavyZoneConcentration();
+    const cbbcScore = conc.cappedPct != null ? Math.min(90, conc.cappedPct) : 0;
     const optScore = reportsData.options.futuresOiDirection === 'UNCLEAR' ? 45 : 72;
     const termScore = Math.min(92, Math.round(reportsData.terminal.oosSharpe * 50));
-    const hygieneScore = isStaleLocked() ? 20 : 88;
+    const hygieneScore = stale.locked ? 20 : 88;
 
     const axes = [
-      { label: `技術趨勢 (${techScore})`, val: techScore },
-      { label: `牛熊磁吸 (${cbbcScore.toFixed(0)})`, val: cbbcScore },
-      { label: `期權結構 (${optScore})`, val: optScore },
-      { label: `終端回測 (${termScore})`, val: termScore },
-      { label: `時效風控 (${hygieneScore})`, val: hygieneScore }
+      { label: `技術趨勢 (${nonHsi ? '--' : techScore})`, val: nonHsi ? 15 : techScore },
+      { label: `重貨集中度 (${nonHsi ? '--' : cbbcScore.toFixed(0)})`, val: nonHsi ? 15 : cbbcScore },
+      { label: `期權結構 (${nonHsi ? '--' : optScore})`, val: nonHsi ? 15 : optScore },
+      { label: `終端回測 (${nonHsi ? '--' : termScore})`, val: nonHsi ? 15 : termScore },
+      { label: `時效風控 (${nonHsi ? '--' : hygieneScore})`, val: nonHsi ? 15 : hygieneScore }
     ];
 
     // Rings
     for (let ring = 1; ring <= 4; ring++) {
       const rr = (R * ring) / 4;
-      ctx.strokeStyle = 'rgba(51,65,85,0.6)'; ctx.beginPath();
+      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.4)' : 'rgba(51,65,85,0.6)';
+      ctx.beginPath();
       axes.forEach((_, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
         const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
@@ -3107,13 +3294,17 @@
     axes.forEach((ax, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
       const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
-      ctx.strokeStyle = 'rgba(51,65,85,0.7)'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.45)' : 'rgba(51,65,85,0.7)';
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
       const lx = cx + Math.cos(a) * (R + 24), ly = cy + Math.sin(a) * (R + 18);
-      ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center'; ctx.fillText(ax.label, lx, ly + 4);
+      ctx.fillStyle = isGreyed ? '#64748b' : '#cbd5e1';
+      ctx.textAlign = 'center'; ctx.fillText(ax.label, lx, ly + 4);
     });
 
-    // Data polygon
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.24)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+    // Data polygon (greyed out when Stale locked or Non-HSI!)
+    ctx.fillStyle = isGreyed ? 'rgba(100, 116, 139, 0.16)' : 'rgba(56, 189, 248, 0.24)';
+    ctx.strokeStyle = isGreyed ? '#64748b' : '#38bdf8';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     axes.forEach((ax, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
@@ -3122,6 +3313,15 @@
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.closePath(); ctx.fill(); ctx.stroke();
+
+    // Watermark / Lock Overlay
+    if (nonHsi) {
+      drawCanvasWatermark(ctx, w, h, '非 ^HSI 標的・已停用', `${curD.meta.symbol} 不適用 HSI 三報告`, true);
+    } else if (stale.locked) {
+      drawCanvasWatermark(ctx, w, h, 'STALE 鎖倉（倉位 0 張）', `延遲 ${stale.minutes != null ? stale.minutes.toLocaleString() + ' 分' : '未知'}・雷達已灰化`, true);
+    } else if (!reportsData.isVerifiedImport) {
+      drawCanvasWatermark(ctx, w, h, `示範快照 ${stale.oldestDate}`, 'DEMO SNAPSHOT');
+    }
   }
 
   /* =========================================================
@@ -3156,7 +3356,7 @@
     candlePatterns.filter(c => c.idx === idx).forEach(c => notes.push(`<strong>[C] ${c.name}</strong>：${c.note}`));
     chartPatterns.filter(p => p.endIdx === idx).forEach(p => notes.push(`<strong>[${p.code}] ${p.name}</strong>：${p.note}`));
     breakouts.filter(bo => bo.idx === idx).forEach(bo => notes.push(`<strong>[${bo.code}] ${bo.title}</strong>（量比 ${fmtVolRatio(bo.volRatio)}・${bo.status}）`));
-    (allEvents[meta.symbol] || []).filter(e => findClosestBarIdx(bars, e.date) === idx).forEach(e => notes.push(`<strong>[E] ${escapeHtml(e.title)}</strong>`));
+    (allEvents[meta.symbol] || []).filter(e => findClosestBarIdx(bars, e.date) === idx).forEach(e => notes.push(`<strong>[${isDemoEvent(e) ? 'E・示範' : 'E'}] ${escapeHtml(e.title)}</strong>`));
     const banner = document.getElementById('inspectorBanner');
     banner.innerHTML = notes.length
       ? `<div>🔎 <strong>${b.date}</strong> — ${notes.join(' &nbsp;|&nbsp; ')}</div><span class="num text-cyan">已鎖定標記</span>`
@@ -3189,10 +3389,13 @@
     vrEl.textContent = fmtVolRatio(d.volRatio, '未能核實');
     vrEl.style.color = d.volRatio != null ? 'var(--text-secondary)' : 'var(--warn)';
 
+    const ageBadge = formatAgeFromDate(d.last.date);
     const mb = document.getElementById('modeBadge');
-    if (state.mode === 'live') { mb.textContent = 'LIVE 線上數據'; mb.className = 'mode-badge mode-live'; }
-    else if (state.mode === 'csv') { mb.textContent = 'CSV 本地實盤'; mb.className = 'mode-badge mode-csv'; }
-    else { mb.textContent = 'DEMO 離線模式'; mb.className = 'mode-badge mode-demo'; }
+    if (state.mode === 'live') { mb.textContent = `EOD 收市數據・${d.last.date}・${ageBadge}`; mb.className = 'mode-badge mode-live'; }
+    else if (state.mode === 'csv') { mb.textContent = `CSV 收市數據・${d.last.date}・${ageBadge}`; mb.className = 'mode-badge mode-csv'; }
+    else { mb.textContent = `DEMO 模擬・${d.last.date}・${ageBadge}`; mb.className = 'mode-badge mode-demo'; }
+    const db = document.getElementById('dispDelayBadge');
+    if (db) db.textContent = `EOD 收市數據（${d.last.date}・${ageBadge}）— 非即時報價`;
 
     document.getElementById('buyTitleSym').textContent = m.symbol;
     document.getElementById('summaryTitleSym').textContent = m.symbol;
@@ -3243,7 +3446,8 @@
         const m = calcEventMetrics(ev), cls = m.dayRet >= 0 ? 'text-bull' : 'text-bear';
         const r5 = m.ret5 != null ? `${m.ret5 >= 0 ? '+' : ''}${m.ret5.toFixed(1)}%` : '--';
         const r10 = m.ret10 != null ? `${m.ret10 >= 0 ? '+' : ''}${m.ret10.toFixed(1)}%` : '--';
-        return `<tr><td class="num">${ev.date}</td><td><span class="pill pill-blue" style="margin-right:4px;">${escapeHtml(ev.type)}</span>${escapeHtml(ev.title)}</td><td class="num ${cls}">${m.dayRet >= 0 ? '+' : ''}${m.dayRet.toFixed(2)}%</td><td class="num">${fmtVolRatio(m.volR, '--')}</td><td class="num">${r5} / ${r10}</td><td style="text-align:right;"><button class="btn btn-sm" onclick="window.__delEvent('${ev.id}')">刪除</button></td></tr>`;
+        const demoPill = isDemoEvent(ev) ? '<span class="pill pill-warn" style="margin-right:4px;">示範</span>' : '';
+        return `<tr><td class="num">${ev.date}</td><td>${demoPill}<span class="pill pill-blue" style="margin-right:4px;">${escapeHtml(ev.type)}</span>${escapeHtml(ev.title)}</td><td class="num ${cls}">${m.dayRet >= 0 ? '+' : ''}${m.dayRet.toFixed(2)}%</td><td class="num">${fmtVolRatio(m.volR, '--')}</td><td class="num">${r5} / ${r10}</td><td style="text-align:right;"><button class="btn btn-sm" onclick="window.__delEvent('${ev.id}')">刪除</button></td></tr>`;
       }).join('')
     }</tbody></table></div>`;
 
@@ -3252,7 +3456,7 @@
     const a = list[list.length - 2], b = list[list.length - 1], ma = calcEventMetrics(a), mb = calcEventMetrics(b);
     const diff = ((mb.bar.close - ma.bar.close) / ma.bar.close) * 100;
     cmp.innerHTML = `
-      <div style="font-size:11px;color:var(--text-secondary);">${a.date} (${escapeHtml(a.title)}) → ${b.date} (${escapeHtml(b.title)})</div>
+      <div style="font-size:11px;color:var(--text-secondary);">${(isDemoEvent(a) || isDemoEvent(b)) ? '<span class="pill pill-warn" style="margin-right:5px;">含示範事件</span>' : ''}${a.date} (${escapeHtml(a.title)}) → ${b.date} (${escapeHtml(b.title)})</div>
       <div class="compare-metrics">
         <div class="metric-mini"><div class="lbl">區間變化</div><div class="val num ${diff >= 0 ? 'text-bull' : 'text-bear'}">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}%</div></div>
         <div class="metric-mini"><div class="lbl">相隔交易日</div><div class="val num">${Math.abs(mb.idx - ma.idx)} 日</div></div>
@@ -3348,15 +3552,21 @@
   }
 
   function buildCompactPayload() {
-    // Exclude 40-day raw OHLCV, keep key fields + latestOhlcvVolume + 3 reports
+    // Exclude 40-day raw OHLCV, keep key fields + latestOhlcvVolume + 3 reports (HSI only)
     if (!state.data) return { status: 'loading', message: '行情載入中，請稍候再複製' };
     const d = state.data, o = reportsData.options, sb = getWeightedSouthbound();
     const stale = computeStaleInfo();
-    return {
+    const hsiActive = isHsiSelected();
+    const conc = getHeavyZoneConcentration();
+    const ci = getValidCi95(o);
+
+    const base = {
       symbol: d.meta.symbol,
       name: d.meta.name,
+      dataMode: state.mode === 'live' ? 'EOD_CLOSE' : (state.mode === 'csv' ? 'CSV_EOD' : 'DEMO_SIMULATED'),
       dataSource: state.sourceLabel,
       latestDate: d.last.date,
+      dataAge: formatAgeFromDate(d.last.date),
       close: d.last.close,
       dailyChangePct: Number(d.chgPct.toFixed(2)),
       latestOhlcvVolume: (d.last.volume > 0 ? d.last.volume : null),
@@ -3365,24 +3575,44 @@
       sma20: d.s20 ? Number(d.s20.toFixed(2)) : null,
       sma50: d.s50 ? Number(d.s50.toFixed(2)) : null,
       rsi14: d.curRsi ? Number(d.curRsi.toFixed(2)) : null,
-      atr14: Number(d.atrLast.toFixed(2)),
+      atr14: Number(d.atrLast.toFixed(2))
+    };
+
+    if (!hsiActive) {
+      return {
+        ...base,
+        hsiJointReportsDisabled: true,
+        hsiJointReportsNotice: `當前標的為 ${d.meta.symbol}（非 ^HSI），已停用 HSI 牛熊證／期權／終端三報告聯合結論`
+      };
+    }
+
+    const optPayload = {
+      asOfDate: stale.optDate,
+      ivRank: o.ivRank,
+      maxPain: o.maxPain,
+      futuresOiDirection: o.futuresOiDirection,
+      rolloverNextPct: o.rollover.rollPct
+    };
+    if (ci) {
+      optPayload.ci95 = { low: ci.low, high: ci.high, method: ci.method, expiry: ci.expiry };
+    }
+
+    return {
+      ...base,
+      hsiJointReportsDisabled: false,
       reportsVerified: reportsData.isVerifiedImport,
       dateMismatchWarning: stale.dateMismatch,
       cbbcReport: {
         asOfDate: stale.cbbcDate,
         bullBearRatio: `${reportsData.cbbc.bullRatioPct}% / ${reportsData.cbbc.bearRatioPct}%`,
-        magnetRateCappedPct: getCappedMagnetRate(),
+        heavyZoneConcentrationIndexPct: conc.cappedPct != null ? Number(conc.cappedPct.toFixed(1)) : null,
+        heavyZoneConcentrationFormula: conc.formula,
+        isProbability: false,
         southboundPrimaryWeightedBn: Number(sb.primaryWeighted.toFixed(2)),
         southboundRawTotalBn: Number(sb.rawTotal.toFixed(2)),
         isEventDay: reportsData.cbbc.isEventDay
       },
-      optionsReport: {
-        asOfDate: stale.optDate,
-        ivRank: o.ivRank, maxPain: o.maxPain,
-        ci95: [o.ci95Low, o.ci95High],
-        futuresOiDirection: o.futuresOiDirection,
-        rolloverNextPct: o.rollover.rollPct
-      },
+      optionsReport: optPayload,
       hsiTerminalGate: {
         asOfDate: stale.termDate,
         staleSource: stale.isOverride ? 'manual_test_override' : 'auto_computed',
@@ -3398,26 +3628,28 @@
   }
 
   function generateLocalJointReport() {
-    if (!state.data) { showToast('正在載入實盤行情，請稍候 1 秒再生成'); return; }
+    if (!state.data) { showToast('正在載入 EOD 數據，請稍候 1 秒再生成'); return; }
     const d = state.data, m = d.meta, o = reportsData.options;
+    const hsiActive = isHsiSelected();
     const stale = computeStaleInfo(), locked = stale.locked;
+    const conc = getHeavyZoneConcentration();
+    const ci = getValidCi95(o);
     const hsi = state.indexCache['^HSI'], ixic = state.indexCache['^IXIC'], dji = state.indexCache['^DJI'];
     const sb = getWeightedSouthbound();
 
-    document.getElementById('aiOutputWrap').innerHTML = `
-      <div class="ai-output">
-        <div class="ai-block">
-          <h4>1. 三大指數跨市場脈搏 + 當前標的定性</h4>
-          <ul>
-            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> [${d.last.date}] 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${fmtVolRatio(d.volRatio, '未能核實（缺成交量）')}。</li>
-            <li>跨市場對照：恒指 ${hsi ? `${fmtVal(hsi.last.close, hsi.meta)} (${hsi.regime.trendTag})` : '未能核實'} ｜ 納指 ${ixic ? `${fmtVal(ixic.last.close, ixic.meta)} (${ixic.regime.trendTag})` : '未能核實'} ｜ 道指 ${dji ? `${fmtVal(dji.last.close, dji.meta)} (${dji.regime.trendTag})` : '未能核實'}。</li>
-          </ul>
+    const block23Html = !hsiActive
+      ? `
+        <div class="ai-block full" style="border-color:rgba(239,68,68,0.45);background:rgba(239,68,68,0.08);">
+          <h4>⛔ 2–3. HSI 三報告聯合結論已停用（非 ^HSI 標的）</h4>
+          <p>當前分析標的為 <strong>${escapeHtml(m.symbol)} (${escapeHtml(m.name)})</strong>，並非恒生指數 (^HSI)。牛熊證街貨、HKEX 期權 OI 牆與 HSI 終端回測不適用於本標的，故系統已自動停用三報告聯合結論。如需檢視三報告共振，請切換回 <strong>^HSI</strong>。</p>
         </div>
+      `
+      : `
         <div class="ai-block">
           <h4>2. 港股牛熊證 + 期權 OI 牆聯合審計</h4>
           <ul>
-            <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨磁吸率已封頂於 <strong>${getCappedMagnetRate().toFixed(1)}%</strong>；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
-            <li>期權結構 [${escapeHtml(stale.optDate)}]：IV Rank ${o.ivRank}%，95% 置信區間 <strong>${o.ci95Low.toLocaleString()} ~ ${o.ci95High.toLocaleString()}</strong>，Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
+            <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨集中度指數（非概率）<strong>${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'}</strong>（公式：${conc.formula}）；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
+            <li>期權結構 [${escapeHtml(stale.optDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：IV Rank ${o.ivRank}%，${ci ? `95% 置信區間 <strong>${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}</strong>（${escapeHtml(ci.method)}・到期 ${escapeHtml(ci.expiry)}），` : ''}Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
           </ul>
         </div>
         <div class="ai-block">
@@ -3427,20 +3659,32 @@
             <li>策略穩健度：Walk-Forward 累計回報 +${reportsData.terminal.cumReturnPct}%（LOO 剔除測試後仍保留 +${reportsData.terminal.looReturnPct}%，OOS Sharpe ${reportsData.terminal.oosSharpe}，最大回撤 ${reportsData.terminal.maxDrawdownPct}%）。</li>
           </ul>
         </div>
+      `;
+
+    document.getElementById('aiOutputWrap').innerHTML = `
+      <div class="ai-output">
         <div class="ai-block">
-          <h4>4. 風險提示與失效條件</h4>
+          <h4>1. 三大指數 EOD 脈搏 + 當前標的定性</h4>
           <ul>
-            ${(d.riskNotes.length ? d.riskNotes : ['目前未見極端技術背離，須提防外圍跳空與數據延遲']).map(r => `<li>${r}</li>`).join('')}
-            <li>屬性標註：主圖來源「${state.sourceLabel}」；三報告數據狀態「${reportsData.isVerifiedImport ? '用戶導入實盤' : '示範模擬快照（實戰前須導入最新 JSON 核實）'}」。</li>
+            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> [EOD ${d.last.date}・${formatAgeFromDate(d.last.date)}] 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${fmtVolRatio(d.volRatio, '未能核實（缺成交量）')}。</li>
+            <li>跨市場對照：恒指 ${hsi ? `${fmtVal(hsi.last.close, hsi.meta)} (${hsi.regime.trendTag})` : '未能核實'} ｜ 納指 ${ixic ? `${fmtVal(ixic.last.close, ixic.meta)} (${ixic.regime.trendTag})` : '未能核實'} ｜ 道指 ${dji ? `${fmtVal(dji.last.close, dji.meta)} (${dji.regime.trendTag})` : '未能核實'}。</li>
+          </ul>
+        </div>
+        ${block23Html}
+        <div class="ai-block">
+          <h4>4. 風險提示與數據屬性</h4>
+          <ul>
+            ${(d.riskNotes.length ? d.riskNotes : ['目前未見極端技術背離，須提防外圍跳空與 EOD 延遲']).map(r => `<li>${r}</li>`).join('')}
+            <li>屬性標註：主圖來源「${state.sourceLabel}」；${hsiActive ? `三報告狀態「${reportsData.isVerifiedImport ? '用戶導入快照' : '示範模擬快照（實戰前須導入最新 JSON 核實）'}」` : '非 ^HSI 標的，已停用 HSI 三報告聯合結論'}。</li>
           </ul>
         </div>
       </div>
     `;
-    showToast('已生成「主圖 + 三報告」聯合量化研究報告');
+    showToast(hsiActive ? '已生成「主圖 + 三報告」聯合量化研究報告' : `已生成 ${m.symbol} 技術報告（已停用 HSI 三報告結論）`);
   }
 
   async function generateLiveAI() {
-    if (!state.data) { showToast('正在載入實盤行情，請稍候 1 秒再生成'); return; }
+    if (!state.data) { showToast('正在載入 EOD 數據，請稍候 1 秒再生成'); return; }
     if (!config.aiKey) { showToast('尚未填寫 AI Key，已生成免費本地聯合報告'); generateLocalJointReport(); return; }
     const payload = buildCompactPayload();
     const prompt = `你是嚴謹的港股／美股量化研究分析師。請根據以下 JSON（含主圖技術指標、港股牛熊證報告、期權 OI 牆報告、HSI 終端 Stale Data 風控閘門），以繁體中文輸出專業聯合分析。嚴禁編造任何未提供數字，不可給買賣指令或回報保證：\n\n${JSON.stringify(payload, null, 2)}`;
@@ -3590,6 +3834,7 @@
   });
 
   // Topbar, Entries, Events, CSV, AI, Settings
+  window.__switchToHsi = () => { loadTicker('^HSI'); showToast('已切換回 ^HSI 恒生指數'); };
   window.__delEntry = i => { allEntries[state.data.meta.symbol].splice(i, 1); saveJSON(STORAGE_KEYS.ENTRIES, allEntries); renderEntries(); renderSummaryCards(); drawMainChart(); };
   window.__delEvent = id => { allEvents[state.data.meta.symbol] = allEvents[state.data.meta.symbol].filter(e => e.id !== id); saveJSON(STORAGE_KEYS.EVENTS, allEvents); renderEvents(); drawMainChart(); };
 
@@ -3685,7 +3930,7 @@
     };
     saveJSON(STORAGE_KEYS.CFG, config); applyColorScheme(); sModal.classList.remove('open');
     state.liveCache = {};
-    showToast('設定已儲存，正在重新抓取實盤數據...');
+    showToast('設定已儲存，正在重新抓取 EOD 收市數據...');
     fetchThreeIndicesLive(true).then(() => {
       if (!['^HSI', '^IXIC', '^DJI'].includes(state.symbol)) loadTicker(state.symbol, true);
     });
@@ -3707,7 +3952,7 @@
     state.repoMarketLoadedAt = 0;
     showToast('已清空本機行情快取，下次按「🔄 手動更新行情」將重新抓取');
     const statusEl = document.getElementById('pulseStatusText');
-    if (statusEl) statusEl.innerHTML = '<span class="text-warn">快取已清空・請按右側「🔄 手動更新行情」抓取最新實盤</span>';
+    if (statusEl) statusEl.innerHTML = '<span class="text-warn">快取已清空・請按右側「🔄 手動更新 EOD 行情」重新抓取</span>';
   });
 
   window.addEventListener('resize', () => {
