@@ -382,7 +382,7 @@
   }
   .ai-output { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 820px) { .ai-output { grid-template-columns: 1fr; } }
-  .ai-block { background: rgba(11, 18, 32, 0.85); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .ai-block { background: rgba(11, 18, 32, 0.85); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-wrap: anywhere; word-break: break-word; min-width: 0; }
   .ai-block h4 { font-size: 12px; font-weight: 700; color: #c4b5fd; margin-bottom: 6px; }
   .ai-block p, .ai-block li { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
   .ai-block ul { padding-left: 16px; }
@@ -574,6 +574,27 @@
   .mod-pill-card.is-warn  { border-left: 3px solid var(--warn); background: rgba(120, 53, 15, 0.14); }
   .mod-pill-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: #f8fafc; }
   .mod-pill-sub { font-size: 12px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .import-err-box {
+    margin-top: 8px; padding: 10px 12px; border-radius: 7px;
+    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fecaca; font-size: 12.5px; line-height: 1.55; display: none;
+  }
+  .import-err-box ul { padding-left: 18px; margin-top: 4px; }
+  .import-diff-box {
+    margin-top: 10px; padding: 10px 12px; border-radius: 7px;
+    background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #e0f2fe; font-size: 12px; display: none;
+  }
+  .import-diff-box table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12px; }
+  .import-diff-box th, .import-diff-box td {
+    padding: 5px 6px; border-bottom: 1px solid rgba(51, 65, 85, 0.6); text-align: left;
+  }
+  .import-diff-box th { color: #93c5fd; font-weight: 700; }
+  .ticker-err-banner {
+    display: none; margin-bottom: 10px; padding: 12px 14px; border-radius: 8px;
+    background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fecaca; font-size: 12.5px; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
 </style>
 </head>
 <body>
@@ -688,6 +709,7 @@
       <button id="btnAtrHelp" type="button" class="btn btn-help-circle" title="查看 2×ATR 防守帶公式、三步用法與免責說明">？</button>
     </div>
 
+    <div id="tickerErrorBanner" class="ticker-err-banner"></div>
     <div class="ohlc-bar num" id="ohlcBar"><span>載入圖表數據中...</span></div>
 
     <div class="legend-hint">
@@ -785,6 +807,7 @@
               </div>
               <button id="btnUpdateCbbc" class="btn btn-primary" style="height:31px;justify-content:center;">重繪圖表</button>
             </div>
+            <div id="cbbcTrialError" class="help-txt text-bear" style="display:none;margin-top:6px;"></div>
           </div>
         </div>
       </div>
@@ -1074,12 +1097,18 @@
         <textarea id="reportJsonTextarea" rows="12" class="num" style="font-size:12px;"></textarea>
       </div>
       <div class="help-txt">
-        可貼上來自你本地 <code>hsi-options-terminal</code>、<code>hk-futures-v43</code> 或盤後審計工具輸出的 JSON；欄位缺失會自動標註 <code>未能核實</code>，重貨集中度指數上限封頂 90%，95% 置信區間須同時具備方法與到期日才會顯示。
+        導入前會執行嚴格 Schema 驗證（拒絕空物件、缺失必填欄位、型別錯誤及不合理日期），並顯示變更前後差異預覽，確認後方覆蓋現有數據。
       </div>
+      <div id="reportImportErrors" class="import-err-box"></div>
+      <div id="reportImportDiffBox" class="import-diff-box"></div>
     </div>
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
       <button id="btnResetReportJson" class="btn">還原預設示範快照</button>
-      <button id="btnApplyReportJson" class="btn btn-primary">驗證並套用至三大報告圖表</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnCancelReportDiff" class="btn" style="display:none;">↩️ 返回修改</button>
+        <button id="btnApplyReportJson" class="btn btn-primary">🔍 驗證結構並預覽差異</button>
+        <button id="btnConfirmReportImport" class="btn btn-amber" style="display:none;">✅ 確認差異並覆蓋導入</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1139,6 +1168,7 @@
     provider: 'auto',
     updatePolicy: 'manual',
     cbbcSource: 'auto',
+    tfBars: 130,
     twelveKey: '',
     eodhdKey: '',
     aiProvider: 'gemini',
@@ -1270,12 +1300,62 @@
     const d = v < 10 ? 3 : 2;
     return `${meta ? meta.prefix : ''}${v.toFixed(d)}`;
   }
-  function fmtVol(v) {
+  function fmtSigned(v, dec = 2, suffix = '') {
+    if (v == null || !isFinite(Number(v))) return '未能核實';
+    const n = Number(v);
+    const absStr = Math.abs(n).toFixed(dec);
+    if (n > 0) return `+${absStr}${suffix}`;
+    if (n < 0) return `-${absStr}${suffix}`;
+    return `${(0).toFixed(dec)}${suffix}`;
+  }
+
+  function fmtSignedHkd(v) {
+    if (v == null || !isFinite(Number(v))) return '未能核實';
+    const n = Number(v);
+    const absStr = Math.abs(n).toLocaleString();
+    if (n > 0) return `+HK$${absStr}`;
+    if (n < 0) return `-HK$${absStr}`;
+    return `HK$0`;
+  }
+
+  function localizeError(err) {
+    const raw = String((err && err.message) ? err.message : (err || '')).trim();
+    if (!raw) return '連線發生未知錯誤';
+    if (/[\u4e00-\u9fff]/.test(raw) && !/Unexpected|Failed to fetch|AbortError|NetworkError|JSON/i.test(raw)) {
+      return raw;
+    }
+    const low = raw.toLowerCase();
+    if (low.includes('abort') || low.includes('timeout') || low.includes('逾時')) return '連線逾時（已達逾時上限，請檢查網絡或稍後再試）';
+    if (low.includes('failed to fetch') || low.includes('networkerror') || low.includes('load failed')) return '網絡連線失敗或被瀏覽器跨網域規則攔截';
+    if (low.includes('unexpected end of json') || low.includes('unexpected token') || low.includes('json')) return 'JSON 格式不正確或語法殘缺（請檢查引號、逗號及括號配對）';
+    if (low.includes('http 404') || low.includes('not found')) return '找不到此標的代號（HTTP 404）';
+    if (low.includes('http 403') || low.includes('forbidden')) return '數據源拒絕存取（HTTP 403）';
+    if (low.includes('http 429') || low.includes('rate limit') || low.includes('too many')) return '請求過於頻繁，已被暫時限流（HTTP 429）';
+    if (low.includes('http 500') || low.includes('http 502') || low.includes('http 503') || low.includes('http 504')) return '上游伺服器暫時異常，請稍後再試';
+    if (low.includes('api key') || low.includes('unauthorized') || low.includes('http 401')) return 'API Key 無效或未授權（HTTP 401）';
+    return `連線或解析異常（${raw.slice(0, 80)}）`;
+  }
+
+  function isValidTickerInput(raw) {
+    const s = String(raw || '').trim().toUpperCase();
+    if (!s || s.length > 20) return false;
+    if (['HSI', '^HSI', 'HK50', 'HSI.INDX', '恒指', '恆指', '恒生指數', '恆生指數', 'IXIC', '^IXIC', 'NDX', '^NDX', 'NASDAQ', 'NAS100', 'IXIC.INDX', '納指', '纳指', '納斯達克', '纳斯达克', 'DJI', '^DJI', 'DJIA', 'US30', 'DJI.INDX', '道指', '道瓊斯', '道琼斯'].includes(s)) {
+      return true;
+    }
+    if (/^\d{1,5}(\.HK)?$/.test(s)) return true;
+    if (/^HKEX:\d{1,5}$/.test(s) || /^\d{1,5}:HKEX$/.test(s)) return true;
+    if (/^\^?[A-Z]{1,6}([.-][A-Z]{1,3})?$/.test(s)) return true;
+    return false;
+  }
+
+  function fmtVol(v, meta = null) {
     if (v == null || !isFinite(v) || v <= 0) return '--';
-    if (v >= 1e8) return (v / 1e8).toFixed(2) + '億';
-    if (v >= 1e6) return (v / 1e6).toFixed(2) + 'M';
-    if (v >= 1e3) return (v / 1e3).toFixed(1) + 'K';
-    return String(Math.round(v));
+    // Yahoo Finance & HKEX EOD volume is share count (股), NOT HKD turnover
+    const unit = '股';
+    if (v >= 1e8) return (v / 1e8).toFixed(2) + '億' + unit;
+    if (v >= 1e6) return (v / 1e6).toFixed(2) + '百萬' + unit;
+    if (v >= 1e4) return (v / 1e4).toFixed(1) + '萬' + unit;
+    return Math.round(v).toLocaleString() + unit;
   }
   function calcPositiveVolSMA(vols, p = 20) {
     const out = new Array(vols.length).fill(null);
@@ -1884,7 +1964,8 @@
     };
   }
 
-  async function fetchMarketData(meta, forceRefresh = false) {
+  const FETCH_TIMEOUT_MS = 12000;
+  async function fetchMarketData(meta, forceRefresh = false, allowDemoFallback = false) {
     const p = config.provider;
 
     // 1. Check persistent localStorage cache first (respects 'manual' & 'daily' update policies)
@@ -1922,12 +2003,21 @@
       if (p === 'repo') {
         const staleCache = getCachedLiveSymbol(meta.symbol, true);
         if (staleCache) return staleCache;
+        if (allowDemoFallback && KNOWN_ASSETS[meta.symbol]) {
+          return {
+            bars: generateDemoBars(meta.symbol),
+            source: '離線示範數據（market_data.json 未收錄此代號）',
+            mode: 'demo',
+            name: meta.name,
+            failedReason: 'market_data.json 未收錄此代號'
+          };
+        }
         return {
-          bars: generateDemoBars(meta.symbol),
-          source: 'market_data.json 暫未收錄此代號（請在 GitHub Actions 執行抓取或切回自動模式）',
-          mode: 'demo',
+          bars: null,
+          source: '抓取失敗',
+          mode: 'error',
           name: meta.name,
-          failedReason: 'market_data.json 未包含此代號'
+          failedReason: 'market_data.json 未收錄此代號（目前設定為只讀 GitHub 數據檔模式）'
         };
       }
     }
@@ -1948,20 +2038,29 @@
       tryChain.push(() => fetchYahooProxy(meta), () => fetchStooqProxy(meta));
     }
 
+    const deadline = Date.now() + FETCH_TIMEOUT_MS;
     for (const fetcher of tryChain) {
+      const remMs = deadline - Date.now();
+      if (remMs <= 200) {
+        errors.push('已達 12 秒連線逾時上限');
+        break;
+      }
       try {
-        const res = await fetcher();
+        const res = await Promise.race([
+          fetcher(),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('已達 12 秒連線逾時上限')), remMs))
+        ]);
         if (res && res.bars && res.bars.length >= 25) {
           state.liveCache[meta.symbol] = { result: res, ts: Date.now() };
           savePersistentSymbol(meta.symbol, res);
           return res;
         }
       } catch (err) {
-        errors.push(err && err.message ? err.message : String(err));
+        errors.push(localizeError(err));
       }
     }
 
-    // If live refresh failed, fall back to any previous cached real data before Demo!
+    // If live refresh failed, fall back to any previous cached real data for THIS SAME symbol!
     const fallbackCached = getCachedLiveSymbol(meta.symbol, true);
     if (fallbackCached) {
       return {
@@ -1970,12 +2069,23 @@
       };
     }
 
+    const reasonZh = errors[0] || '找不到此代號或線上數據源暫不可用';
+    if (allowDemoFallback && KNOWN_ASSETS[meta.symbol]) {
+      return {
+        bars: generateDemoBars(meta.symbol),
+        source: `離線示範備援（線上抓取失敗：${reasonZh}）`,
+        mode: 'demo',
+        name: meta.name,
+        failedReason: reasonZh
+      };
+    }
+
     return {
-      bars: generateDemoBars(meta.symbol),
-      source: `離線示範備援（線上抓取失敗：${errors[0] || '網絡或代理受限'}）`,
-      mode: 'demo',
+      bars: null,
+      source: `抓取失敗：${reasonZh}`,
+      mode: 'error',
       name: meta.name,
-      failedReason: errors[0] || '線上代理暫不可用'
+      failedReason: reasonZh
     };
   }
 
@@ -2358,7 +2468,9 @@
     optionsAutoMeta: null,
     southboundAutoMeta: null,
     terminalAutoMeta: null,
-    userSpotOverride: false
+    userSpotOverride: false,
+    loadToken: 0,
+    pendingImportJson: null
   };
 
   function syncSpotHsiFromLive(hsiData, mode) {
@@ -2402,7 +2514,7 @@
 
     await Promise.all(syms.map(async sym => {
       const meta = normalizeSymbol(sym);
-      const res = await fetchMarketData(meta, forceRefresh);
+      const res = await fetchMarketData(meta, forceRefresh, true);
       meta.name = res.name || meta.name;
       const analyzed = analyzeStock(res.bars, meta);
       analyzed._mode = res.mode;
@@ -2513,8 +2625,112 @@
     });
   }
 
+  function drawMainCanvasMessage(title, subtitle, isError = false) {
+    const cssH = mainCanvas.parentElement && mainCanvas.parentElement.clientWidth < 640 ? 320 : 380;
+    const { c: ctx, w, h } = prepCanvas(mainCanvas, cssH);
+    ctx.fillStyle = '#090f1c';
+    ctx.fillRect(0, 0, w, h);
+    const bw = Math.min(w - 32, 540), bh = 112;
+    const bx = (w - bw) / 2, by = (h - bh) / 2;
+    ctx.fillStyle = isError ? 'rgba(127, 29, 29, 0.35)' : 'rgba(15, 23, 42, 0.85)';
+    ctx.strokeStyle = isError ? '#ef4444' : '#38bdf8';
+    ctx.lineWidth = 1.5;
+    drawRoundRectPath(ctx, bx, by, bw, bh, 10);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = isError ? '#fecaca' : '#e0f2fe';
+    ctx.font = 'bold 15px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, w / 2, by + 44, bw - 24);
+    ctx.fillStyle = isError ? '#fca5a5' : '#94a3b8';
+    ctx.font = '12.5px sans-serif';
+    ctx.fillText(subtitle, w / 2, by + 76, bw - 24);
+  }
+
+  function clearMainTickerView(symLabel, nameLabel, statusKind, detailMsg) {
+    const isErr = statusKind === 'error';
+    state.data = null;
+    state.lastAiSymbol = null;
+    state.hoverIdx = -1;
+
+    document.getElementById('dispSymbol').textContent = symLabel;
+    document.getElementById('dispName').textContent = nameLabel;
+    document.getElementById('dispPrice').textContent = '--';
+    const ce = document.getElementById('dispChange');
+    ce.textContent = '--';
+    ce.className = 'symbol-chg num text-muted';
+    const rp = document.getElementById('dispRegimePill');
+    rp.textContent = isErr ? '抓取失敗' : '載入中...';
+    rp.className = `pill ${isErr ? 'pill-bear' : 'pill-blue'}`;
+    const atrPill = document.getElementById('dispAtrStatusPill');
+    if (atrPill) {
+      atrPill.textContent = isErr ? '🛡️ 2×ATR：無可用數據' : '🛡️ 2×ATR：計算中...';
+      atrPill.className = 'pill pill-neutral';
+    }
+    document.getElementById('dispSource').textContent = isErr ? `數據狀態：${detailMsg}` : `數據來源：${detailMsg}`;
+    document.getElementById('dispAtr').textContent = '--';
+    document.getElementById('dispVolRatio').textContent = '--';
+    const db = document.getElementById('dispDelayBadge');
+    if (db) db.textContent = isErr ? `抓取失敗（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒）` : `正在抓取 EOD 數據（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒）...`;
+    const mb = document.getElementById('modeBadge');
+    if (mb) {
+      mb.textContent = isErr ? `載入失敗・${symLabel}` : `載入中・${symLabel}`;
+      mb.className = `mode-badge ${isErr ? 'mode-demo' : 'mode-csv'}`;
+    }
+
+    const errBanner = document.getElementById('tickerErrorBanner');
+    if (errBanner) {
+      if (isErr) {
+        errBanner.style.display = 'flex';
+        errBanner.innerHTML = `<div><strong>⛔ 無法載入「${escapeHtml(symLabel)}」：</strong>${escapeHtml(detailMsg)}（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒；已清空舊標的圖表與數據，避免新代號配舊圖）</div><button class="btn btn-sm btn-primary" onclick="window.__switchToHsi()">🔄 返回 ^HSI</button>`;
+      } else {
+        errBanner.style.display = 'none';
+      }
+    }
+
+    document.getElementById('ohlcBar').innerHTML = isErr
+      ? `<span class="text-bear">⛔ ${escapeHtml(symLabel)} 載入失敗：${escapeHtml(detailMsg)}</span>`
+      : `<span class="text-cyan">⏳ 正在抓取 ${escapeHtml(symLabel)} 最新 EOD 數據（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒），舊標的畫面已清除...</span>`;
+    document.getElementById('inspectorBanner').innerHTML = isErr
+      ? `<span class="text-bear">⛔ 無可用 K 線數據，請檢查代號格式或切換回有效標的。</span><span class="num text-muted">逾時上限 ${FETCH_TIMEOUT_MS / 1000}s</span>`
+      : `<span>⏳ 載入中，請稍候...</span><span class="num text-muted">逾時上限 ${FETCH_TIMEOUT_MS / 1000}s</span>`;
+
+    drawMainCanvasMessage(
+      isErr ? `⛔ 無法載入 ${symLabel}` : `⏳ 正在抓取 ${symLabel} EOD 數據...`,
+      isErr ? `${detailMsg}（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒）` : `正在向數據源查詢（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒）`,
+      isErr
+    );
+
+    const placeholder = isErr
+      ? `<div class="empty-state" style="border-color:rgba(239,68,68,0.45);color:#fecaca;">⛔ 「${escapeHtml(symLabel)}」載入失敗（${escapeHtml(detailMsg)}），已遮蔽舊標的數據。請輸入正確代號或返回 ^HSI。</div>`
+      : `<div class="empty-state">⏳ 正在載入 ${escapeHtml(symLabel)} 數據，舊標的內容已暫時清空...</div>`;
+
+    document.getElementById('buyTitleSym').textContent = symLabel;
+    document.getElementById('summaryTitleSym').textContent = symLabel;
+    document.getElementById('entryListWrap').innerHTML = placeholder;
+    document.getElementById('eventListWrap').innerHTML = placeholder;
+    document.getElementById('eventCompareContent').innerHTML = isErr ? '因標的載入失敗，事件對比已暫停。' : '載入中...';
+    document.getElementById('summaryGrid').innerHTML = `<div class="summary-card" style="grid-column:1/-1;">${placeholder}</div>`;
+    document.getElementById('aiTargetMeta').textContent = isErr ? `分析對象：${symLabel}（載入失敗）` : `分析對象：${symLabel}（載入中...）`;
+    document.getElementById('aiOutputWrap').innerHTML = placeholder;
+  }
+
   async function loadTicker(rawInput, forceRefresh = false) {
-    const meta = normalizeSymbol(rawInput);
+    const rawTrim = String(rawInput || '').trim();
+    if (!rawTrim) {
+      showToast('請輸入股票或指數代號（例如 ^HSI、0700、NVDA）', 3000);
+      return;
+    }
+    const token = ++state.loadToken;
+    if (!isValidTickerInput(rawTrim)) {
+      const errMsg = `代號格式無效「${rawTrim}」，請輸入正確港股（如 0700）、美股（如 NVDA）或指數（^HSI / ^IXIC / ^DJI）`;
+      state.symbol = rawTrim.toUpperCase();
+      document.querySelectorAll('.ticker-chip').forEach(b => b.classList.remove('active'));
+      clearMainTickerView(rawTrim.toUpperCase(), '無效代號', 'error', errMsg);
+      showToast(`⛔ ${errMsg}`, 4200);
+      return;
+    }
+
+    const meta = normalizeSymbol(rawTrim);
     if (!meta) return;
     state.symbol = meta.symbol;
     document.getElementById('tickerInput').value = meta.symbol;
@@ -2523,6 +2739,8 @@
     // If it's one of the 3 cached indices and not forcing refresh, switch instantaneously
     if (!forceRefresh && state.indexCache[meta.symbol] && state.indexMetaStatus[meta.symbol] !== 'loading') {
       const cached = state.indexCache[meta.symbol];
+      const errBanner = document.getElementById('tickerErrorBanner');
+      if (errBanner) errBanner.style.display = 'none';
       state.data = cached;
       state.mode = cached._mode || 'demo';
       state.sourceLabel = cached._source || '快取數據';
@@ -2535,11 +2753,22 @@
       return;
     }
 
-    document.getElementById('dispSymbol').textContent = meta.symbol;
-    document.getElementById('dispName').textContent = meta.name;
-    document.getElementById('dispSource').textContent = '數據來源：正在抓取最新 EOD 收市數據...';
+    // Immediately clear/mask old ticker's price, chart, summary, entries & events so new ticker NEVER pairs with old chart!
+    clearMainTickerView(meta.symbol, meta.name, 'loading', `正在抓取 ${meta.symbol} 最新 EOD 收市數據（逾時上限 ${FETCH_TIMEOUT_MS / 1000} 秒）...`);
 
-    const result = await fetchMarketData(meta, forceRefresh);
+    const allowDemo = (config.provider === 'demo' && Boolean(KNOWN_ASSETS[meta.symbol]));
+    const result = await fetchMarketData(meta, forceRefresh, allowDemo);
+    if (token !== state.loadToken) return;
+
+    if (!result || result.mode === 'error' || !Array.isArray(result.bars) || result.bars.length < 25) {
+      const errMsg = result && result.failedReason ? result.failedReason : '找不到此代號或數據源暫時無回應';
+      clearMainTickerView(meta.symbol, meta.name, 'error', errMsg);
+      showToast(`⛔ 無法載入 ${meta.symbol}：${errMsg}`, 4500);
+      return;
+    }
+
+    const errBanner = document.getElementById('tickerErrorBanner');
+    if (errBanner) errBanner.style.display = 'none';
     meta.name = result.name || meta.name;
     state.sourceLabel = result.source;
     state.mode = result.mode;
@@ -2621,7 +2850,41 @@
     }
   };
 
+  function updateCbbcSourceDropdownLabels() {
+    const selEl = document.getElementById('selCbbcSource');
+    if (!selEl) return;
+    const multi = state.cbbcMultiData;
+    const sources = multi && multi.sources ? multi.sources : null;
+    const availList = sources ? CBBC_PRIORITY.filter(k => sources[k] && sources[k].isRealData) : [];
+    const availNames = availList.map(k => (sources[k].name || (CBBC_CATALOG[k] && CBBC_CATALOG[k].name) || k));
+
+    Array.from(selEl.options).forEach(opt => {
+      const v = opt.value;
+      if (v === 'auto') {
+        opt.textContent = sources
+          ? `自動（${availList.length}/4 可用：${availNames.join('、') || '全部失敗'}）`
+          : '自動（中信→瑞銀→摩通→中銀）';
+        return;
+      }
+      const baseName = (CBBC_CATALOG[v] && CBBC_CATALOG[v].name) || v;
+      if (!sources || !sources[v]) {
+        opt.textContent = `${baseName}（未載入）`;
+        return;
+      }
+      const it = sources[v];
+      const tShort = it.fetchedAtHkt ? it.fetchedAtHkt.replace(' HKT', '') : (it.asOfDate || '--');
+      if (it.fetchStatus === 'ok' && it.isRealData) {
+        opt.textContent = `${baseName}（✅ 成功・${tShort}）`;
+      } else if (it.isRealData && it.asOfDate) {
+        opt.textContent = `${baseName}（⚠️ 失敗・保留 ${it.asOfDate}）`;
+      } else {
+        opt.textContent = `${baseName}（❌ 抓取失敗）`;
+      }
+    });
+  }
+
   function applySelectedCbbcSource() {
+    updateCbbcSourceDropdownLabels();
     const pref = config.cbbcSource || 'auto';
     const selEl = document.getElementById('selCbbcSource');
     if (selEl && selEl.value !== pref) selEl.value = pref;
@@ -2710,7 +2973,8 @@
         lastAttemptAtHkt: multi.lastAttemptAtHkt || chosen.lastAttemptAtHkt || null,
         fallbackMessage: fallbackReason,
         succeededSources: multi.succeededSources || [],
-        failedSources: multi.failedSources || []
+        failedSources: multi.failedSources || [],
+        realAvailableIds: CBBC_PRIORITY.filter(k => sources[k] && sources[k].isRealData)
       };
     } else {
       // ALL 4 sources failed with zero historical real data — never masquerade demo as real!
@@ -3533,10 +3797,14 @@
       const prefLabel = (config.cbbcSource && config.cbbcSource !== 'auto' && CBBC_CATALOG[config.cbbcSource])
         ? CBBC_CATALOG[config.cbbcSource].name
         : '自動（優先序）';
+      const realAvail = (autoM && Array.isArray(autoM.realAvailableIds)) ? autoM.realAvailableIds : [];
+      const multiSwitchHint = realAvail.length <= 1
+        ? `⚠️ <strong>其餘來源抓取失敗，目前只有 ${escapeHtml(autoM ? autoM.activeName : '單一來源')} 數據</strong>（詳見 <code>debug_cbbc/fetch_log.json</code>）。`
+        : `目前有 ${realAvail.length} 間證券行真實數據可供於右上角「牛熊來源」對照切換。`;
       if (autoM && autoM.fetchStatus === 'ok' && autoM.isRealData) {
-        cbbcLine = `<div><strong>✅ 牛熊證街貨目前使用：${escapeHtml(autoM.activeName)}</strong>（數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜首選設定：${escapeHtml(prefLabel)}｜抓取時間：${escapeHtml(autoM.fetchedAtHkt || '--')}）。可隨時於右上角「牛熊來源」即時切換不同證券行口徑，毋須等待排程重跑。</div>`;
+        cbbcLine = `<div><strong>✅ 牛熊證街貨目前使用：${escapeHtml(autoM.activeName)}</strong>（數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜首選設定：${escapeHtml(prefLabel)}｜最後成功：${escapeHtml(autoM.fetchedAtHkt || '--')}）。${multiSwitchHint}</div>`;
       } else if (autoM && autoM.fetchStatus === 'fallback_or_retained' && autoM.isRealData) {
-        cbbcLine = `<div><strong>⚠️ ${escapeHtml(autoM.fallbackMessage)}</strong>（目前顯示來源：<strong>${escapeHtml(autoM.activeName)}</strong>｜數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜上次嘗試：${escapeHtml(autoM.lastAttemptAtHkt || '--')}）。詳情見 repo 內 <code>debug_cbbc/fetch_log.json</code>。</div>`;
+        cbbcLine = `<div><strong>⚠️ ${escapeHtml(autoM.fallbackMessage)}</strong>（目前顯示來源：<strong>${escapeHtml(autoM.activeName)}</strong>｜數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜最後成功：${escapeHtml(autoM.fetchedAtHkt || '--')}）。${realAvail.length <= 1 ? `其餘來源抓取失敗，目前只有 ${escapeHtml(autoM.activeName)} 數據。` : ''}詳情見 repo 內 <code>debug_cbbc/fetch_log.json</code>。</div>`;
       } else if (autoM && autoM.fetchStatus === 'failed_no_real_data') {
         cbbcLine = `<div><strong>⚠️ ${escapeHtml(autoM.fallbackMessage || '牛熊證全部來源自動抓取失敗')}（上次嘗試：${escapeHtml(autoM.lastAttemptAtHkt || '--')}）</strong>，暫顯示 <strong>${escapeHtml(stale.cbbcDate)} 示範快照（非真實數據）</strong>。請查閱 <code>debug_cbbc/fetch_log.json</code> 或手動按「📥 導入報告 JSON」。</div>`;
       }
@@ -3628,14 +3896,14 @@
         <div class="k-sub">${conc.totalVol > 0 ? `(${conc.maxBear}+${conc.maxBull})÷${conc.totalVol}・僅衡量集中度，非觸價概率` : conc.formula}</div>
       </div>
       <div class="kpi-box">
-        <div class="k-lbl">上方熊證最重貨區</div>
+        <div class="k-lbl">${!heaviestBear ? '熊證最重貨區' : (heaviestBear.mid > spot ? '上方熊證最重貨區' : '⚠️ 熊證最重貨區（已低於現貨・留意收回）')}</div>
         <div class="k-val num text-bull">${heaviestBear ? heaviestBear.zone : '未能核實'}</div>
-        <div class="k-sub">${heaviestBear ? `對沖張數 ${heaviestBear.bear.toLocaleString()}・距現貨 ${heaviestBear.mid - spot >= 0 ? '+' : ''}${heaviestBear.mid - spot} 點<br>計法：區間中位 ${heaviestBear.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
+        <div class="k-sub">${heaviestBear ? `對沖張數 ${heaviestBear.bear.toLocaleString()}・${heaviestBear.mid >= spot ? `高出現貨 +${(heaviestBear.mid - spot).toLocaleString()}` : `低於現貨 -${(spot - heaviestBear.mid).toLocaleString()}`} 點<br>計法：區間中位 ${heaviestBear.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
       </div>
       <div class="kpi-box">
-        <div class="k-lbl">下方牛證最重貨區</div>
+        <div class="k-lbl">${!heaviestBull ? '牛證最重貨區' : (heaviestBull.mid < spot ? '下方牛證最重貨區' : '⚠️ 牛證最重貨區（已高於現貨・留意收回）')}</div>
         <div class="k-val num text-bear">${heaviestBull ? heaviestBull.zone : '未能核實'}</div>
-        <div class="k-sub">${heaviestBull ? `對沖張數 ${heaviestBull.bull.toLocaleString()}・距現貨 ${heaviestBull.mid - spot >= 0 ? '+' : ''}${heaviestBull.mid - spot} 點<br>計法：區間中位 ${heaviestBull.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
+        <div class="k-sub">${heaviestBull ? `對沖張數 ${heaviestBull.bull.toLocaleString()}・${heaviestBull.mid >= spot ? `高出現貨 +${(heaviestBull.mid - spot).toLocaleString()}` : `低於現貨 -${(spot - heaviestBull.mid).toLocaleString()}`} 點<br>計法：區間中位 ${heaviestBull.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
       </div>
     `;
 
@@ -3964,9 +4232,14 @@
       ctx.fillText(`Spot ${exactSpot.toLocaleString()}`, Math.max(padL + 42, Math.min(w - padR - 42, sx)), padT - 6);
     }
 
-    const mx = strikeToX(o.maxPain);
-    ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
-    ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, padT + plotH); ctx.stroke();
+    if (o.maxPain != null && isFinite(Number(o.maxPain))) {
+      const mx = strikeToX(Number(o.maxPain));
+      ctx.strokeStyle = '#c084fc'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(mx, padT); ctx.lineTo(mx, padT + plotH); ctx.stroke();
+      ctx.fillStyle = '#d8b4fe'; ctx.font = 'bold 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+      const mpLabel = `Max Pain ${Number(o.maxPain).toLocaleString()}`;
+      ctx.fillText(mpLabel, Math.max(padL + 54, Math.min(w - padR - 54, mx)), padT + 12);
+    }
     ctx.restore();
 
     // Legend
@@ -4047,9 +4320,9 @@
       </div>
       <div class="kpi-box">
         <div class="k-lbl">回測累計回報（共 ${t.totalTrades} 筆交易）</div>
-        <div class="k-val num text-bull">+${t.cumReturnPct.toFixed(2)}%</div>
+        <div class="k-val num ${t.cumReturnPct >= 0 ? 'text-bull' : 'text-bear'}">${fmtSigned(t.cumReturnPct, 2, '%')}</div>
         <div class="k-sub">
-          累計淨利 HK$${t.cumPnlHkd.toLocaleString()}（不保證未來）<br>
+          累計淨利 ${fmtSignedHkd(t.cumPnlHkd)}（不保證未來）<br>
           期間：${escapeHtml(t.backtestPeriod || '未能核實')} ｜ 次數：${t.totalTrades} 筆<br>
           成本/滑點：${escapeHtml(t.costAssumption || '未能核實')}<br>
           基準：${escapeHtml(t.benchmark || '未能核實')}
@@ -4057,8 +4330,8 @@
       </div>
       <div class="kpi-box">
         <div class="k-lbl">Leave-One-Out 穩健回報</div>
-        <div class="k-val num text-cyan">+${t.looReturnPct.toFixed(2)}%</div>
-        <div class="k-sub">剔除極端盈利單後仍維持正向預期</div>
+        <div class="k-val num ${t.looReturnPct > 0 ? 'text-bull' : (t.looReturnPct < 0 ? 'text-bear' : 'text-muted')}">${fmtSigned(t.looReturnPct, 2, '%')}</div>
+        <div class="k-sub">${t.looReturnPct > 0 ? '剔除最大單筆盈利後仍維持正向回報' : (t.looReturnPct < 0 ? '⚠️ 剔除最大單筆盈利後轉為負回報（回報高度依賴極端單筆）' : '剔除最大單筆盈利後接近打和 (0.00%)')}</div>
       </div>
       <div class="kpi-box">
         <div class="k-lbl">OOS Sharpe / 最大回撤</div>
@@ -4360,7 +4633,7 @@
       <span class="ohlc-item"><span class="k">H</span>${fmtVal(b.high, meta)}</span>
       <span class="ohlc-item"><span class="k">L</span>${fmtVal(b.low, meta)}</span>
       <span class="ohlc-item"><span class="k">C</span><strong class="${cls}">${fmtVal(b.close, meta)} (${dp >= 0 ? '+' : ''}${dp.toFixed(2)}%)</strong></span>
-      <span class="ohlc-item"><span class="k">Vol</span>${fmtVol(b.volume)}</span>
+      <span class="ohlc-item" title="${meta && meta.isIndex ? 'Yahoo Finance 指數成交量單位為成份股成交股數（非港幣成交金額）' : '當日成交股數'}"><span class="k">${meta && meta.isIndex ? '成交股數(非金額)' : '成交股數'}</span>${fmtVol(b.volume, meta)}</span>
       <span class="ohlc-item" style="color:#fde047;"><span class="k" style="color:#fde047;">SMA20</span>${sma20[idx] != null ? fmtVal(sma20[idx], meta) : '--'}</span>
       <span class="ohlc-item" style="color:#a78bfa;"><span class="k" style="color:#a78bfa;">SMA50</span>${sma50[idx] != null ? fmtVal(sma50[idx], meta) : '--'}</span>
       ${atrHtml}
@@ -4537,13 +4810,17 @@
       const tq = entries.reduce((a, e) => a + (e.qty || 1), 0);
       const tc = entries.reduce((a, e) => a + e.price * (e.qty || 1), 0);
       const avg = tc / Math.max(1, tq), pct = ((d.last.close - avg) / avg) * 100;
-      const stop = d.last.close - 2 * d.atrLast;
+      const stopFromSpot = d.last.close - 2 * d.atrLast;
+      const stopFromEntry = avg - 2 * d.atrLast;
+      const chartTrailStop = d.atrStopLine[d.bars.length - 1];
       c1Badge = `<span class="pill ${pct >= 0 ? 'pill-bull' : 'pill-bear'}">${pct >= 0 ? '盈利中' : '浮虧中'}</span>`;
       c1Body = `
-        <div class="card-headline num ${pct >= 0 ? 'text-bull' : 'text-bear'}">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+        <div class="card-headline num ${pct >= 0 ? 'text-bull' : 'text-bear'}">${fmtSigned(pct, 2, '%')}</div>
         <div class="kv-list">
           <div class="kv-row"><span class="kv-k">加權平均成本</span><span class="kv-v num">${fmtVal(avg, m)}</span></div>
-          <div class="kv-row"><span class="kv-k">2×ATR 防守參考</span><span class="kv-v num text-cyan">${fmtVal(stop, m)}</span></div>
+          <div class="kv-row"><span class="kv-k">2×ATR 防守（入場價基準：成本−2×ATR）</span><span class="kv-v num text-warn">${fmtVal(stopFromEntry, m)}</span></div>
+          <div class="kv-row"><span class="kv-k">2×ATR 防守（現價基準：收市−2×ATR）</span><span class="kv-v num text-cyan">${fmtVal(stopFromSpot, m)}</span></div>
+          <div class="kv-row"><span class="kv-k">主圖 2×ATR 動態追蹤線</span><span class="kv-v num">${chartTrailStop != null ? fmtVal(chartTrailStop, m) : '未能核實'}</span></div>
           <div class="kv-row"><span class="kv-k">最近確認支持</span><span class="kv-v num">${d.sr.supports[0] ? fmtVal(d.sr.supports[0].price, m) : '未能核實'}</span></div>
         </div>
       `;
@@ -4554,7 +4831,7 @@
     const nearS = d.sr.supports[0], nearR = d.sr.resistances[0];
 
     document.getElementById('summaryGrid').innerHTML = `
-      <div class="summary-card"><div><div class="card-top"><span class="card-kicker">ENTRY PERFORMANCE</span>${c1Badge}</div>${c1Body}</div><div class="card-footnote">・2×ATR 動態防守參考有助避開常規波幅震倉</div></div>
+      <div class="summary-card"><div><div class="card-top"><span class="card-kicker">ENTRY PERFORMANCE</span>${c1Badge}</div>${c1Body}</div><div class="card-footnote">・已分開標明入場價基準（加權成本−2×ATR）、現價基準（收市−2×ATR）及主圖 Wilder 動態追蹤線，避免基準混淆</div></div>
       <div class="summary-card">
         <div>
           <div class="card-top"><span class="card-kicker">TREND ANALYSIS</span><span class="pill ${d.regime.badge}">${d.regime.trendTag}</span></div>
@@ -4586,7 +4863,7 @@
           <div class="card-headline">支持 ${nearS ? fmtVal(nearS.price, m) : '未能核實'} ｜ 阻力 ${nearR ? fmtVal(nearR.price, m) : '未能核實'}</div>
           <div class="kv-list">
             ${d.sr.supports.slice(0, 2).map(s => `<div class="kv-row"><span class="kv-k">支持 ×${s.touches}</span><span class="kv-v num text-bull">${fmtVal(s.price, m)} (${s.distPct.toFixed(2)}%)</span></div>`).join('')}
-            ${d.sr.resistances.slice(0, 2).map(r => `<div class="kv-row"><span class="kv-k">阻力 ×${r.touches}</span><span class="kv-v num text-bear">${fmtVal(r.price, m)} (+${r.distPct.toFixed(2)}%)</span></div>`).join('')}
+            ${d.sr.resistances.slice(0, 2).map(r => `<div class="kv-row"><span class="kv-k">阻力 ×${r.touches}</span><span class="kv-v num text-bear">${fmtVal(r.price, m)} (${fmtSigned(r.distPct, 2, '%')})</span></div>`).join('')}
           </div>
         </div>
         <div class="card-footnote">・需 ≥2 次 Swing 確認且位於現價 22% 範圍內</div>
@@ -4698,7 +4975,7 @@
   }
 
   function generateLocalJointReport() {
-    if (!state.data) { showToast('正在載入 EOD 數據，請稍候 1 秒再生成'); return; }
+    if (!state.data) { showToast('目前沒有已載入的有效標的數據，請先查詢有效代號'); return; }
     const d = state.data, m = d.meta, o = reportsData.options;
     const hsiActive = isHsiSelected();
     const stale = computeStaleInfo(), locked = stale.locked;
@@ -4714,29 +4991,63 @@
           <p>當前分析標的為 <strong>${escapeHtml(m.symbol)} (${escapeHtml(m.name)})</strong>，並非恒生指數 (^HSI)。牛熊證街貨、HKEX 期權 OI 牆與 HSI 終端回測不適用於本標的，故系統已自動停用三報告聯合結論。如需檢視三報告共振，請切換回 <strong>^HSI</strong>。</p>
         </div>
       `
-      : `
+      : (() => {
+        const cbbcSrcTag = reportsData.cbbc.isRealAuto
+          ? `自動抓取・${reportsData.cbbc.activeSourceName || '券商'}`
+          : (reportsData.isVerifiedImport ? '用戶導入快照' : '示範快照');
+        const sbSrcTag = reportsData.cbbc.southboundIsRealAuto
+          ? 'HKEX 港股通自動'
+          : (reportsData.isVerifiedImport ? '用戶導入快照' : '示範快照');
+        const optSrcTag = reportsData.options.isRealAuto
+          ? 'HKEX 自動抓取'
+          : (reportsData.isVerifiedImport ? '用戶導入快照' : '示範快照');
+        const termSrcTag = reportsData.terminal.isRealAuto
+          ? 'EOD 自動重算'
+          : (reportsData.isVerifiedImport ? '用戶導入快照' : '示範快照');
+        const ivRankStr = (o.ivRank != null && isFinite(Number(o.ivRank)))
+          ? `${Number(o.ivRank).toFixed(1)}%`
+          : '樣本不足（未足 5 日）';
+        const ivPctStr = (o.ivPct != null && isFinite(Number(o.ivPct)))
+          ? `ATM IV ${Number(o.ivPct).toFixed(1)}%`
+          : 'ATM IV 未能核實';
+        const maxPainStr = (o.maxPain != null && isFinite(Number(o.maxPain)))
+          ? `${Number(o.maxPain).toLocaleString()} 點`
+          : '未能核實';
+        const t = reportsData.terminal;
+        const looPhrase = t.looReturnPct > 0
+          ? `LOO 剔除最大單筆盈利後仍維持 ${fmtSigned(t.looReturnPct, 2, '%')}`
+          : (t.looReturnPct < 0
+            ? `LOO 剔除最大單筆盈利後轉為負回報 ${fmtSigned(t.looReturnPct, 2, '%')}`
+            : `LOO 剔除最大單筆盈利後為 0.00%`);
+        return `
         <div class="ai-block">
           <h4>2. 港股牛熊證 + 期權 OI 牆聯合審計</h4>
           <ul>
-            <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨集中度指數（非概率）<strong>${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'}</strong>（公式：${conc.formula}）；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
-            <li>期權結構 [${escapeHtml(stale.optDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：IV Rank ${o.ivRank}%，${(ci && !ci.isExpired) ? `95% 置信區間 <strong>${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}</strong>（中心：${escapeHtml(ci.centerLabel)}・${escapeHtml(ci.method)}・到期 ${escapeHtml(ci.expiry)}），` : (ci && ci.isExpired ? `95% 置信區間已於 ${escapeHtml(ci.expiry)} 到期並隱藏，` : '')}Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
+            <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}・${escapeHtml(cbbcSrcTag)}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨集中度指數（非概率）<strong>${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'}</strong>（公式：${conc.formula}）。</li>
+            <li>南向資金 [${escapeHtml(stale.sbDate)}・${escapeHtml(sbSrcTag)}]：加權主分 <strong>${fmtSigned(sb.primaryWeighted, 2, ' 億港元')}</strong>（原始總額 ${fmtSigned(sb.rawTotal, 2, ' 億')}）。</li>
+            <li>期權結構 [${escapeHtml(stale.optDate)}・${escapeHtml(optSrcTag)}]：IV Rank <strong>${ivRankStr}</strong>（${ivPctStr}），Max Pain <strong>${maxPainStr}</strong>，PCR(OI) ${o.pcrOi != null ? Number(o.pcrOi).toFixed(2) : '未能核實'}；${(ci && !ci.isExpired) ? `95% 置信區間 <strong>${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}</strong>（中心：${escapeHtml(ci.centerLabel)}・到期 ${escapeHtml(ci.expiry)}）；` : (ci && ci.isExpired ? `95% 置信區間已於 ${escapeHtml(ci.expiry)} 到期並隱藏；` : '')}期貨 OI 方向：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
           </ul>
         </div>
         <div class="ai-block">
-          <h4>3. HSI 終端計劃與風控閘門 [${escapeHtml(stale.termDate)}]</h4>
+          <h4>3. HSI 終端計劃與風控閘門 [${escapeHtml(stale.termDate)}・${escapeHtml(termSrcTag)}]</h4>
           <ul>
             <li>Stale Data 分模組閘門（${escapeHtml(stale.modeLabel)}）：${locked ? `觸發模組：<strong>${escapeHtml(stale.posTriggerText)}</strong> → <strong>強制鎖定核准倉位為 0 張</strong>` : '期權與終端均合規，可作 ATR 風險試算'}。</li>
-            <li>策略穩健度：Walk-Forward 累計回報 +${reportsData.terminal.cumReturnPct}%（LOO 剔除測試後仍保留 +${reportsData.terminal.looReturnPct}%，OOS Sharpe ${reportsData.terminal.oosSharpe}，最大回撤 ${reportsData.terminal.maxDrawdownPct}%）。</li>
+            <li>策略穩健度：Walk-Forward 累計回報 <strong>${fmtSigned(t.cumReturnPct, 2, '%')}</strong>（${looPhrase}，OOS Sharpe ${Number(t.oosSharpe).toFixed(2)}，最大回撤 ${Number(t.maxDrawdownPct).toFixed(2)}%）。</li>
           </ul>
         </div>
-      `;
+        `;
+      })();
+
+    const modAttrSummary = hsiActive
+      ? `牛熊「${reportsData.cbbc.isRealAuto ? `自動抓取・${reportsData.cbbc.activeSourceName || '券商'}` : (reportsData.isVerifiedImport ? '用戶導入' : '示範快照')} (${stale.cbbcDate})」｜南向「${reportsData.cbbc.southboundIsRealAuto ? 'HKEX 自動' : (reportsData.isVerifiedImport ? '用戶導入' : '示範快照')} (${stale.sbDate})」｜期權「${reportsData.options.isRealAuto ? 'HKEX 自動' : (reportsData.isVerifiedImport ? '用戶導入' : '示範快照')} (${stale.optDate})」｜終端「${reportsData.terminal.isRealAuto ? 'EOD 自動重算' : (reportsData.isVerifiedImport ? '用戶導入' : '示範快照')} (${stale.termDate})」`
+      : '非 ^HSI 標的，已停用 HSI 三報告聯合結論';
 
     document.getElementById('aiOutputWrap').innerHTML = `
       <div class="ai-output">
         <div class="ai-block">
           <h4>1. 三大指數 EOD 脈搏 + 當前標的定性</h4>
           <ul>
-            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> [EOD ${d.last.date}・${formatAgeFromDate(d.last.date)}] 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${fmtVolRatio(d.volRatio, '未能核實（缺成交量）')}。</li>
+            <li>當前分析標的：<strong>${m.symbol} (${m.name})</strong> [EOD ${d.last.date}・${formatAgeFromDate(d.last.date, m.market)}] 收報 <strong>${fmtVal(d.last.close, m)}</strong>，定性為「<strong>${d.regime.label}</strong>」，20 日量比 ${fmtVolRatio(d.volRatio, '未能核實（缺成交量）')}。</li>
             <li>跨市場對照：恒指 ${hsi ? `${fmtVal(hsi.last.close, hsi.meta)} (${hsi.regime.trendTag})` : '未能核實'} ｜ 納指 ${ixic ? `${fmtVal(ixic.last.close, ixic.meta)} (${ixic.regime.trendTag})` : '未能核實'} ｜ 道指 ${dji ? `${fmtVal(dji.last.close, dji.meta)} (${dji.regime.trendTag})` : '未能核實'}。</li>
           </ul>
         </div>
@@ -4745,7 +5056,7 @@
           <h4>4. 風險提示與數據屬性</h4>
           <ul>
             ${(d.riskNotes.length ? d.riskNotes : ['目前未見極端技術背離，須提防外圍跳空與 EOD 延遲']).map(r => `<li>${r}</li>`).join('')}
-            <li>屬性標註：主圖來源「${state.sourceLabel}」；${hsiActive ? `三報告狀態「${reportsData.isVerifiedImport ? '用戶導入快照' : '示範模擬快照（實戰前須導入最新 JSON 核實）'}」` : '非 ^HSI 標的，已停用 HSI 三報告聯合結論'}。</li>
+            <li>屬性標註：主圖來源「${escapeHtml(state.sourceLabel)}」；${escapeHtml(modAttrSummary)}。</li>
           </ul>
         </div>
       </div>
@@ -4754,9 +5065,36 @@
     showToast(hsiActive ? '已生成「主圖 + 三報告」聯合量化研究報告' : `已生成 ${m.symbol} 技術報告（已停用 HSI 三報告結論）`);
   }
 
+  window.__openAiKeySettings = () => {
+    document.getElementById('btnSettings').click();
+    setTimeout(() => {
+      const inp = document.getElementById('cfgAiKey');
+      if (inp) { inp.focus(); inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }, 80);
+  };
+
   async function generateLiveAI() {
-    if (!state.data) { showToast('正在載入 EOD 數據，請稍候 1 秒再生成'); return; }
-    if (!config.aiKey) { showToast('尚未填寫 AI Key，已生成免費本地聯合報告'); generateLocalJointReport(); return; }
+    if (!state.data) { showToast('目前沒有已載入的有效標的數據，請先查詢有效代號'); return; }
+    if (!config.aiKey) {
+      const wrap = document.getElementById('aiOutputWrap');
+      wrap.innerHTML = `
+        <div class="ai-block full" style="border-color:rgba(245,158,11,0.5);background:rgba(245,158,11,0.08);">
+          <h4 style="color:#fcd34d;">🔑 尚未設定 AI API Key（BYOK 模式需要自備 Key）</h4>
+          <p style="margin-bottom:10px;">你點擊了 <strong>Generate AI Analysis (BYOK)</strong>，但目前本機未填寫 Google Gemini 或 OpenAI API Key。請前往「⚙️ 設定」填寫 Key（僅存於本機瀏覽器），或先使用免費本地聯合量化報告。</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="window.__openAiKeySettings()">⚙️ 立即前往設定填寫 AI Key</button>
+            <button type="button" class="btn btn-sm" id="btnFallbackLocalFromByok">⚡ 改用免費本地聯合報告</button>
+          </div>
+        </div>
+      `;
+      const fbBtn = document.getElementById('btnFallbackLocalFromByok');
+      if (fbBtn) fbBtn.addEventListener('click', generateLocalJointReport);
+      showToast('⚠️ 尚未設定 AI API Key，請前往「⚙️ 設定」填寫 Key', 4000);
+      if (confirm('尚未設定 AI API Key（BYOK 模式需自備 Gemini 或 OpenAI Key）。要立即打開「⚙️ 設定」填寫嗎？')) {
+        window.__openAiKeySettings();
+      }
+      return;
+    }
     const payload = buildCompactPayload();
     const prompt = `你是嚴謹的港股／美股量化研究分析師。請根據以下 JSON（含主圖技術指標、港股牛熊證報告、期權 OI 牆報告、HSI 終端 Stale Data 風控閘門），以繁體中文輸出專業聯合分析。嚴禁編造任何未提供數字，不可給買賣指令或回報保證：\n\n${JSON.stringify(payload, null, 2)}`;
     const wrap = document.getElementById('aiOutputWrap');
@@ -4781,7 +5119,7 @@
       state.lastAiSymbol = state.data.meta.symbol;
       wrap.innerHTML = `<div class="ai-block full" style="white-space:pre-wrap;margin-top:8px;"><h4>✨ AI 量化研究報告 — ${escapeHtml(state.data.meta.symbol)} (BYOK)</h4><p>${escapeHtml(text)}</p></div>`;
     } catch (err) {
-      showToast(`Live AI 呼叫失敗（${err.message}），已切換本地報告`, 3500);
+      showToast(`線上 AI 呼叫失敗（${localizeError(err)}），已切換本地聯合報告`, 4200);
       generateLocalJointReport();
     }
   }
@@ -4847,16 +5185,23 @@
   });
 
   document.getElementById('btnUpdateCbbc').addEventListener('click', () => {
-    const sp = parseFloat(document.getElementById('inpCbbcSpot').value);
-    if (isFinite(sp) && sp > 0) {
-      reportsData.spotHsi = sp;
-      const mc = getMainHsiClose();
-      state.userSpotOverride = Boolean(mc == null || Math.abs(sp - mc) > 1.5);
+    const rawStr = String(document.getElementById('inpCbbcSpot').value || '').trim();
+    const errEl = document.getElementById('cbbcTrialError');
+    const sp = Number(rawStr);
+    if (!rawStr || !isFinite(sp) || sp < 5000 || sp > 80000) {
+      const msg = `❌ 輸入無效：請輸入 5,000 至 80,000 之間的恒指點位（目前輸入：「${rawStr || '空白'}」），未套用任何更改。`;
+      if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
+      showToast(msg, 4000);
+      return;
     }
+    if (errEl) { errEl.textContent = ''; errEl.style.display = 'none'; }
+    reportsData.spotHsi = Math.round(sp);
+    const mc = getMainHsiClose();
+    state.userSpotOverride = Boolean(mc == null || Math.abs(sp - mc) > 1.5);
     reportsData.cbbc.isEventDay = document.getElementById('inpCbbcEventDay').value === 'yes';
     saveJSON(STORAGE_KEYS.REPORTS, reportsData);
     renderReportsHub();
-    showToast('已更新牛熊證與期權現貨參考點位');
+    showToast(`✅ 已套用試算點位 ${Math.round(sp).toLocaleString()} 點（上方／下方重貨區標籤已即時更新）`, 3200);
   });
 
   document.getElementById('btnToggleStaleTest').addEventListener('click', () => {
@@ -4885,15 +5230,170 @@
     } catch { showToast('瀏覽器限制剪貼簿存取'); }
   });
 
+  // P0 (2): Strict Report JSON Schema Validator + Diff Preview Builder
+  function isValidIsoDate(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s.trim())) return false;
+    const str = s.trim();
+    const [y, m, d] = str.split('-').map(Number);
+    if (y < 2020 || y > 2035 || m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() + 1 !== m || dt.getUTCDate() !== d) return false;
+    if (dt.getTime() > Date.now() + 7 * 86400 * 1000) return false;
+    return true;
+  }
+
+  function validateReportSchema(parsed) {
+    const errors = [];
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return ['根節點必須為 JSON 物件（不可為陣列、空值或純文字）'];
+    }
+    if (Object.keys(parsed).length === 0) {
+      return ['拒絕空物件 {}：請提供至少一個完整的子報告模組（cbbc、options 或 terminal）'];
+    }
+    const hasCbbc = parsed.cbbc !== undefined;
+    const hasOpt = parsed.options !== undefined;
+    const hasTerm = parsed.terminal !== undefined;
+    if (!hasCbbc && !hasOpt && !hasTerm) {
+      errors.push('缺少必填子報告模組：至少需包含 cbbc、options 或 terminal 其中之一');
+    }
+
+    const topDate = parsed.asOfDate;
+    if (topDate !== undefined && !isValidIsoDate(topDate)) {
+      errors.push(`頂層 asOfDate 日期不合理或格式錯誤（「${String(topDate)}」，需為有效 YYYY-MM-DD 且不可超過未來 7 日）`);
+    }
+    if (parsed.spotHsi !== undefined) {
+      const sp = Number(parsed.spotHsi);
+      if (typeof parsed.spotHsi !== 'number' || !isFinite(sp) || sp < 5000 || sp > 80000) {
+        errors.push(`spotHsi 必須為 5,000 至 80,000 之間的數值（目前為：${String(parsed.spotHsi)}）`);
+      }
+    }
+
+    if (hasCbbc) {
+      const c = parsed.cbbc;
+      if (!c || typeof c !== 'object' || Array.isArray(c) || Object.keys(c).length === 0) {
+        errors.push('cbbc 必須為非空物件');
+      } else {
+        const d = c.asOfDate || topDate;
+        if (!isValidIsoDate(d)) errors.push('cbbc.asOfDate 缺失或日期不合理（需有效 YYYY-MM-DD）');
+        if (typeof c.bullRatioPct !== 'number' || !isFinite(c.bullRatioPct) || c.bullRatioPct < 0 || c.bullRatioPct > 100) {
+          errors.push('cbbc.bullRatioPct 為必填且須為 0–100 數值');
+        }
+        if (typeof c.bearRatioPct !== 'number' || !isFinite(c.bearRatioPct) || c.bearRatioPct < 0 || c.bearRatioPct > 100) {
+          errors.push('cbbc.bearRatioPct 為必填且須為 0–100 數值');
+        }
+        if (typeof c.bullRatioPct === 'number' && typeof c.bearRatioPct === 'number' && Math.abs((c.bullRatioPct + c.bearRatioPct) - 100) > 1.5) {
+          errors.push(`cbbc 牛熊比例合計須約等於 100%（目前為 ${(c.bullRatioPct + c.bearRatioPct).toFixed(1)}%）`);
+        }
+        if (!Array.isArray(c.buckets) || c.buckets.length < 2) {
+          errors.push('cbbc.buckets 為必填陣列且至少需包含 2 個收回區間');
+        } else {
+          const badIdx = c.buckets.findIndex(b => !b || typeof b.zone !== 'string' || !b.zone.trim() || typeof b.mid !== 'number' || b.mid < 5000 || b.mid > 80000 || typeof b.bear !== 'number' || b.bear < 0 || typeof b.bull !== 'number' || b.bull < 0);
+          if (badIdx >= 0) errors.push(`cbbc.buckets[${badIdx}] 結構殘缺（須含 zone 字串、mid 有效點位、bear/bull ≥ 0 數值）`);
+        }
+        if (c.southboundAsOfDate !== undefined && !isValidIsoDate(c.southboundAsOfDate)) {
+          errors.push('cbbc.southboundAsOfDate 日期格式不合理');
+        }
+      }
+    }
+
+    if (hasOpt) {
+      const o = parsed.options;
+      if (!o || typeof o !== 'object' || Array.isArray(o) || Object.keys(o).length === 0) {
+        errors.push('options 必須為非空物件');
+      } else {
+        const d = o.asOfDate || topDate;
+        if (!isValidIsoDate(d)) errors.push('options.asOfDate 缺失或日期不合理（需有效 YYYY-MM-DD）');
+        if (typeof o.maxPain !== 'number' || !isFinite(o.maxPain) || o.maxPain < 5000 || o.maxPain > 80000) {
+          errors.push('options.maxPain 為必填且須為 5,000–80,000 數值');
+        }
+        if (typeof o.pcrOi !== 'number' || !isFinite(o.pcrOi) || o.pcrOi < 0 || o.pcrOi > 10) {
+          errors.push('options.pcrOi 為必填且須為 0–10 數值');
+        }
+        if (o.ivRank !== undefined && o.ivRank !== null && (typeof o.ivRank !== 'number' || !isFinite(o.ivRank) || o.ivRank < 0 || o.ivRank > 100)) {
+          errors.push('options.ivRank 須為 0–100 數值或 null');
+        }
+        if (!Array.isArray(o.strikes) || o.strikes.length < 3) {
+          errors.push('options.strikes 為必填陣列且至少需包含 3 個行使價');
+        } else {
+          const badS = o.strikes.findIndex(s => !s || typeof s.strike !== 'number' || s.strike < 5000 || s.strike > 80000 || typeof s.callOi !== 'number' || s.callOi < 0 || typeof s.putOi !== 'number' || s.putOi < 0);
+          if (badS >= 0) errors.push(`options.strikes[${badS}] 結構殘缺（須含有效 strike、callOi ≥ 0、putOi ≥ 0）`);
+        }
+      }
+    }
+
+    if (hasTerm) {
+      const t = parsed.terminal;
+      if (!t || typeof t !== 'object' || Array.isArray(t) || Object.keys(t).length === 0) {
+        errors.push('terminal 必須為非空物件');
+      } else {
+        const d = t.asOfDate || topDate;
+        if (!isValidIsoDate(d)) errors.push('terminal.asOfDate 缺失或日期不合理（需有效 YYYY-MM-DD）');
+        if (typeof t.totalTrades !== 'number' || !isFinite(t.totalTrades) || t.totalTrades < 0) errors.push('terminal.totalTrades 須為 ≥ 0 數值');
+        if (typeof t.cumReturnPct !== 'number' || !isFinite(t.cumReturnPct)) errors.push('terminal.cumReturnPct 須為有效數值');
+        if (typeof t.oosSharpe !== 'number' || !isFinite(t.oosSharpe)) errors.push('terminal.oosSharpe 須為有效數值');
+        if (typeof t.maxDrawdownPct !== 'number' || !isFinite(t.maxDrawdownPct) || t.maxDrawdownPct > 0) errors.push('terminal.maxDrawdownPct 須為 ≤ 0 數值');
+        if (typeof t.looReturnPct !== 'number' || !isFinite(t.looReturnPct)) errors.push('terminal.looReturnPct 須為有效數值');
+      }
+    }
+    return errors;
+  }
+
+  function buildImportDiffRows(cur, inc) {
+    const rows = [];
+    const add = (label, oldVal, newVal) => {
+      const oStr = String(oldVal ?? '--'), nStr = String(newVal ?? '--');
+      rows.push({ label, oldVal: oStr, newVal: nStr, changed: oStr !== nStr });
+    };
+    if (inc.asOfDate !== undefined) add('整體基準日期', cur.asOfDate, inc.asOfDate);
+    if (inc.spotHsi !== undefined) add('恒指參考點位', cur.spotHsi, inc.spotHsi);
+    if (inc.cbbc) {
+      add('牛熊日期', cur.cbbc.asOfDate, inc.cbbc.asOfDate || inc.asOfDate);
+      add('牛熊比例 (牛/熊)', `${cur.cbbc.bullRatioPct}% / ${cur.cbbc.bearRatioPct}%`, `${inc.cbbc.bullRatioPct}% / ${inc.cbbc.bearRatioPct}%`);
+      add('牛熊收回區間數', `${(cur.cbbc.buckets || []).length} 區`, `${inc.cbbc.buckets.length} 區`);
+    }
+    if (inc.options) {
+      add('期權日期', cur.options.asOfDate, inc.options.asOfDate || inc.asOfDate);
+      add('Max Pain / PCR', `${cur.options.maxPain} / ${cur.options.pcrOi}`, `${inc.options.maxPain} / ${inc.options.pcrOi}`);
+      add('期權行使價數', `${(cur.options.strikes || []).length} 個`, `${inc.options.strikes.length} 個`);
+    }
+    if (inc.terminal) {
+      add('HSI 終端日期', cur.terminal.asOfDate, inc.terminal.asOfDate || inc.asOfDate);
+      add('回測回報 / LOO', `${fmtSigned(cur.terminal.cumReturnPct, 2, '%')} / ${fmtSigned(cur.terminal.looReturnPct, 2, '%')}`, `${fmtSigned(inc.terminal.cumReturnPct, 2, '%')} / ${fmtSigned(inc.terminal.looReturnPct, 2, '%')}`);
+      add('交易次數 / Sharpe', `${cur.terminal.totalTrades} 筆 / ${cur.terminal.oosSharpe}`, `${inc.terminal.totalTrades} 筆 / ${inc.terminal.oosSharpe}`);
+    }
+    return rows;
+  }
+
+  function resetImportDiffUi() {
+    state.pendingImportJson = null;
+    const errEl = document.getElementById('reportImportErrors');
+    const diffEl = document.getElementById('reportImportDiffBox');
+    const btnApply = document.getElementById('btnApplyReportJson');
+    const btnConfirm = document.getElementById('btnConfirmReportImport');
+    const btnCancel = document.getElementById('btnCancelReportDiff');
+    if (errEl) { errEl.style.display = 'none'; errEl.innerHTML = ''; }
+    if (diffEl) { diffEl.style.display = 'none'; diffEl.innerHTML = ''; }
+    if (btnApply) btnApply.style.display = 'inline-flex';
+    if (btnConfirm) btnConfirm.style.display = 'none';
+    if (btnCancel) btnCancel.style.display = 'none';
+  }
+
   // Report JSON Modal
   const rModal = document.getElementById('reportImportModal');
   document.getElementById('btnOpenReportImport').addEventListener('click', () => {
+    resetImportDiffUi();
     document.getElementById('reportJsonTextarea').value = JSON.stringify(reportsData, null, 2);
     rModal.classList.add('open');
   });
-  document.getElementById('btnCloseReportImport').addEventListener('click', () => rModal.classList.remove('open'));
-  rModal.addEventListener('click', e => { if (e.target === rModal) rModal.classList.remove('open'); });
+  document.getElementById('reportJsonTextarea').addEventListener('input', () => {
+    if (state.pendingImportJson) resetImportDiffUi();
+  });
+  document.getElementById('btnCloseReportImport').addEventListener('click', () => { resetImportDiffUi(); rModal.classList.remove('open'); });
+  rModal.addEventListener('click', e => { if (e.target === rModal) { resetImportDiffUi(); rModal.classList.remove('open'); } });
+  document.getElementById('btnCancelReportDiff').addEventListener('click', resetImportDiffUi);
   document.getElementById('btnResetReportJson').addEventListener('click', () => {
+    if (!confirm('確定要還原預設示範快照並覆蓋目前的報告數據嗎？')) return;
+    resetImportDiffUi();
     reportsData = cloneObj(DEFAULT_REPORTS);
     saveJSON(STORAGE_KEYS.REPORTS, reportsData);
     document.getElementById('reportJsonTextarea').value = JSON.stringify(reportsData, null, 2);
@@ -4901,29 +5401,72 @@
     showToast('已還原預設示範快照');
   });
   document.getElementById('btnApplyReportJson').addEventListener('click', () => {
+    resetImportDiffUi();
+    const errEl = document.getElementById('reportImportErrors');
+    const diffEl = document.getElementById('reportImportDiffBox');
+    let parsed;
     try {
-      const parsed = JSON.parse(document.getElementById('reportJsonTextarea').value);
-      const nowHkt = formatHktTimeNow();
-      reportsData = {
-        ...DEFAULT_REPORTS, ...parsed,
-        isVerifiedImport: true,
-        importedAtHkt: nowHkt,
-        cbbc: { ...DEFAULT_REPORTS.cbbc, ...(parsed.cbbc || {}) },
-        options: { ...DEFAULT_REPORTS.options, ...(parsed.options || {}) },
-        terminal: { ...DEFAULT_REPORTS.terminal, ...(parsed.terminal || {}) }
-      };
-      saveJSON(STORAGE_KEYS.REPORTS, reportsData);
-      rModal.classList.remove('open');
-      renderReportsHub();
-      const staleAfter = computeStaleInfo();
-      const mainDate = state.data && state.data.last ? state.data.last.date : null;
-      if (mainDate && staleAfter.oldestDate && /^\d{4}-\d{2}-\d{2}$/.test(staleAfter.oldestDate) && staleAfter.oldestDate < mainDate) {
-        alert(`⚠️ 警告：你導入的報告日期（${staleAfter.oldestDate}）舊過主圖最新交易日（${mainDate}），兩者並非同一交易日，請留意日期差異並盡快導入最新盤後數據！`);
-        showToast(`已導入（上次導入：${nowHkt}），⚠️ 注意報告日期舊過主圖`, 4500);
-      } else {
-        showToast(`✅ 已導入並存於本機（上次導入：${nowHkt}）`, 3500);
+      parsed = JSON.parse(document.getElementById('reportJsonTextarea').value);
+    } catch (e) {
+      const zh = localizeError(e);
+      if (errEl) { errEl.innerHTML = `<strong>❌ JSON 語法解析失敗：</strong>${escapeHtml(zh)}`; errEl.style.display = 'block'; }
+      showToast(`❌ JSON 語法錯誤：${zh}`, 4000);
+      return;
+    }
+    const errs = validateReportSchema(parsed);
+    if (errs.length > 0) {
+      if (errEl) {
+        errEl.innerHTML = `<strong>❌ Schema 驗證未通過（共 ${errs.length} 項問題・已拒絕導入）：</strong><ul>${errs.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+        errEl.style.display = 'block';
       }
-    } catch (e) { showToast('JSON 格式錯誤：' + e.message, 3600); }
+      showToast(`❌ 驗證失敗（${errs.length} 項錯誤），已拒絕導入`, 4000);
+      return;
+    }
+    state.pendingImportJson = parsed;
+    const rows = buildImportDiffRows(reportsData, parsed);
+    if (diffEl) {
+      diffEl.innerHTML = `
+        <div style="font-weight:700;color:#7dd3fc;">✅ Schema 驗證通過！請核對以下覆蓋差異（Diff 預覽）：</div>
+        <table>
+          <thead><tr><th>欄位</th><th>現有值</th><th>導入新值</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td>${escapeHtml(r.label)}</td><td class="num text-muted">${escapeHtml(r.oldVal)}</td><td class="num ${r.changed ? 'text-warn' : 'text-bull'}"><strong>${escapeHtml(r.newVal)}</strong>${r.changed ? ' ✏️' : ''}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      `;
+      diffEl.style.display = 'block';
+    }
+    document.getElementById('btnApplyReportJson').style.display = 'none';
+    document.getElementById('btnConfirmReportImport').style.display = 'inline-flex';
+    document.getElementById('btnCancelReportDiff').style.display = 'inline-flex';
+    showToast('Schema 驗證通過，請確認 Diff 預覽後再覆蓋導入', 3200);
+  });
+
+  document.getElementById('btnConfirmReportImport').addEventListener('click', () => {
+    const parsed = state.pendingImportJson;
+    if (!parsed) return;
+    const nowHkt = formatHktTimeNow();
+    reportsData = {
+      ...reportsData,
+      ...parsed,
+      isVerifiedImport: true,
+      importedAtHkt: nowHkt,
+      cbbc: parsed.cbbc ? { ...reportsData.cbbc, ...parsed.cbbc, asOfDate: parsed.cbbc.asOfDate || parsed.asOfDate || reportsData.cbbc.asOfDate, isRealAuto: false } : reportsData.cbbc,
+      options: parsed.options ? { ...reportsData.options, ...parsed.options, asOfDate: parsed.options.asOfDate || parsed.asOfDate || reportsData.options.asOfDate, isRealAuto: false } : reportsData.options,
+      terminal: parsed.terminal ? { ...reportsData.terminal, ...parsed.terminal, asOfDate: parsed.terminal.asOfDate || parsed.asOfDate || reportsData.terminal.asOfDate, isRealAuto: false } : reportsData.terminal
+    };
+    saveJSON(STORAGE_KEYS.REPORTS, reportsData);
+    resetImportDiffUi();
+    rModal.classList.remove('open');
+    renderReportsHub();
+    const staleAfter = computeStaleInfo();
+    const mainDate = state.data && state.data.last ? state.data.last.date : null;
+    if (mainDate && staleAfter.oldestDate && /^\d{4}-\d{2}-\d{2}$/.test(staleAfter.oldestDate) && staleAfter.oldestDate < mainDate) {
+      alert(`⚠️ 警告：你導入的報告日期（${staleAfter.oldestDate}）舊過主圖最新交易日（${mainDate}），兩者並非同一交易日，請留意日期差異並盡快導入最新盤後數據！`);
+      showToast(`已導入（上次導入：${nowHkt}），⚠️ 注意報告日期舊過主圖`, 4500);
+    } else {
+      showToast(`✅ 已確認差異並覆蓋導入（上次導入：${nowHkt}）`, 3500);
+    }
   });
 
   // P0: Download standard JSON template file for manual import
@@ -4949,15 +5492,40 @@
 
   // Topbar, Entries, Events, CSV, AI, Settings
   window.__switchToHsi = () => { loadTicker('^HSI'); showToast('已切換回 ^HSI 恒生指數'); };
-  window.__delEntry = i => { allEntries[state.data.meta.symbol].splice(i, 1); saveJSON(STORAGE_KEYS.ENTRIES, allEntries); renderEntries(); renderSummaryCards(); drawMainChart(); };
-  window.__delEvent = id => { allEvents[state.data.meta.symbol] = allEvents[state.data.meta.symbol].filter(e => e.id !== id); saveJSON(STORAGE_KEYS.EVENTS, allEvents); renderEvents(); drawMainChart(); };
+  window.__delEntry = i => {
+    if (!state.data) return;
+    const sym = state.data.meta.symbol;
+    const item = (allEntries[sym] || [])[i];
+    if (!item) return;
+    if (!confirm(`確定要刪除 ${sym} 於 ${item.date}（價格 ${item.price}・數量 ${item.qty}）的買入紀錄嗎？`)) return;
+    allEntries[sym].splice(i, 1);
+    saveJSON(STORAGE_KEYS.ENTRIES, allEntries);
+    renderEntries(); renderSummaryCards(); drawMainChart();
+    showToast(`已刪除 ${sym} 的該筆買入紀錄`);
+  };
+  window.__delEvent = id => {
+    if (!state.data) return;
+    const sym = state.data.meta.symbol;
+    const ev = (allEvents[sym] || []).find(e => e.id === id);
+    if (!ev) return;
+    if (!confirm(`確定要刪除市場事件「${ev.title}」（${ev.date}）嗎？`)) return;
+    allEvents[sym] = allEvents[sym].filter(e => e.id !== id);
+    saveJSON(STORAGE_KEYS.EVENTS, allEvents);
+    renderEvents(); drawMainChart();
+    showToast(`已刪除市場事件「${ev.title}」`);
+  };
 
-  document.getElementById('btnSearch').addEventListener('click', () => { const v = document.getElementById('tickerInput').value; if (v.trim()) loadTicker(v); });
-  document.getElementById('tickerInput').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.value.trim()) loadTicker(e.target.value); });
+  document.getElementById('btnSearch').addEventListener('click', () => { loadTicker(document.getElementById('tickerInput').value); });
+  document.getElementById('tickerInput').addEventListener('keydown', e => { if (e.key === 'Enter') loadTicker(e.target.value); });
   document.querySelectorAll('.ticker-chip').forEach(b => b.addEventListener('click', () => loadTicker(b.dataset.sym)));
   document.querySelectorAll('.tf-btn[data-tf]').forEach(b => b.addEventListener('click', () => {
+    const tf = parseInt(b.dataset.tf, 10);
+    config.tfBars = tf;
+    saveJSON(STORAGE_KEYS.CFG, config);
     document.querySelectorAll('.tf-btn[data-tf]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active'); setViewportByTF(parseInt(b.dataset.tf, 10)); drawMainChart();
+    b.classList.add('active');
+    setViewportByTF(tf);
+    drawMainChart();
   }));
   document.getElementById('btnZoomIn').addEventListener('click', () => zoomChart(0.75));
   document.getElementById('btnZoomOut').addEventListener('click', () => zoomChart(1.33));
@@ -4967,31 +5535,51 @@
   }));
 
   document.getElementById('btnAddEntry').addEventListener('click', () => {
-    if (!state.data) { showToast('行情載入中，請稍候'); return; }
+    if (!state.data) { showToast('目前沒有已載入的有效標的數據，無法新增紀錄'); return; }
     const date = document.getElementById('entryDate').value, price = parseFloat(document.getElementById('entryPrice').value);
     const qty = Math.max(1, parseInt(document.getElementById('entryQty').value || '1', 10)), note = document.getElementById('entryNote').value.trim();
     if (!date || !isFinite(price) || price <= 0) { showToast('請輸入有效日期與價格'); return; }
     const s = state.data.meta.symbol; if (!allEntries[s]) allEntries[s] = [];
     allEntries[s].push({ date, price, qty, note }); allEntries[s].sort((a, b) => a.date.localeCompare(b.date));
-    saveJSON(STORAGE_KEYS.ENTRIES, allEntries); document.getElementById('entryPrice').value = ''; document.getElementById('entryNote').value = '';
-    renderEntries(); renderSummaryCards(); drawMainChart(); showToast('已加入買入紀錄');
+    saveJSON(STORAGE_KEYS.ENTRIES, allEntries);
+    document.getElementById('entryPrice').value = '';
+    document.getElementById('entryQty').value = '1';
+    document.getElementById('entryNote').value = '';
+    renderEntries(); renderSummaryCards(); drawMainChart(); showToast('已加入買入紀錄（數量欄已重置為 1）');
   });
-  document.getElementById('btnClearEntries').addEventListener('click', () => { allEntries[state.data.meta.symbol] = []; saveJSON(STORAGE_KEYS.ENTRIES, allEntries); renderEntries(); renderSummaryCards(); drawMainChart(); });
+  document.getElementById('btnClearEntries').addEventListener('click', () => {
+    if (!state.data) { showToast('目前沒有已載入的有效標的'); return; }
+    const sym = state.data.meta.symbol;
+    const list = allEntries[sym] || [];
+    if (!list.length) { showToast(`${sym} 目前沒有可清空的買入紀錄`); return; }
+    if (!confirm(`確定要清空 ${sym} 的全部 ${list.length} 筆買入紀錄嗎？此操作無法復原。`)) return;
+    allEntries[sym] = [];
+    saveJSON(STORAGE_KEYS.ENTRIES, allEntries);
+    renderEntries(); renderSummaryCards(); drawMainChart();
+    showToast(`已清空 ${sym} 全部買入紀錄`);
+  });
   document.getElementById('btnExportData').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ entries: allEntries, events: allEvents, reports: reportsData }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `buypoint-pro-v2-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+    showToast('已匯出本機紀錄備份檔');
   });
 
   document.getElementById('btnAddEvent').addEventListener('click', () => {
-    if (!state.data) { showToast('行情載入中，請稍候'); return; }
+    if (!state.data) { showToast('目前沒有已載入的有效標的數據，無法新增事件'); return; }
     const date = document.getElementById('eventDate').value, title = document.getElementById('eventTitle').value.trim(), type = document.getElementById('eventType').value;
     if (!date || !title) { showToast('請填寫事件日期及標題'); return; }
     const s = state.data.meta.symbol; if (!allEvents[s]) allEvents[s] = [];
     allEvents[s].push({ id: 'ev_' + Date.now(), date, title, type }); saveJSON(STORAGE_KEYS.EVENTS, allEvents);
     document.getElementById('eventTitle').value = ''; renderEvents(); drawMainChart();
+    showToast(`已新增市場事件「${title}」`);
   });
   document.getElementById('btnResetDemoEvents').addEventListener('click', () => {
-    const s = state.data.meta.symbol; allEvents[s] = getDefaultDemoEvents(s, state.data.bars); saveJSON(STORAGE_KEYS.EVENTS, allEvents); renderEvents(); drawMainChart();
+    if (!state.data) { showToast('目前沒有已載入的有效標的數據'); return; }
+    const s = state.data.meta.symbol;
+    if ((allEvents[s] || []).length > 0 && !confirm(`確定要以預設示範事件取代 ${s} 目前的市場事件清單嗎？`)) return;
+    allEvents[s] = getDefaultDemoEvents(s, state.data.bars);
+    saveJSON(STORAGE_KEYS.EVENTS, allEvents); renderEvents(); drawMainChart();
+    showToast(`已載入 ${s} 示範市場事件`);
   });
 
   document.getElementById('btnImportCsv').addEventListener('click', () => document.getElementById('csvFileInput').click());
@@ -5005,7 +5593,7 @@
         meta.name = `CSV 匯入 (${f.name})`; state.symbol = meta.symbol; state.sourceLabel = `本地 CSV (${f.name})`; state.mode = 'csv';
         state.data = analyzeStock(bars, meta); setViewportByTF(Math.min(130, bars.length)); renderAll();
         showToast(`成功匯入 ${f.name}（${bars.length} 根 K 線）`);
-      } catch (err) { showToast('CSV 解析失敗：' + err.message, 3600); }
+      } catch (err) { showToast('CSV 解析失敗：' + localizeError(err), 3800); }
     };
     reader.readAsText(f); e.target.value = '';
   });
@@ -5036,6 +5624,7 @@
       provider: document.getElementById('cfgProvider').value,
       updatePolicy: document.getElementById('cfgUpdatePolicy').value,
       cbbcSource: config.cbbcSource || 'auto',
+      tfBars: config.tfBars || 130,
       twelveKey: document.getElementById('cfgTwelveKey').value.trim(),
       eodhdKey: document.getElementById('cfgEodhdKey').value.trim(),
       aiProvider: document.getElementById('cfgAiProvider').value,
@@ -5063,6 +5652,7 @@
   });
 
   document.getElementById('btnClearCache').addEventListener('click', () => {
+    if (!confirm('確定要清空本機行情快取嗎？清空後需重新連線抓取最新數據。')) return;
     try { localStorage.removeItem(STORAGE_KEYS.MARKET_CACHE); } catch {}
     state.liveCache = {};
     state.repoMarketData = null;
@@ -5094,6 +5684,7 @@
   });
   document.querySelectorAll('[data-clear-key]').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (!confirm('確定要清除此 API Key 嗎？')) return;
       const id = btn.dataset.clearKey;
       const inp = document.getElementById(id);
       if (inp) { inp.value = ''; inp.type = 'password'; }
@@ -5136,10 +5727,13 @@
       if (state.cbbcMultiData && state.cbbcMultiData.sources) {
         applySelectedCbbcSource();
         const m = state.cbbcAutoMeta;
+        const availCnt = (m && Array.isArray(m.realAvailableIds)) ? m.realAvailableIds.length : 0;
         if (m && m.fallbackMessage) {
-          showToast(`⚠️ ${m.fallbackMessage}`, 4200);
+          showToast(`⚠️ ${m.fallbackMessage}${availCnt <= 1 ? `（其餘來源抓取失敗，目前只有 ${m.activeName} 數據）` : ''}`, 4500);
         } else if (m && m.activeName) {
-          showToast(`已切換牛熊來源為：${m.activeName}（${m.asOfDate}）— 留意不同券商口徑差異`, 3400);
+          showToast(availCnt <= 1
+            ? `目前僅 ${m.activeName} 抓取成功（${m.asOfDate}），其餘來源抓取失敗`
+            : `已切換牛熊來源為：${m.activeName}（${m.asOfDate}）— 留意不同券商口徑差異`, 3600);
         }
       } else {
         const lbl = config.cbbcSource === 'auto' ? '自動優先序' : ((CBBC_CATALOG[config.cbbcSource] && CBBC_CATALOG[config.cbbcSource].name) || config.cbbcSource);
@@ -5149,8 +5743,15 @@
     });
   }
 
-  // Bootstrap: auto-fetch live ^HSI, ^IXIC, ^DJI immediately on load
+  // Bootstrap: restore persisted chart timeframe (P2) and auto-fetch live ^HSI, ^IXIC, ^DJI
   applyColorScheme();
+  const savedTf = Number(config.tfBars);
+  if ([65, 130, 252, 9999].includes(savedTf)) {
+    state.tfBars = savedTf;
+    document.querySelectorAll('.tf-btn[data-tf]').forEach(b => {
+      b.classList.toggle('active', parseInt(b.dataset.tf, 10) === savedTf);
+    });
+  }
   document.getElementById('tickerInput').value = '^HSI';
   document.querySelectorAll('.ticker-chip').forEach(b => b.classList.toggle('active', b.dataset.sym === '^HSI'));
   renderReportsHub();
