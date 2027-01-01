@@ -1,0 +1,1334 @@
+SOURCE: boci
+URL: https://www.bocifp.com/tc/cbbc/cbbc-hsi-os
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: text/html; charset=UTF-8
+SERVER: 
+BODY-LEN: 51083
+========================================================================
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+  <meta charset="utf-8">
+  <title>恒指牛熊證街貨分佈圖 | 牛熊證 - 中銀國際 認股證及牛熊證</title>
+  <meta name="viewport" content="width=device-width" />
+  <meta name="description" content="認股證, 認股權證, 牛熊證, 中銀國際認股證, 中銀國際牛熊證, 中銀國際窩輪 ,認股證,牛熊證,窩輪, 認股證發行商, 牛熊證發行商,窩輪發行商, 中資認股證,中資牛熊證,中資窩輪,牛熊證搜尋, 即將到期牛熊證, 新發行牛熊證, 資金流報告, 牛熊證手冊, 認股證手冊, 強制收回牛熊證, 已收回牛熊證剩餘價值, 發行條款, 上市文件, 認股證,備兌認股證, 認購證, 認沽證, 窩輪, 恒生指數, 恒指, 恆生指數, 恆指, 發行人, 投資,投資策略,股票,股份, 衍生工具,期權,槓桿,槓桿比率,實際槓桿,杠桿,杠桿比率,實際杠桿,杠杆,杠杆比率,實際杠杆,溢價,對沖值, 換股比率,引伸波幅,時間價值,時間值, 成交量,行使價,末日輪,結算價,報價,技術分析,高息票據,莊家,回報,財經, 財務費用" />
+  <meta name="keywords" content="認股證, 認股權證, 牛熊證, 中銀國際認股證, 中銀國際牛熊證, 中銀國際窩輪 ,認股證,牛熊證,窩輪, 認股證發行商, 牛熊證發行商,窩輪發行商, 中資認股證,中資牛熊證,中資窩輪,牛熊證搜尋, 即將到期牛熊證, 新發行牛熊證, 資金流報告, 牛熊證手冊, 認股證手冊, 強制收回牛熊證, 已收回牛熊證剩餘價值, 發行條款, 上市文件, 認股證,備兌認股證, 認購證, 認沽證, 窩輪, 恒生指數, 恒指, 恆生指數, 恆指, 發行人, 投資,投資策略,股票,股份, 衍生工具,期權,槓桿,槓桿比率,實際槓桿,杠桿,杠桿比率,實際杠桿,杠杆,杠杆比率,實際杠杆,溢價,對沖值, 換股比率,引伸波幅,時間價值,時間值, 成交量,行使價,末日輪,結算價,報價,技術分析,高息票據,莊家,回報,財經, 財務費用" />
+  <link href="/home/images/icon.ico" rel="shortcut icon">
+  <link href="/home/css/master.css" rel="stylesheet" type="text/css" />
+  <link href="/home/css/boci.css" rel="stylesheet" type="text/css" />
+  <link href="/home/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+  <link href="/home/css/bootstrap-theme.min.css" rel="stylesheet" type="text/css" />
+  <link href="/home/css/jquery-ui.css" rel="stylesheet" type="text/css" />
+  <script type="text/javascript" src="/home/js/jquery.js"></script>
+  <script type="text/javascript" src="/home/js/wechat.share.js"></script>
+  <script type="text/javascript" src="/home/js/general.js"></script>
+  
+  <script type="text/javascript" src="/home/js/jquery-migrate.min.js"></script>
+  <script type="text/javascript" src="/home/js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="/home/js/jquery.pager.js"></script>
+  <script type="text/javascript" src="/home/js/jquery-ui.min.js"></script>
+
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-169813057-1"></script>
+  <script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+
+	gtag('config', 'UA-169813057-1');
+  </script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYGL8EL406"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+ 
+  gtag('config', 'G-JYGL8EL406');
+</script>
+ 
+<script>
+window.addEventListener("load", function(event) {
+  setTimeout(function(){
+      gtag('event', 'page_stay', {
+                                             'event_category': '30s',
+                 });       
+  },30000)
+});
+</script>
+
+  <script>
+var lang = "tc";
+$(document).ready(function() {
+	$("#topmenu_cbbc").addClass("current");
+ 
+/*
+
+if ($('body').height()<1624 && $('body').width() == 768){
+  $('body').css('height','1660');
+}
+*/
+
+function checkWidth(){
+      var width = $(window).width();
+      if ( width > 1120){
+          return "desktop";
+      }else if (width >767 && width < 1120){
+          return "ipad";
+      }else if (width <768){
+          return "mobile";
+      }
+  }
+
+
+  var mobileMenu = {
+      init: function(){
+          this.click();
+          this.toggle();
+          this.close();
+      },
+      click: function(){
+          if (checkWidth() == "mobile"){
+          $("#menu .topmenu>ul>li>a").on('click', function(){
+              $(this).next().slideToggle();
+              $("#menu .topmenu>ul>li>a").not(this).next().slideUp();
+          })}
+      },
+      toggle: function(){
+          $('header .menu_icon').on("click", function(){
+              $("#menu").css('right',0);
+              $('.black_over').fadeIn();
+          });
+      },
+      close: function(){
+          $(".black_over").on('touchmove', function(e){
+              e.preventDefault();
+          });
+          $('.black_over').on('click', function(){
+              $(this).fadeOut();
+              $("#menu").css('right','');
+          })
+      }
+  }
+  mobileMenu.init();
+
+
+
+	$('td:contains("沒有相關資料")').css('background-color', '#f8f8f8');
+		
+	var w_height = $(document).height() -129;
+	$('.cover').css('height', w_height + 'px');
+  
+	$('[data-toggle="tooltip"]').tooltip();
+	$("#topmenu_education,#topmenu_market, #topmenu_warrant, #topmenu_cbbc, #topmenu_underlying, #topmenu_ah, #topmenu_commentary, #topmenu_video, #topmenu_about, #topmenu_hkexdoc").parent().hover(
+		function() {
+		$(".cover").show();
+		},
+		function() {
+		$(".cover").hide()
+		}
+	);
+  
+	$("#header .m_menu ul li").click(function() {
+		$(this).toggleClass("current");
+		$("#header .m_menu ul li").not(this).removeClass("current");
+	});
+	$("#header .menu_icon").click(function() {
+		$("#header .m_menu").slideToggle()
+	});
+  });
+  
+function changeLanguage(lang) {
+	var res = window.location.href;
+		if (lang == "sc") {
+			res = res.replace("/en/","/sc/");
+			res = res.replace("/tc/","/sc/");
+		}
+		else if (lang == "en") {
+			res = res.replace("/tc/","/en/");
+			res = res.replace("/sc/","/en/");
+		}
+		else {
+			res = res.replace("/en/","/tc/");
+			res = res.replace("/sc/","/tc/");
+		}
+		
+		window.location.href = res;
+}
+  </script>
+
+<script>
+function setCookie(name, value, expires) {
+var cookie = name + "=" + value + "; path=/; domain=." + location.hostname.replace(/^www\./i, "");
+if (typeof expires !== "undefined") {
+var now = new Date();
+now.setTime(now.getTime() + expires * 24 * 60 * 60 * 1000);
+cookie += "; expires=" + now.toUTCString();
+}
+document.cookie = cookie;
+}
+ 
+function getCookie(name) {
+var cookies = document.cookie.split(";"),
+toReturn;
+for (var i = 0; i < cookies.length; i++) {
+var cookie = cookies[i].trim();
+if (cookie.indexOf(name + "=") === 0) {
+toReturn = cookie.substring((name + "=").length, cookie.length);
+}
+}
+return toReturn;
+}
+ 
+(function () {
+var pageviewCount = getCookie("pageviewCount");
+if (typeof pageviewCount === "undefined") {
+pageviewCount = 1;
+} else {
+pageviewCount++;
+}
+setCookie("pageviewCount", pageviewCount, 30);
+})();
+</script>
+ 
+<script>
+var cookieArr = document.cookie.split(";");
+for (var i = 0; i < cookieArr.length; i++) {
+var cookiePair = cookieArr[i].split("=");
+if (name == cookiePair[0].trim()) {
+decodeURIComponent(cookiePair[1]);
+}
+}
+var pageviewCount = getCookie("pageviewCount");
+if (pageviewCount == 4) {
+gtag('event', "view_3_page_more");
+}
+
+
+
+
+
+
+</script>
+</head>
+<body class="ch">
+<script>
+$(document).ready(function() {
+    $("#mobilesearchbox").keyup(function(e) {
+        var scode = $.trim($("#mobilesearchbox").val());
+        if (e.keyCode == 13 && scode != "") {
+            gokeymobilesearch();
+        }
+    });
+
+    $("#mobilesearchbox").click(function() {
+        $("#mobilesearchbox").val("");
+    });
+});
+</script>
+
+    <div class="black_over"></div>
+    <header>
+        <div style="background:#fff">
+        <div class="n_container n_row space_between flex_top header_top">
+            <a href="/tc/" class="logo"><img src="/home/images/logo.png" alt="中銀國際" height="44px" /></a>
+            <div class="header_info clearboth">
+                <div class="lang_select flr">
+                    <a  onclick="changeLanguage('tc')" class="active">繁體</a>
+                    <a  onclick="changeLanguage('sc')"> 简体</a>
+                    <a  onclick="changeLanguage('en')">ENG</a>
+                </div>
+                <div class="hot_line flr">
+                    窩輪熱線: &nbsp;&nbsp;+852 3988 6909
+                </div>
+            </div>
+            <a class="menu_icon show"></a>
+        </div>
+        </div>
+        <div class="company_line"></div>
+        <div id="menu">
+
+<div class="input_text show">
+        <input type="text" id="mobilesearchbox" placeholder="搜尋股證編號">
+        <a class="submit" onclick="gokeymobilesearch()"></a>
+        <span class="clearfix"></span>
+      </div>
+            <div class="n_container topmenu">
+                <ul>
+                    <li><a id="topmenu_index" class="home" href="/tc/index">主頁</a></li>
+                    <li><a id="topmenu_market">重要數據</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/market/warrant-mflow">五大認股證資金流</a></li>
+                                <li><a href="/tc/market/cbbc-mflow" >五大牛熊證資金流</a></li>
+<!--                                 <li><a href="/tc/cbbc/cbbc-hsi-os" >恒指牛熊證街貨分佈圖</a></li>
+                                <li><a href="/tc/cbbc/cbbc-stock-os" >個股牛熊證街貨分佈圖</a></li>
+                                <li><a href="/tc/cbbc/cbbc-hsce-os" >國指牛熊證街貨分佈圖</a></li> -->
+                                <li><a href="/tc/cbbc/cbbc-stock-os-overview" class="new_page">牛熊證街貨分佈圖</a></li>
+                                <li><a href="/tc/ah/stock-connect" >綜合滬深港通(南下)資金</a></li>
+                                <li><a href="/tc/market/result-calendar" >業績公佈期</a></li>
+                                <li><a href="/tc/market/top20" class="new_page">港股二十大</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a href="/tc/commentary/highlight" id="topmenu_cnews">精選文章</a>
+                       <!--  <a id="topmenu_commentary">焦點資訊</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/commentary/market-focus" >即市短評</a></li>
+                                <li><a href="/tc/commentary/highlight" >精選文章</a></li>
+                                <li><a href="/tc/commentary/weekly-commentary">每週評論</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div> -->
+                    </li>
+                    <li><a id="topmenu_warrant">認股證</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/warrant/warrant-search">認股證搜尋</a></li>
+                                <li><a href="/tc/warrant/warrant-basic-indicator">認股證速查</a></li>
+                                <li><a href="/tc/warrant/warrant-settlement">認股證結算價</a></li>
+                                <li><a href="/tc/warrant/warrant-moneyflow">認股證資金流報告</a></li>
+                                <li><a href="/tc/warrant/warrant-indicator">條款及數據</a></li>
+                                <li><a href="/tc/warrant/warrant-chart">價格圖表</a></li>
+                                <li><a href="/tc/warrant/warrant-calculator">計算機</a></li>
+                                <li><a href="/tc/warrant/warrant-outstanding">街貨量數據及圖表</a></li>
+                                <li><a href="/tc/warrant/warrant-iv-chart">引伸波幅數據及圖表</a></li>
+                                <li><a href="/tc/warrant/warrant-compare">認股證比較</a></li>
+                                <li><a href="/tc/warrant/warrant-announcement">上市文件</a></li>
+                                <li class="market_menu"><a href="/tc/warrant/cpratio">市場資訊及統計</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a id="topmenu_cbbc">牛熊證</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/cbbc/cbbc-search">牛熊證搜尋</a></li>
+                                <li><a href="/tc/cbbc/cbbc-basic-indicator">牛熊證速查</a></li>
+                                <li><a href="/tc/cbbc/cbbc-stock-os-overview" class="new_page">牛熊證街貨分佈圖</a></li>
+                                <!-- <li style="display:none"><a href="/tc/cbbc/cbbc-hsi-os">恒指牛熊證街貨分佈圖</a></li> -->
+                                <li style="display:none"><a href="/tc/cbbc/cbbc-stock-os" >個股牛熊證街貨分佈圖</a></li>
+                                <li style="display:none"><a href="/tc/cbbc/cbbc-hsce-os" >國指牛熊證街貨分佈圖</a></li>
+                                <li><a href="/tc/cbbc/cbbc-moneyflow">牛熊證資金流報告</a></li>
+                                <li><a href="/tc/cbbc/cbbc-newlist">即將上市的中銀國際牛熊證</a></li>
+                                <li><a href="/tc/cbbc/cbbc-residual-value">牛熊證剩餘價值</a></li>
+                                <li><a href="/tc/cbbc/cbbc-settlement">牛熊證結算價</a></li>
+                                <li><a href="/tc/cbbc/rv-cal">剩餘價值計算機</a></li>
+                                <li><a href="/tc/cbbc/cbbc-indicator">條款及數據</a></li>
+                                <li><a href="/tc/cbbc/cbbc-chart">價格圖表</a></li>
+                                <li><a href="/tc/cbbc/cbbc-calculator">計算機</a></li>
+                                <li><a href="/tc/cbbc/cbbc-outstanding">街貨量數據及圖表</a></li>
+                                <li><a href="/tc/cbbc/cbbc-compare">牛熊證比較</a></li>
+                                <li><a href="/tc/cbbc/cbbc-announcement">上市文件</a></li>
+                                <li><a href="/tc/cbbc/cbbc-settlement-data" class="new_page">牛熊證收回數據</a></li>
+
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>                    
+                    <!-- <li><a id="topmenu_inline">界內證</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/inline/inline-search">界內證搜尋</a></li>
+                                <li><a href="/tc/inline/inline-calculator">界內證計算機</a></li>
+                                <li><a href="/tc/inline/inline-tutorial">界內證教室</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li> -->
+                    <li><a id="topmenu_education">輪證教學</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/education/warrant-tutorial" >窩輪教室</a></li>
+                                <li><a href="/tc/education/cbbc-tutorial" >牛熊證教室</a></li>
+                                <li><a href="/home/hkexdoc/ch/Others/boci/pdf/faq_c.pdf" target="_blank">常問問題</a></li>
+                                <li><a href="/home/hkexdoc/ch/Others/boci/pdf/principles_c.pdf" target="_blank">業界準則</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a id="topmenu_ah">滬深港通</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/ah/stock-connect" >綜合滬深港通(南下)資金</a></li>
+                                <li><a href="/tc/ah/hdata">港股通股票</a></li>
+                                <li><a href="/tc/ah/adata">滬股通股票</a></li>
+                                <li><a href="/tc/ah/szdata" >深股通股票</a></li>
+                                <li><a href="/tc/ah/ah">AH 股差價</a></li>
+                                <li><a href="/tc/ah/top10-turnover" class="new_page">港股通十大成交資金流</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a id="topmenu_underlying">相關資產資料</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/underlying/underlying-info">相關資產圖表</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+<!--                     <li><a id="topmenu_video">中銀網上講座重溫</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/video/video_archive">廣東話版</a></li>
+                                <li><a href="/tc/video/video_archive_putonghua">普通話版</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li> -->
+                    <li><a id="topmenu_about">中銀國際簡介</a>
+                        <div>
+                            <ul>
+                                <li><a href="http://www.bocigroup.com/Web/Inner/inner/57?page=0" target="_blank">有關中銀國際</a></li>
+                                <li><a href="/tc/about/contact">聯絡我們</a></li>
+                                <li><a href="/tc/about/help">技術支援</a></li>
+                                <li><a href="/tc/about/sitemap">網站指南</a></li>
+                                <li><a href="/tc/about/privacy">私隱條款</a></li>
+                                <li><a href="/tc/about/disclaimer">免責聲明</a></li>
+                                <li><a href="/tc/about/financial-report">中銀國際財務報表</a></li>
+                                <li><a href="https://www.bocigroup.com/web/Inner/InnerDetail/3915" target="_blank">重要提示</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a id="topmenu_hkexdoc">結構性產品文件展示</a>
+                        <div>
+                            <ul>
+                                <li><a href="/tc/hkexdoc/announcement">認股證文件及公告</a></li>
+                                <li><a href="/tc/hkexdoc/cbbc-announcement">牛熊證文件及公告</a></li>
+                                <li><a href="/home/hkexdoc/consent_letter.pdf" target="_blank">核數師發出的同意函</a></li>
+                                <li><a href="/home/hkexdoc/deed_poll.pdf" target="_blank">平邊契據方式簽立的文據</a></li>
+                                <span class="clearfix"></span>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="langs show">
+        <a href="javascript:changeLanguage('tc');" class="active">繁體</a><a href="javascript:changeLanguage('sc');">简体</a><a href="javascript:changeLanguage('en');">ENG</a>
+      </div>
+        </div>
+    </header>
+
+
+    <style>
+        @media only screen and (min-width: 768px) {
+            #menu .topmenu>ul>li>a {
+                padding: 0 26px !important;
+            }
+        }
+    
+        @media only screen and (min-width: 768px) and (max-width: 1500px) {
+            #menu .topmenu>ul>li>a {
+                padding: 0 20px !important;
+            }
+    
+        }
+    </style> 
+  <!--content-->
+<link href="/home/css/boci.css" rel="stylesheet" type="text/css" />
+<script>
+$(document).ready(function() {
+    $(".gold_bar .chart_tooltip,.brown_bar .chart_tooltip").each(function() {
+        $(this).show();
+        $(this).css('opacity', 0);
+        var item_position = $(this).position();
+        var item_right = $(window).width() - item_position.left;
+        $(this).hide();
+        $(this).css('opacity', 1);
+        if (item_right < 220) {
+        $(this).css('left', 100);
+      } 
+    });
+    $( ".gold_bar, .brown_bar" ).hover(
+  function() {
+    $(this).find(".chart_tooltip").show();
+  }, function() {
+    $(this).find(".chart_tooltip").hide();
+  }
+);
+
+
+
+
+
+});
+
+</script>
+<div id="content" class="hsi_cbbc_os os_chart_re live no_focus">
+    <div class="wrapper" id="hsi_os_page">
+        <div class="path">當前位置：&nbsp;&nbsp;首頁 &nbsp;&gt; &nbsp;牛熊證 &nbsp;&gt; &nbsp;恒指牛熊證街貨分佈圖</div>
+
+        <div class="show mobile_submenu mmt">
+            <select id="type_list" onchange="change_index()">
+                <option value="hsi" selected>恒指牛熊證街貨分佈</option>
+				<option value="stock">個股牛熊證街貨分佈</option>
+                <option value="hsce">國指牛熊證街貨分佈</option>
+            </select>
+        </div>
+        <div class="submenu hide2">
+            <ul>
+                <li><a href="javascript:void(0);" class="active">恒指牛熊證街貨分佈</a></li>
+				<li><a href="/tc/cbbc/cbbc-stock-os">個股牛熊證街貨分佈</a></li>
+                <li><a href="/tc/cbbc/cbbc-hsce-os">國指牛熊證街貨分佈</a></li>
+            </ul>
+        </div>
+		<div class="red_title">
+            恒指牛熊證街貨分佈圖
+        </div>	
+		<div class="os_chart_option">
+            <label class="uselect"><span>恒指區域</span>
+				<select id="spread_list" onchange="javascript:js_his()">
+                     <option  value='0'>50</option><option selected value='1'>100</option><option  value='2'>200</option><option  value='3'>300</option><option  value='4'>400</option><option  value='5'>500</option>
+                </select>
+			</label>
+            <label class="uselect"><span>以往記錄</span>
+				<select id="date_list" onchange="javascript:js_his()">
+                    <option value="2026-12-31" >2026-12-31</option><option value="2026-12-30" >2026-12-30</option><option value="2026-12-29" >2026-12-29</option><option value="2026-12-28" >2026-12-28</option><option value="2026-12-24" >2026-12-24</option><option value="2026-12-23" >2026-12-23</option>
+				</select>
+			</label>
+        </div>
+        <div class="hsi_chart n_row">
+		<div class="os_left">
+
+            <table class="compare_chart ">
+                <tbody>
+                    <tr >
+                        <td class="bar_1" > 牛熊證比例</td>
+                        <td class="bar_2">
+                            <div class="bear_bar" style="width:57.3%"><span>57.3%</span></div>
+					 <div class="bull_bar" style="width:42.7%"><span>42.7%</span></div>
+                            <!--div class="bear_bar" style="width:67%">67%&nbsp;&nbsp;&nbsp;</div>
+                            <div class="bull_bar" style="width:33%">&nbsp;&nbsp;&nbsp;33%</div-->
+                            <span class="clearfix"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <table class="os_chart_table">
+                <tr>
+			<td class="range">24,100 - 24,199</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:3.93%">
+				
+				  <div class="chart_tooltip">
+					收回價:24,100至24,199
+					<br> 街貨量(百萬份):15.72
+					<br> 街貨相對期指張數(張):31.44
+				  </div>
+				</div><span class="data">31(-1)</span>
+				<div class="lines">
+			  <div class="first"></div>
+			  <div></div>
+			  <div></div>
+			  <div></div>
+			  <div></div>
+			  <div></div>
+			  <div></div>
+			  <div></div><span class="clearfix"></span>
+			</div>
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">24,000 - 24,099</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:11.69%">
+				
+				  <div class="chart_tooltip">
+					收回價:24,000至24,099
+					<br> 街貨量(百萬份):58.78
+					<br> 街貨相對期指張數(張):93.51
+				  </div>
+				</div><span class="data">94(-1)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,900 - 23,999</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:5.55%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,900至23,999
+					<br> 街貨量(百萬份):23.33
+					<br> 街貨相對期指張數(張):44.43
+				  </div>
+				</div><span class="data">44(-2)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,800 - 23,899</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:6.75%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,800至23,899
+					<br> 街貨量(百萬份):27.56
+					<br> 街貨相對期指張數(張):53.97
+				  </div>
+				</div><span class="data">54(-2)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,700 - 23,799</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:7.17%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,700至23,799
+					<br> 街貨量(百萬份):36.08
+					<br> 街貨相對期指張數(張):57.33
+				  </div>
+				</div><span class="data">57(-13)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,600 - 23,699</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:35.33%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,600至23,699
+					<br> 街貨量(百萬份):141.41
+					<br> 街貨相對期指張數(張):282.65
+				  </div>
+				</div><span class="data">283(-19)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,500 - 23,599</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:38.64%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,500至23,599
+					<br> 街貨量(百萬份):204.30
+					<br> 街貨相對期指張數(張):309.11
+				  </div>
+				</div><span class="data">309(-18)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,400 - 23,499</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:25.38%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,400至23,499
+					<br> 街貨量(百萬份):106.25
+					<br> 街貨相對期指張數(張):203.02
+				  </div>
+				</div><span class="data">203(-3)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,300 - 23,399</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:22.51%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,300至23,399
+					<br> 街貨量(百萬份):92.86
+					<br> 街貨相對期指張數(張):180.06
+				  </div>
+				</div><span class="data">180(-26)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,200 - 23,299</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:63.79%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,200至23,299
+					<br> 街貨量(百萬份):263.62
+					<br> 街貨相對期指張數(張):510.29
+				  </div>
+				</div><span class="data">510(-103)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,100 - 23,199</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:60.16%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,100至23,199
+					<br> 街貨量(百萬份):255.54
+					<br> 街貨相對期指張數(張):481.30
+				  </div>
+				</div><span class="data">481(-122)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">23,000 - 23,099</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:73.54%">
+				
+				  <div class="chart_tooltip">
+					收回價:23,000至23,099
+					<br> 街貨量(百萬份):338.51
+					<br> 街貨相對期指張數(張):588.31
+				  </div>
+				</div><span class="data">588(-34)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">22,900 - 22,999</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a green_bar" style="width:86.90%">
+				
+				  <div class="chart_tooltip">
+					收回價:22,900至22,999
+					<br> 街貨量(百萬份):367.26
+					<br> 街貨相對期指張數(張):695.21
+				  </div>
+				</div><span class="data">695(124)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+			<td class="range">22,800 - 22,899</td>
+			<td class="bars ">
+			  <div class="bar_containers">
+				<div class="gold_bar bear_bar_a " style="width:31.50%">
+				
+				  <div class="chart_tooltip">
+					收回價:22,800至22,899
+					<br> 街貨量(百萬份):131.29
+					<br> 街貨相對期指張數(張):252.00
+				  </div>
+				</div><span class="data">252(-82)</span>
+				
+				</div>
+				</td>
+			</tr><tr>
+		<td class="bars" colspan="2">
+		  <div class="white_bg"><div class="msg_table" style="float: left" >上日收市價 : <span class="red">22,773.48</span> </div>
+	        <table align="left" class="compare_chart">
+	            <tbody>
+	                <tr>
+	                    <td>
+	                        <div class="bear_box"></div>
+	                    </td>
+	                    <td>
+	                        <div class="bear_txt">熊證</div>
+	                    </td>
+	                    <td>
+	                        <div class="bull_box"></div>
+	                    </td>
+	                    <td>
+	                        <div class="bull_txt">牛證</div>
+	                    </td>
+	                    <td>
+	                        <div class="os_box bear_side"></div>
+	                    </td>
+	                    <td>
+	                        <div class="os_txt bear_side">熊證最多新增</div>
+	                    </td>
+	                    <td>
+	                        <div class="os_box bull_side"></div>
+	                    </td>
+	                    <td>
+	                        <div class="os_txt bull_side">牛證最多新增</div>
+	                    </td>
+	                </tr>
+	            </tbody>
+	        </table>
+	        <span class="clearfix"></span>
+	        </div>
+		</td>
+	  </tr><tr>
+			<td class="range">22,500 - 22,599</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:6.84%">
+				  <div class="chart_tooltip">
+					收回價:22,500至22,599
+					<br> 街貨量(百萬份):27.38
+					<br> 街貨相對期指張數(張):54.76
+				  </div>
+				</div><span class="data">55(55)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">22,400 - 22,499</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:30.52%">
+				  <div class="chart_tooltip">
+					收回價:22,400至22,499
+					<br> 街貨量(百萬份):124.71
+					<br> 街貨相對期指張數(張):244.17
+				  </div>
+				</div><span class="data">244(35)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">22,300 - 22,399</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a green_bar" style="width:39.17%">
+				  <div class="chart_tooltip">
+					收回價:22,300至22,399
+					<br> 街貨量(百萬份):157.79
+					<br> 街貨相對期指張數(張):313.39
+				  </div>
+				</div><span class="data">313(100)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">22,200 - 22,299</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:72.07%">
+				  <div class="chart_tooltip">
+					收回價:22,200至22,299
+					<br> 街貨量(百萬份):296.41
+					<br> 街貨相對期指張數(張):576.55
+				  </div>
+				</div><span class="data">577(62)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">22,100 - 22,199</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:23.51%">
+				  <div class="chart_tooltip">
+					收回價:22,100至22,199
+					<br> 街貨量(百萬份):100.30
+					<br> 街貨相對期指張數(張):188.06
+				  </div>
+				</div><span class="data">188(31)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">22,000 - 22,099</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:66.73%">
+				  <div class="chart_tooltip">
+					收回價:22,000至22,099
+					<br> 街貨量(百萬份):313.75
+					<br> 街貨相對期指張數(張):533.81
+				  </div>
+				</div><span class="data">534(35)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,900 - 21,999</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:26.26%">
+				  <div class="chart_tooltip">
+					收回價:21,900至21,999
+					<br> 街貨量(百萬份):110.25
+					<br> 街貨相對期指張數(張):210.06
+				  </div>
+				</div><span class="data">210(26)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,800 - 21,899</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:21.14%">
+				  <div class="chart_tooltip">
+					收回價:21,800至21,899
+					<br> 街貨量(百萬份):86.12
+					<br> 街貨相對期指張數(張):169.15
+				  </div>
+				</div><span class="data">169(1)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,700 - 21,799</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:34.11%">
+				  <div class="chart_tooltip">
+					收回價:21,700至21,799
+					<br> 街貨量(百萬份):143.75
+					<br> 街貨相對期指張數(張):272.88
+				  </div>
+				</div><span class="data">273(-0)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,600 - 21,699</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:48.95%">
+				  <div class="chart_tooltip">
+					收回價:21,600至21,699
+					<br> 街貨量(百萬份):201.88
+					<br> 街貨相對期指張數(張):391.63
+				  </div>
+				</div><span class="data">392(42)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,500 - 21,599</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:56.56%">
+				  <div class="chart_tooltip">
+					收回價:21,500至21,599
+					<br> 街貨量(百萬份):264.21
+					<br> 街貨相對期指張數(張):452.47
+				  </div>
+				</div><span class="data">452(5)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,400 - 21,499</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:61.74%">
+				  <div class="chart_tooltip">
+					收回價:21,400至21,499
+					<br> 街貨量(百萬份):247.51
+					<br> 街貨相對期指張數(張):493.89
+				  </div>
+				</div><span class="data">494(-13)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,300 - 21,399</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:39.98%">
+				  <div class="chart_tooltip">
+					收回價:21,300至21,399
+					<br> 街貨量(百萬份):165.45
+					<br> 街貨相對期指張數(張):319.81
+				  </div>
+				</div><span class="data">320(-2)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+			<td class="range">21,200 - 21,299</td>
+			<td class="bars">
+			  <div class="bar_containers">
+				<div class="brown_bar bull_bar_a " style="width:40.00%">
+				  <div class="chart_tooltip">
+					收回價:21,200至21,299
+					<br> 街貨量(百萬份):161.54
+					<br> 街貨相對期指張數(張):320.04
+				  </div>
+				</div><span class="data">320(5)</span>
+				
+				</div>
+			</td>
+		  </tr><tr>
+            <td class="range2"></td>
+            <td class="bars2">
+              <div class="num_area">
+                <div class="first">0</div>
+                <div>100</div>
+                <div>200</div>
+                <div>300</div>
+                <div>400</div>
+                <div>500</div>
+                <div>600</div>
+                <div>700</div><span class="clearfix"></span>
+              </div>
+              <span class="bottom_marker">街貨相對期指對沖張數[括號內為一日變化]</span>
+            </td>
+          </tr>
+            </table>
+			</div>
+			        <div class="os_right">
+            <table>
+                <thead>
+                <tr>
+                    <th>中銀精選</th>
+                    <th>收回價</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/55358">55358</a></td><td>24118</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/54714">54714</a></td><td>24018</td></tr><tr><td></td><td></td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/56167">56167</a></td><td>23818</td></tr><tr><td></td><td></td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/56411">56411</a></td><td>23618</td></tr><tr><td></td><td></td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/56410">56410</a></td><td>23418</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/69617">69617</a></td><td>23318</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/57472">57472</a></td><td>23218</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/69169">69169</a></td><td>23118</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/63005">63005</a></td><td>23018</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/68110">68110</a></td><td>22918</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/57557">57557</a></td><td>22818</td></tr><tr class="close"><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td></td><td></td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/57554">57554</a></td><td>22388</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/58181">58181</a></td><td>22288</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/56383">56383</a></td><td>22188</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/56837">56837</a></td><td>22088</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/55966">55966</a></td><td>21988</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/55353">55353</a></td><td>21888</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/55562">55562</a></td><td>21788</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/68098">68098</a></td><td>21618</td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/68020">68020</a></td><td>21518</td></tr><tr><td></td><td></td></tr><tr><td><a href="/tc/cbbc/cbbc-basic-indicator/code/66573">66573</a></td><td>21387</td></tr><tr><td></td><td></td></tr>
+
+
+                </tbody>
+            </table>
+       </div>
+        </div>
+
+        <table align="left" class="compare_chart hide2">
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="bear_box"></div>
+                    </td>
+                    <td>
+                        <div class="bear_txt">熊證</div>
+                    </td>
+                    <td>
+                        <div class="bull_box"></div>
+                    </td>
+                    <td>
+                        <div class="bull_txt">牛證</div>
+                    </td>
+                    <td>
+                        <div class="os_box bear_side"></div>
+                    </td>
+                    <td>
+                        <div class="os_txt  bear_side">熊證最多新增</div>
+                    </td>
+                    <td>
+                        <div class="os_box bull_side"></div>
+                    </td>
+                    <td>
+                        <div class="os_txt  bull_side">牛證最多新增</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <span class="clearfix"></span>
+
+        <div class="timer left">最後更新時間 :  01/01/2027 23:04 #</div><span class="clearfix"></span>
+        <div class="timer left">    # 牛熊證街貨量數據每日更新兩次 <br>
+        i. 晚上10時數據反映當日情況;<br>
+        ii. 早上8時數據反映上一個交易日情況。</div><span class="clearfix"></span>
+
+
+        <!--
+<table class="chart_table type5 short_padding2">
+            <thead>
+                <tr>
+                    <td>收回價區域</td>
+                    <td>相對期指對沖張數</td>
+                    <td class="hide2">與上日比較
+                        <br>相對期指對沖張數變化 </td>
+                    <td>街貨量(百萬)</td>
+                    <td class="hide2">與上日比較
+                        <br>街貨量變化
+                        <br>(百萬)</td>
+                </tr>
+            </thead>
+            <tbody>
+			<tr>
+            <td>24,100 - 24,199</td>
+            <td>31.44</td>
+            <td class="hide2">-1.10</td>
+            <td>15.72</td>
+            <td class="hide2">-0.55</td>
+          </tr><tr>
+            <td>24,000 - 24,099</td>
+            <td>93.51</td>
+            <td class="hide2">-1.34</td>
+            <td>58.78</td>
+            <td class="hide2">-1.16</td>
+          </tr><tr>
+            <td>23,900 - 23,999</td>
+            <td>44.43</td>
+            <td class="hide2">-2.39</td>
+            <td>23.33</td>
+            <td class="hide2">-1.19</td>
+          </tr><tr>
+            <td>23,800 - 23,899</td>
+            <td>53.97</td>
+            <td class="hide2">-1.77</td>
+            <td>27.56</td>
+            <td class="hide2">-1.25</td>
+          </tr><tr>
+            <td>23,700 - 23,799</td>
+            <td>57.33</td>
+            <td class="hide2">-12.64</td>
+            <td>36.08</td>
+            <td class="hide2">-7.26</td>
+          </tr><tr>
+            <td>23,600 - 23,699</td>
+            <td>282.65</td>
+            <td class="hide2">-19.16</td>
+            <td>141.41</td>
+            <td class="hide2">-9.58</td>
+          </tr><tr>
+            <td>23,500 - 23,599</td>
+            <td>309.11</td>
+            <td class="hide2">-18.01</td>
+            <td>204.30</td>
+            <td class="hide2">-11.97</td>
+          </tr><tr>
+            <td>23,400 - 23,499</td>
+            <td>203.02</td>
+            <td class="hide2">-2.50</td>
+            <td>106.25</td>
+            <td class="hide2">-2.04</td>
+          </tr><tr>
+            <td>23,300 - 23,399</td>
+            <td>180.06</td>
+            <td class="hide2">-26.50</td>
+            <td>92.86</td>
+            <td class="hide2">-17.24</td>
+          </tr><tr>
+            <td>23,200 - 23,299</td>
+            <td>510.29</td>
+            <td class="hide2">-103.06</td>
+            <td>263.62</td>
+            <td class="hide2">-55.32</td>
+          </tr><tr>
+            <td>23,100 - 23,199</td>
+            <td>481.30</td>
+            <td class="hide2">-122.20</td>
+            <td>255.54</td>
+            <td class="hide2">-62.50</td>
+          </tr><tr>
+            <td>23,000 - 23,099</td>
+            <td>588.31</td>
+            <td class="hide2">-34.16</td>
+            <td>338.51</td>
+            <td class="hide2">-13.83</td>
+          </tr><tr>
+            <td>22,900 - 22,999</td>
+            <td>695.21</td>
+            <td class="hide2">+124.00</td>
+            <td>367.26</td>
+            <td class="hide2">+60.48</td>
+          </tr><tr>
+            <td>22,800 - 22,899</td>
+            <td>252.00</td>
+            <td class="hide2">-82.30</td>
+            <td>131.29</td>
+            <td class="hide2">-40.01</td>
+          </tr><tr>
+            <td colspan="6" class="close">上日收市價 : 22,773.48</td>
+			</tr><tr>
+            <td>22,500 - 22,599</td>
+            <td>54.76</td>
+            <td class="hide2">+54.76</td>
+            <td>27.38</td>
+            <td class="hide2">+27.38</td>
+          </tr><tr>
+            <td>22,400 - 22,499</td>
+            <td>244.17</td>
+            <td class="hide2">+35.23</td>
+            <td>124.71</td>
+            <td class="hide2">+20.24</td>
+          </tr><tr>
+            <td>22,300 - 22,399</td>
+            <td>313.39</td>
+            <td class="hide2">+100.24</td>
+            <td>157.79</td>
+            <td class="hide2">+50.52</td>
+          </tr><tr>
+            <td>22,200 - 22,299</td>
+            <td>576.55</td>
+            <td class="hide2">+62.41</td>
+            <td>296.41</td>
+            <td class="hide2">+34.50</td>
+          </tr><tr>
+            <td>22,100 - 22,199</td>
+            <td>188.06</td>
+            <td class="hide2">+30.54</td>
+            <td>100.30</td>
+            <td class="hide2">+17.61</td>
+          </tr><tr>
+            <td>22,000 - 22,099</td>
+            <td>533.81</td>
+            <td class="hide2">+35.34</td>
+            <td>313.75</td>
+            <td class="hide2">+31.78</td>
+          </tr><tr>
+            <td>21,900 - 21,999</td>
+            <td>210.06</td>
+            <td class="hide2">+25.78</td>
+            <td>110.25</td>
+            <td class="hide2">+14.66</td>
+          </tr><tr>
+            <td>21,800 - 21,899</td>
+            <td>169.15</td>
+            <td class="hide2">+0.91</td>
+            <td>86.12</td>
+            <td class="hide2">+1.85</td>
+          </tr><tr>
+            <td>21,700 - 21,799</td>
+            <td>272.88</td>
+            <td class="hide2">-0.10</td>
+            <td>143.75</td>
+            <td class="hide2">+0.79</td>
+          </tr><tr>
+            <td>21,600 - 21,699</td>
+            <td>391.63</td>
+            <td class="hide2">+42.00</td>
+            <td>201.88</td>
+            <td class="hide2">+19.90</td>
+          </tr><tr>
+            <td>21,500 - 21,599</td>
+            <td>452.47</td>
+            <td class="hide2">+5.21</td>
+            <td>264.21</td>
+            <td class="hide2">+3.92</td>
+          </tr><tr>
+            <td>21,400 - 21,499</td>
+            <td>493.89</td>
+            <td class="hide2">-12.93</td>
+            <td>247.51</td>
+            <td class="hide2">-6.44</td>
+          </tr><tr>
+            <td>21,300 - 21,399</td>
+            <td>319.81</td>
+            <td class="hide2">-1.57</td>
+            <td>165.45</td>
+            <td class="hide2">-0.92</td>
+          </tr><tr>
+            <td>21,200 - 21,299</td>
+            <td>320.04</td>
+            <td class="hide2">+5.13</td>
+            <td>161.54</td>
+            <td class="hide2">+2.59</td>
+          </tr>
+        </tbody></table>
+        <div class="timer left">最後更新時間 :  01/01/2027 23:04 </div><span class="clearfix"></span>
+    -->
+    </div>
+</div>
+
+<script>
+    
+function js_his() {
+    window.location.href = "?date=" + $('#date_list').val() + "&spread=" + $('#spread_list').val();
+}
+
+function change_index() {
+    if ($("#type_list").val() == "hsce"){
+        window.location.href = "/tc/cbbc/cbbc-hsce-os";
+    }else if ($("#type_list").val()=="stock"){
+        window.location.href="/tc/cbbc/cbbc-stock-os";
+    }
+}
+    
+</script>
+  <!--footer-->
+<div id="footer">
+    <div class="w_line2"></div>
+    <div class="backtop show">返回頁頂</div>
+    <div class="fll">以上數據為最少15分鐘前的資料 </div>
+    <div class="flr">資訊由 財經智珠網 提供 [ <a onclick="window.open('/tc/other/dbpower_tc', '', 'width=400, height=430')">免責聲明</a> ] </div>
+    <span class="clearfix"></span>
+    <div class="h_line"></div>
+    <div class="txt">
+	<b>免責聲明及重要事項:</b><br>本資料由香港證券及期貨事務監察委員會（「證監會」）持牌人中銀國際亞洲有限公司發出，唯並不代表本網站之內容已獲證監會認可。本網站的任何內容僅供參考，並不構成對任何投資買賣的要約、招攬或邀請、誘使、申述、建議或推薦。過往的表現並非未來表現的指標。結構性産品如認股證、界內證及/或牛熊證的價格可跌可升，且其價值可在到期時或到期前變成毫無價值，因而引致投資全盤損失。謹請注意，牛熊證設有強制收回機制，因此有可能提早終止，在此情況下（i）N類牛熊證投資者會損失於牛熊證的全部投資；而（ii）R類牛熊證之剩證之剩餘價值則可能爲零。另請留意界內證為市場新推出的上市產品，目前港交所沒有類似的上市產品可作比較。此外，由中銀國際亞洲有限公司或其聯屬公司所發行的結構性産品是沒有相應擔保，投資者應當自行留意發行商的信譽可靠性及償債能力，以判斷發行商是否有能力履行其所發行的結構性産品內應付之責任和義務。本產品並無抵押品，如發行人無力償債或違約，投資者可能無法收回部份或全部應收款項。投資前，投資者應仔細參閱認股證、界內證及/或牛熊證的有關上市文件（及任何該文件之附錄）及有關補充上市文件所載的詳情（包括風險因素），充份瞭解産品的性質及風險，考慮投資是否適合閣下的個別情況，如有需要，應咨詢專業顧問。中銀國際證券有限公司乃中銀國際亞洲有限公司發行的認股證、界內證及/或牛熊證之流通量提供者，亦可能是唯一為中銀國際亞洲有限公司所發行的認股證、界內證及/或牛熊證提供買賣報價者。中銀國際亞洲有限公司、中銀國際證券有限公司及其聯屬公司對認股證、界內證及/或牛熊證之流通量概不作任何聲明或保證。中銀國際亞洲有限公司或其聯屬公司（「中銀國際集團公司」）努力確保所提供資料的正確性和可靠性，惟中銀國際集團公司並不能保證該等資料的完整性、可靠性及準確性，故此中銀國際集團公司不對任何資料的不准確或遺漏而引致的損失或損害負責。<br><br>
+	<b>個人資料及財務資料的處理</b><br>
+	非常感謝閣下對我們的服務和產品的關注。閣下的私隱對我們十分重要，我們希望閣下能夠安心地瀏覽我們的網站。我們會謹慎地保護閣下在瀏覽 BOCI 網站過程中所收集、處理以及使用的有關閣下的個人資料。 <br><br>
+	<b>登入 BOCI 網站即代表閣下接受本私隱權聲明（下稱「聲明」）。 </b><br>若閣下不同意本聲明，請不要繼續瀏覽 BOCI 網站的其他頁面。 <br><br>
+	<b>閣下的個人資料會如何使用？</b><br>
+	閣下的個人資料可能會被使用作（i）技術支援管理（ii）研究及開發理財產品（iii）顧客及用戶管理； 以及（iv）及市場推廣等用途。在合法合規的前提下，我們會使用閣下的個人資料向閣下介紹我們的產品和服務。閣下的個人資料亦可能被使用作法律合規用途。<br><br>
+	謹此知照，閱下瀏覽本網站時，可能自動安裝cookies並暫時儲存於閣下的電腦記憶體或硬碟中。Cookies會記錄閣下使用本網站的資料。閣下確認已知悉此項操作並授權BOCI將利用透過cookies獲得的任何資料用作上文「閣下的個人資料會如何使用？」所載的用途。閣下可於瀏覽網頁軟件的設定中關閉cookies功能。<br><br>
+	<b>我們會向誰公佈從 BOCI 網站蒐集的資訊？ </b><br>
+	BOCI 可能向其及其關聯方的員工、代理商以及第三方服務商提供閣下的資訊。我們還可能根據適用法規、命令或按政府或監管機構要求公佈閣下的資訊，但我們會促使有權透過 BOCI 網站取得個人資料的上述各方必須尊重閱下的私隱權。 <br><br>  
+	我們將應持有我們的上市結構性產品人士之要求，在任何週日（星期六、星期日及假日除外）的正常營業時間內，於香港中環花園道1號中銀大廈20樓中銀國際亞洲有限公司免費提供上市文件及公佈之印刷本。<br> </div>
+    <div class="tc show"><span>免責聲明及重要事項</span>
+	<p>
+	<b>免責聲明及重要事項:</b><br> 本資料由香港證券及期貨事務監察委員會（「證監會」）持牌人中銀國際亞洲有限公司發出，唯並不代表本網站之內容已獲證監會認可。本網站的任何內容僅供參考，並不構成對任何投資買賣的要約、招攬或邀請、誘使、申述、建議或推薦。過往的表現並非未來表現的指標。結構性産品如認股證、界內證及/或牛熊證的價格可跌可升，且其價值可在到期時或到期前變成毫無價值，因而引致投資全盤損失。謹請注意，牛熊證設有強制收回機制，因此有可能提早終止，在此情況下（i）N類牛熊證投資者會損失於牛熊證的全部投資；而（ii）R類牛熊證之剩證之剩餘價值則可能爲零。另請留意界內證為市場新推出的上市產品，目前港交所沒有類似的上市產品可作比較。此外，由中銀國際亞洲有限公司或其聯屬公司所發行的結構性産品是沒有相應擔保，投資者應當自行留意發行商的信譽可靠性及償債能力，以判斷發行商是否有能力履行其所發行的結構性産品內應付之責任和義務。本產品並無抵押品，如發行人無力償債或違約，投資者可能無法收回部份或全部應收款項。投資前，投資者應仔細參閱認股證、界內證及/或牛熊證的有關上市文件（及任何該文件之附錄）及有關補充上市文件所載的詳情（包括風險因素），充份瞭解産品的性質及風險，考慮投資是否適合閣下的個別情況，如有需要，應咨詢專業顧問。中銀國際證券有限公司乃中銀國際亞洲有限公司發行的認股證、界內證及/或牛熊證之流通量提供者，亦可能是唯一為中銀國際亞洲有限公司所發行的認股證、界內證及/或牛熊證提供買賣報價者。中銀國際亞洲有限公司、中銀國際證券有限公司及其聯屬公司對認股證、界內證及/或牛熊證之流通量概不作任何聲明或保證。中銀國際亞洲有限公司或其聯屬公司（「中銀國際集團公司」）努力確保所提供資料的正確性和可靠性，惟中銀國際集團公司並不能保證該等資料的完整性、可靠性及準確性，故此中銀國際集團公司不對任何資料的不准確或遺漏而引致的損失或損害負責。<br><br>
+	<b>個人資料及財務資料的處理</b><br>
+	非常感謝閣下對我們的服務和產品的關注。閣下的私隱對我們十分重要，我們希望閣下能夠安心地瀏覽我們的網站。我們會謹慎地保護閣下在瀏覽 BOCI 網站過程中所收集、處理以及使用的有關閣下的個人資料。 <br><br>
+	<b>登入 BOCI 網站即代表閣下接受本私隱權聲明（下稱「聲明」）。 </b><br>若閣下不同意本聲明，請不要繼續瀏覽 BOCI 網站的其他頁面。 <br><br>
+	<b>閣下的個人資料會如何使用？</b><br>
+	閣下的個人資料可能會被使用作（i）技術支援管理（ii）研究及開發理財產品（iii）顧客及用戶管理； 以及（iv）及市場推廣等用途。在合法合規的前提下，我們會使用閣下的個人資料向閣下介紹我們的產品和服務。閣下的個人資料亦可能被使用作法律合規用途。<br><br>
+	謹此知照，閱下瀏覽本網站時，可能自動安裝cookies並暫時儲存於閣下的電腦記憶體或硬碟中。Cookies會記錄閣下使用本網站的資料。閣下確認已知悉此項操作並授權BOCI將利用透過cookies獲得的任何資料用作上文「閣下的個人資料會如何使用？」所載的用途。閣下可於瀏覽網頁軟件的設定中關閉cookies功能。<br><br>
+	<b>我們會向誰公佈從 BOCI 網站蒐集的資訊？ </b><br>
+	BOCI 可能向其及其關聯方的員工、代理商以及第三方服務商提供閣下的資訊。我們還可能根據適用法規、命令或按政府或監管機構要求公佈閣下的資訊，但我們會促使有權透過 BOCI 網站取得個人資料的上述各方必須尊重閱下的私隱權。 <br><br> 
+	我們將應持有我們的上市結構性產品人士之要求，在任何週日（星期六、星期日及假日除外）的正常營業時間內，於香港中環花園道1號中銀大廈20樓中銀國際亞洲有限公司免費提供上市文件及公佈之印刷本。<br> 
+	</p>
+    </div>
+</div>
+<div id="back-to-top"></div>
+<script>
+$("#footer .tc").click(function() {
+    $("#footer  .tc p").show();
+    $("#footer  .tc span").hide();
+});
+$(".backtop").click(function() {
+    $('html,body').animate({
+        scrollTop: 0
+    }, 400);
+});
+if ($('#back-to-top').length) {
+    var scrollTrigger = 400, // px
+        backToTop = function() {
+            var scrollTop = $(window).scrollTop();
+            if (scrollTop > scrollTrigger) {
+                $('#back-to-top').addClass('show');
+            } else {
+                $('#back-to-top').removeClass('show');
+            }
+        };
+    backToTop();
+    $(window).on('scroll', function() {
+        backToTop();
+    });
+    $('#back-to-top').on('click', function(e) {
+        e.preventDefault();
+        $('html,body').animate({
+            scrollTop: 0
+        }, 500);
+    });
+}
+</script>
+ 
+
+
+
+
+<!-- Google Tag Manager -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-P97MGN"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P97MGN');</script>
+<!-- End Google Tag Manager -->
+
+
+
+</body>
+</html>

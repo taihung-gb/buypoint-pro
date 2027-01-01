@@ -1,0 +1,153 @@
+{
+  "attemptedAtHkt": "2027-01-02 03:49 HKT",
+  "succeededSources": [
+    "boci"
+  ],
+  "failedSources": [
+    "citic",
+    "ubs",
+    "jpm"
+  ],
+  "sources": {
+    "citic": {
+      "name": "中信證券",
+      "fetchStatus": "failed_no_real_data",
+      "asOfDate": null,
+      "bucketCount": 0,
+      "errorMessage": "中信證券 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "citic_dist_api",
+          "url": "https://www.citicswarrants.com/api/cbbc/distribution?underlying=HSI&lang=tc",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/01_citic_dist_api.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_dist_page",
+          "url": "https://www.citicswarrants.com/tc/market-data/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/02_citic_dist_page.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_cbbc_chart",
+          "url": "https://www.citicswarrants.com/tc/cbbc/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/03_citic_cbbc_chart.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_quick_search",
+          "url": "https://www.citicswarrants.com/tc/cbbc/quick-search",
+          "status": 200,
+          "note": "OK",
+          "debugFile": "debug_cbbc/citic/04_citic_quick_search.txt",
+          "bodyLen": 193753
+        },
+        {
+          "tag": "citic_focus",
+          "url": "https://www.citicswarrants.com/tc/education/citics-focus",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/05_citic_focus.txt",
+          "bodyLen": 33222
+        }
+      ]
+    },
+    "ubs": {
+      "name": "瑞銀（瑞信舊工具）",
+      "fetchStatus": "failed_no_real_data",
+      "asOfDate": null,
+      "bucketCount": 0,
+      "errorMessage": "瑞銀（瑞信舊工具） 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "ubs_cbbc_json",
+          "url": "https://warrants.ubs.com/tc/cbbc/outstanding-chart-data?ucode=HSI",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/01_ubs_cbbc_json.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_api",
+          "url": "https://warrants.ubs.com/api/cbbc/outstanding?ucode=HSI&lang=tc",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/02_ubs_cbbc_api.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_page",
+          "url": "https://warrants.ubs.com/tc/cbbc/outstanding-chart",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/03_ubs_cbbc_page.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_dist",
+          "url": "https://warrants.ubs.com/tc/market-statistics/cbbc-outstanding",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/04_ubs_cbbc_dist.txt",
+          "bodyLen": 42537
+        }
+      ]
+    },
+    "jpm": {
+      "name": "摩通",
+      "fetchStatus": "failed_no_real_data",
+      "asOfDate": null,
+      "bucketCount": 0,
+      "errorMessage": "摩通 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "jpm_cbbc_api",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution-data?ucode=HSI",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/01_jpm_cbbc_api.txt",
+          "bodyLen": 186445
+        },
+        {
+          "tag": "jpm_cbbc_page",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/02_jpm_cbbc_page.txt",
+          "bodyLen": 186445
+        },
+        {
+          "tag": "jpm_home",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/home",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/03_jpm_home.txt",
+          "bodyLen": 186445
+        }
+      ]
+    },
+    "boci": {
+      "name": "中銀國際",
+      "fetchStatus": "ok",
+      "asOfDate": "2026-12-31",
+      "bucketCount": 28,
+      "errorMessage": null,
+      "attempts": [
+        {
+          "tag": "boci_hsi_os",
+          "url": "https://www.bocifp.com/tc/cbbc/cbbc-hsi-os",
+          "status": 200,
+          "note": "OK",
+          "debugFile": "debug_cbbc/boci/01_boci_hsi_os.txt",
+          "bodyLen": 51083
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,910 @@
+SOURCE: ubs
+URL: https://warrants.ubs.com/api/cbbc/outstanding?ucode=HSI&lang=tc
+STATUS: 404
+NOTE: HTTP 404: Not Found
+CONTENT-TYPE: text/html; charset=UTF-8
+SERVER: 
+BODY-LEN: 42537
+========================================================================
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <!-- Google Tag Manager -->
+    <script escape>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-M23Z8K7');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width">
+    <!--facebook (og)-->
+    <meta name="og:title" content="UBS瑞銀 認股證 (窩輪) 牛熊證">
+    <meta name="og:description" content="">
+    <meta property="og:url" content="https://warrants.ubs.com/tc/index" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://warrants.ubs.com/home/images/fb_video_banner.jpg" /> 
+    <meta property="og:image:secure_url" content="https://warrants.ubs.com/home/images/fb_video_banner.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />  
+    <meta property="og:image:width" content="300" />
+	<meta property="og:image:height" content="300" />	
+    <meta name="subject" content="窩輪, 牛熊證, 認股證">
+
+    <!--seo basic-->
+    <title>UBS瑞銀 認股證 (窩輪) 牛熊證</title>
+    <meta name="description" content="">
+    <link rel="canonical" href="https://warrants.ubs.com/tc/404" />
+	<link rel="alternate" href="https://warrants.ubs.com/tc/404" hreflang="zh-hant" />
+	<link rel="alternate" href="https://warrants.ubs.com/sc/404" hreflang="zh-hans" />
+	<link rel="alternate" href="https://warrants.ubs.com/en/404" hreflang="en" />
+	<link rel="alternate" href="https://warrants.ubs.com/tc/404" hreflang="x-default" />
+	
+	<script type="application/ld+json" escape>
+	{
+	"@context": "https://schema.org",
+	"@type": "Organization",
+	"name": "UBS瑞銀認股證 牛熊證",
+	"alternateName": "UBS Warrants & CBBC",
+	"url": "https://warrants.ubs.com/tc/index",
+	"logo": "https://warrants.ubs.com/home/images/UBS_Logo_Semibold.svg",
+	"contactPoint": {
+	"@type": "ContactPoint",
+	"telephone": "+852 2971 6668",
+	"contactType": "customer service"
+	}
+	}
+	</script>
+	
+    <meta name="keywords" content="">
+
+    <!-- resources css-->
+    <!-- <link href="/home/css/ubshk-style.css?date=2611120411512" rel="stylesheet" type="text/css"> -->
+
+    <!-- resources js-->
+    <link rel="icon" href="/favicon.ico">
+    <link href="/home/css/bootstrap.min.css?date=2611120411512" rel="stylesheet">
+    <link href="/home/css/all.min.css?date=2611120411512" rel="stylesheet">
+    <link href="/home/css/select2.min.css?date=2611120411512" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="/home/css/mmenu.css?date=2611120411512" />
+    <link href="/home/css/jquery-ui.css?date=2611120411512" rel="stylesheet">
+    <link href="/home/scss/main.css?date=2611120411512" rel="stylesheet">
+    <link href="/home/scss/resportive.css?date=2611120411512" rel="stylesheet">
+    <link rel="stylesheet" href="/home/css/jquery.autocomplete.css?date=2611120411512" type="text/css">
+    
+    
+    
+    
+    
+    
+    
+	
+  
+    <script escape>
+        var lang = 'tc';
+    </script>
+    
+    
+    
+    <style>
+        .print-mode .header, .print-mode .footer, .print-mode .menu,.print-mode #mobile-header,.print-mode .footer_topline{
+            display: none;
+        }
+        .print-mode .e-table__fixed-element{
+            display: none;
+        }
+        .mm-wrapper--opened .e-table__fixed-element{
+            display: none;
+        }
+        body{
+            overflow-x: hidden;
+        }
+        .ui-datepicker{
+            z-index: 5 !important
+        }
+        #mobile-header{
+            z-index: 6 !important
+        }
+        .charttooltip .value{
+            position: static !important;
+            margin: 0 !important;
+            display: inline !important;
+            font-size: 13px;
+            font-family: DFHeiHK, DFPHeiStd, "Microsoft JhengHei";
+        }
+    </style>
+
+
+<script escape>window.adobeDataLayer = window.adobeDataLayer || [];</script>
+<script escape src="https://assets.adobedtm.com/87f37070a3c7/74f95f7e56bb/launch-705dfb7e95b8.min.js" async></script>
+<script escape>
+    window.cookie_management_getPrivacySettings = function () {
+        return {
+            functional: true,
+            thirdParty: true,
+            tracking: true,
+            userPreference: true
+        }
+    }
+</script>
+
+<!-- Facebook Pixel Code -->
+<script escape>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2348238035464142');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2348238035464142&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+
+
+
+<!-- Twitter universal website tag code -->
+<script escape>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='//static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+// Insert Twitter Pixel ID and Standard Event data below
+twq('init','nxit5');
+twq('track','PageView');
+</script>
+<!-- End Twitter universal website tag code -->
+
+<!-- LinkedIn Pixel Code -->
+<script escape type="text/javascript">
+_linkedin_partner_id = "1321953";
+window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+</script>
+<script escape type="text/javascript">
+(function(){var s = document.getElementsByTagName("script")[0];
+var b = document.createElement("script");
+b.type = "text/javascript";b.async = true;
+b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+s.parentNode.insertBefore(b, s);})();
+</script>
+<noscript>
+<img height="1" width="1" style="display:none;" alt="" src="https://px.ads.linkedin.com/collect/?pid=1321953&fmt=gif" />
+</noscript>
+
+<script escape src="/home/js/tracking.js?date=2611120411512"></script>
+
+
+</head>
+
+<body class="tc">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M23Z8K7"   height="0" width="0" style="display:none;visibility:hidden" sandbox></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    
+
+
+
+
+<div class="header">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6 logo">
+        <!-- <a href="#home"><img src="/home/images/logo.png" alt=""></a> -->
+        <a href="/tc/index"><img src="/home/images/UBS_Logo_Semibold.svg" alt="瑞銀商標"></a>
+        <div class="mobile-header-info mobile-only small-screen-only">
+          <div class="warning">本結構性產品並無抵押品</div>
+          <a href="tel:+85229716668" class="hotline">
+            <img src="/home/images/icon-phone.svg" alt="電話圖示"> 
+            +852 2971 6668
+          </a> 
+          <a href="mailto:ol-hkwarrants@ubs.com" class="email">
+            <img src="/home/images/icon-email.svg" alt="電郵圖示"> 
+            ol-hkwarrants@ubs.com
+          </a>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-end desktop-only">
+        <div class="warning">本結構性產品並無抵押品</div>
+        <div class="mb-2">
+          <a href="tel:+85229716668" class="hotline">
+            <img src="/home/images/icon-phone.svg" alt="電話圖示"> 
+            +852 2971 6668
+          </a> 
+          <a href="mailto:ol-hkwarrants@ubs.com" class="email">
+            <img src="/home/images/icon-email.svg" alt="電郵圖示"> 
+            ol-hkwarrants@ubs.com
+          </a>
+        </div>
+      </div>
+      <div class="mobile-only top-search-mobile-box">
+        <a class="mobile-search-icon" href="#"><img src="/home/images/icon-search02.svg" alt="搜尋"></a>
+        <div class="top-search-mobile-container"> 
+        <input type="text" class="form-control top-search-mobile-input" placeholder="搜尋編號"  autocomplete="off" aria-label="Search" aria-describedby="basic-addon2" id="top_search_mobile">
+        </div>
+
+      </div>
+
+      <div class="mobile-only small-screen-only">
+          <div id="mobile-header">
+            <a href="#mobile-menu"><span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+
+
+
+<div class="navbar navbar-expand menu border-bottom">
+  <div class="container">
+    <ul class="navbar-nav">
+      <li id="home-link" class="nav-item ">
+        <a class="nav-link home-icon home-link index-link -link" href="/tc/index">主頁</a>
+      </li>
+      <li class="nav-item warrants-list">
+        <a id="warrants-link" class="nav-link warrants-link" href="#">認股證</a>
+        <div class="submenu">
+          <div class="container">
+            <ul class="row">
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/warrants/warrants-search">認股證搜尋</a></li>
+                  <li><a href="/tc/warrants/ubs-warrants-list">瑞銀認股證一覽</a></li>
+                  <li><a href="/tc/warrants/new-ubs-warrants">新發行瑞銀認股證</a></li>
+                  <li><a href="/tc/warrants/expiring-ubs-warrants">即將到期認股證</a></li>
+                  <li><a href="/tc/warrants/warrants-settlement-price">認股證到期結算價查詢</a></li>
+
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a class="sub-tl" href="#">認股證分析儀</a>
+                    <ul class="third-list">
+                      <li><a href="/tc/warrants/warrants-analyzer-performance">表現</a></li>
+                      <li><a href="/tc/warrants/warrants-analyzer-outstanding-quantity">街貨統計</a></li>
+                      <li><a href="/tc/warrants/warrants-analyzer-comparison">比較</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/warrants/warrants-calculator">認股證速算機</a></li>
+                  <li><a href="/tc/warrants/options-implied-volatility">引伸波幅比較圖</a></li>
+                  <li><a href="/tc/warrants/warrants-newsletter">認股證/牛熊證日誌</a></li>
+                  <li><a href="/tc/warrants/warrants-documents-and-announcements">認股證文件及公告</a></li>
+                  <li><a href="/tc/warrants/warrants-documents-and-announcements-cs">認股證文件及公告 (瑞信)</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item cbbcs-list">
+        <a id="cbbc-link" class="nav-link cbbc-link" href="#">牛熊證</a>
+        <div class="submenu">
+          <div class="container">
+            <ul class="row">
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/cbbc/cbbc-chart-search"><img src="/home/images/icon_star.png" alt="熱門圖標" width="15" height="15">圖搜牛熊</a></li>
+                  <li><a href="/tc/cbbc/cbbc-quick-search">牛熊全景快搜</a></li>
+                  <li><a href="/tc/cbbc/cbbc-search">牛熊證搜尋</a></li>
+                  <li><a href="/tc/cbbc/index-cbbc-outstanding">牛熊證街貨分佈圖</a></li>
+                  <li><a href="/tc/cbbc/stockcbbc">正股牛熊證列表</a></li>
+                  
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/cbbc/new-ubs-cbbc">新發行瑞銀牛熊證</a></li>
+                  <li><a href="/tc/cbbc/residual-value-of-cbbc">已收回牛熊證剩餘價值</a></li>
+                  <li><a href="/tc/cbbc/expiring-ubs-cbbcs">即將到期牛熊證</a></li> 
+                  <li><a href="/tc/cbbc/cbbc-settlement-price">牛熊證到期結算價查詢</a></li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a class="sub-tl" href="#">牛熊證分析儀</a>
+                    <ul class="third-list">
+                      <li><a href="/tc/cbbc/cbbc-analyzer-performance">表現</a></li>
+                      <li><a href="/tc/cbbc/cbbc-analyzer-outstanding-quantity">街貨統計</a></li>
+                      <li><a href="/tc/cbbc/cbbc-analyzer-comparison">比較</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/cbbc/cbbc-calculator">牛熊證速算機</a></li>          
+                  <li><a href="/tc/cbbc/cbbc-documents-and-announcements">牛熊證文件及公告</a></li>
+                  <li><a href="/tc/cbbc/cbbc-documents-and-announcements-cs">牛熊證文件及公告 (瑞信)</a></li>
+                </ul>
+              </li>
+              <!-- <li class="col-lg-3">
+                <ul>
+                 
+                  <li><a href="/tc/cbbc/early-settlement">提早終止結算金額查詢</a></li>
+                </ul>
+              </li> -->
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item us-list">
+        <a class="nav-link us-index-link" id="us-index-link" href="/tc/us-index">美股指數產品</a>
+      </li>
+      <li class="nav-item market-statistics-list">
+        <a class="nav-link market-statistics-link" href="#" id="market-statistics-link">輪證市場統計</a>
+        <div class="submenu">
+          <div class="container">
+            <ul class="row">
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/market-statistics/top10-turnover-warrants">十大成交</a></li>
+                  <li><a href="/tc/market-statistics/top10-gainers-losers-warrants">十大升幅/跌幅</a></li>
+                  <li><a href="/tc/market-statistics/top10-turnover-distribution-warrants">十大認股證成交分佈</a></li>
+                  <li><a href="/tc/market-statistics/10days-turnover-warrants">十天股證佔大市成交</a></li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/market-statistics/money-flow/type/stock">資金流</a></li>
+                  <li><a href="/tc/market-statistics/outstanding-quantity-warrants">街貨統計</a></li>
+                  <li><a href="/tc/market-statistics/top30-average-implied-volatility">三十大平均引伸波幅</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item market-info-list">
+        <a class="nav-link underlying-link" href="#" id="market-info-link">正股資料及市場統計</a>
+        <div class="submenu">
+          <div class="container">
+            <ul class="row">
+              <li class="col-lg-3">
+                <ul>
+                  <li><a class="sub-tl" href="#">港股通資金流</a>
+                    <ul class="third-list">
+                      <li><a href="/tc/underlying/southbound-moneyflow-turnover">十大成交</a></li>
+                      <li><a href="/tc/underlying/southbound-moneyflow-holdings">持股比重</a></li>
+                      <li><a href="/tc/underlying/southbound-moneyflow-all">顯示所有持股比重</a></li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/underlying/underlying-analyzer">正股分析儀</a></li>
+                  <li><a href="/tc/underlying/top20-active-stocks">二十大活躍股份</a></li>
+                  <li><a href="/tc/underlying/hsi-and-constituent-stocks">恒指成份股</a></li>
+                  <li><a href="/tc/underlying/hscei-and-constituent-stocks">國指成份股</a></li>
+                  <li><a href="/tc/underlying/hstech-and-constituent-stocks">科指成份股</a></li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/underlying/underlying-short-sell">相關資產沽空</a></li>
+                  <li><a href="/tc/underlying/calendar">業績及經濟日曆</a></li>
+                  <li><a href="/tc/underlying/ashares-etfs-premium">中資ETFs溢價比較</a></li>
+                </ul>
+              </li>
+              <li class="col-lg-3">
+                <ul>
+                  <li><a href="/tc/underlying/ah">AH 股價對照</a></li>
+                  <li><a href="/tc/underlying/sector">即市板塊表現</a></li>
+                  <li><a href="/tc/underlying/adr">ADR</a></li>
+                  <li><a href="/tc/underlying/closing-auction">收市競價變化</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </li>
+      <li class="nav-item edu-list">
+        <a class="nav-link education-link" href="#" id="edu-link">瑞銀輪證教室</a>
+        <div class="submenu">
+          <div class="container">
+            <ul class="row">
+              <li class="col-lg-3"><a href="/tc/education/index">瑞銀輪證教室</a></li>
+              <li class="col-lg-3"><a href="/tc/webcast/video">每月輪證大市專題</a></li>
+              <li class="col-lg-3"><a href="/tc/education/article">輪證專欄</a></li>
+              <li class="col-lg-3"><a href="/tc/education/video">講座及教育短片</a></li>
+              <li class="col-lg-3"><a href="/tc/education/warrant-tutorial">認股證投資者教育</a></li>
+              <li class="col-lg-3"><a href="/tc/education/cbbc-tutorial">牛熊證投資者教育</a></li>
+              <li class="col-lg-3"><a href="/home/pdf/faq_c.pdf" target="_blank">認股證牛熊證常問問題</a></li>
+              <!--li class="col-lg-3"><a href="/home/pdf/principles_c.pdf" target="_blank">流通量供應的業界準則</a></li-->
+            </ul>
+          </div>
+        </div>
+      </li>
+    </ul>
+    <ul class="navbar-nav tool-part">
+      <li>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="搜尋編號"  autocomplete="off" aria-label="Search" aria-describedby="basic-addon2" id="top_search">
+          <button type="button" class="input-group-text headerSearch"></button>
+        </div>
+      </li>
+      <li>
+        <select class="form-select lang" id="switch_lang" aria-label="lahg">
+          <option value="tc" selected>繁體中文</option>
+          <option value="en">English</option>
+          <option value="sc">簡体中文</option>
+        </select>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<nav id="mobile-menu">
+  <ul>
+    <li><a href="/tc">主頁</a></li>
+    <li><span>認股證</span>
+      <ul>
+        <li><a href="/tc/warrants/warrants-search">認股證搜尋</a></li>
+        <li><a href="/tc/warrants/ubs-warrants-list">瑞銀認股證一覽</a></li>
+        <li><a href="/tc/warrants/new-ubs-warrants">新發行瑞銀認股證</a></li>
+        <li><a href="/tc/warrants/expiring-ubs-warrants">即將到期認股證</a></li>
+        <li><a href="/tc/warrants/warrants-settlement-price">認股證到期結算價查詢</a></li>
+        <li>
+          <span>認股證分析儀</span>
+          <ul>
+            <li><a href="/tc/warrants/warrants-analyzer-performance">表現</a></li>
+            <li><a href="/tc/warrants/warrants-analyzer-outstanding-quantity">街貨統計</a></li>
+            <li><a href="/tc/warrants/warrants-analyzer-comparison">比較</a></li>
+          </ul>
+        </li>
+        <li><a href="/tc/warrants/warrants-calculator">認股證速算機</a></li>
+        <li><a href="/tc/warrants/options-implied-volatility">引伸波幅比較圖</a></li>
+        <li><a href="/tc/warrants/warrants-newsletter">認股證/牛熊證日誌</a></li>
+        <li><a href="/tc/warrants/warrants-documents-and-announcements">認股證文件及公告</a></li>
+        <li><a href="/tc/warrants/warrants-documents-and-announcements-cs">認股證文件及公告 (瑞信)</a></li>
+        
+      </ul>
+    </li>
+    <li><span>牛熊證</span>
+      <ul>
+        <li><a href="/tc/cbbc/cbbc-chart-search">圖搜牛熊</a></li>
+        <li><a href="/tc/cbbc/cbbc-quick-search"><img src="/home/images/icon_star.png" alt="熱門圖標" width="15" height="15">牛熊全景快搜</a></li>
+        <li><a href="/tc/cbbc/cbbc-search">牛熊證搜尋</a></li>
+        <li><a href="/tc/cbbc/index-cbbc-outstanding">牛熊證街貨分佈圖</a></li>
+        <li><a href="/tc/cbbc/stockcbbc">正股牛熊證列表</a></li>
+        <li><a href="/tc/cbbc/new-ubs-cbbc">新發行瑞銀牛熊證</a></li>
+        <li><a href="/tc/cbbc/residual-value-of-cbbc">已收回牛熊證剩餘價值</a></li>
+        <li><a href="/tc/cbbc/expiring-ubs-cbbcs">即將到期牛熊證</a></li> 
+        <li><a href="/tc/cbbc/cbbc-settlement-price">牛熊證到期結算價查詢</a></li>
+        <li><span>牛熊證分析儀</span>
+          <ul>
+            <li><a href="/tc/cbbc/cbbc-analyzer-performance">表現</a></li>
+            <li><a href="/tc/cbbc/cbbc-analyzer-outstanding-quantity">街貨統計</a></li>
+            <li><a href="/tc/cbbc/cbbc-analyzer-comparison">比較</a></li>
+          </ul>
+        </li>
+        <li><a href="/tc/cbbc/cbbc-calculator">牛熊證速算機</a></li>
+        <li><a href="/tc/cbbc/cbbc-documents-and-announcements">牛熊證文件及公告</a></li>    
+        <li><a href="/tc/cbbc/cbbc-documents-and-announcements-cs">牛熊證文件及公告 (瑞信)</a></li>    
+        <!-- <li><a href="/tc/cbbc/early-settlement">提早終止結算金額查詢</a></li> -->
+      </ul>
+    </li>
+    <li><a href="/tc/us-index">美股指數產品</a></li>
+    <li><span>輪證市場統計</span>
+      <ul>
+        <li><a href="/tc/market-statistics/top10-turnover-warrants">十大成交</a></li>
+        <li><a href="/tc/market-statistics/top10-gainers-losers-warrants">十大升幅/跌幅</a></li>
+        <li><a href="/tc/market-statistics/top10-turnover-distribution-warrants">十大認股證成交分佈</a></li>
+        <li><a href="/tc/market-statistics/10days-turnover-warrants">十天股證佔大市成交</a></li>
+        <li><a href="/tc/market-statistics/money-flow/type/stock">資金流</a></li>
+        <li><a href="/tc/market-statistics/outstanding-quantity-warrants">街貨統計</a></li>
+        <li><a href="/tc/market-statistics/top30-average-implied-volatility">三十大平均引伸波幅</a></li>
+      </ul>
+    </li>
+    <li>
+      <span>正股資料及市場統計</span>
+      <ul>
+        <li><span>港股通資金流</span>
+		  <ul>
+			  <li><a href="/tc/underlying/southbound-moneyflow-turnover">十大成交</a></li>
+			  <li><a href="/tc/underlying/southbound-moneyflow-holdings">持股比重</a></li>
+			  <li><a href="/tc/underlying/southbound-moneyflow-all">顯示所有持股比重</a></li>
+          </ul>
+        </li>
+        <li><a href="/tc/underlying/underlying-analyzer">正股分析儀</a></li>
+        <li><a href="/tc/underlying/top20-active-stocks">二十大活躍股份</a></li>
+        <li><a href="/tc/underlying/hsi-and-constituent-stocks">恒指成份股</a></li>
+        <li><a href="/tc/underlying/hscei-and-constituent-stocks">國指成份股</a></li>
+        <li><a href="/tc/underlying/hstech-and-constituent-stocks">科指成份股</a></li>
+        <li><a href="/tc/underlying/underlying-short-sell">相關資產沽空</a></li>
+        <li><a href="/tc/underlying/calendar">業績及經濟日曆</a></li>
+        <li><a href="/tc/underlying/ashares-etfs-premium">中資ETFs溢價比較</a></li>
+        <li><a href="/tc/underlying/ah">AH 股價對照</a></li>
+        <li><a href="/tc/underlying/sector">即市板塊表現</a></li>
+        <li><a href="/tc/underlying/adr">ADR</a></li>
+        <li><a href="/tc/underlying/closing-auction">收市競價變化</a></li>
+      </ul>
+    </li>
+    <li><span>瑞銀輪證教室</span>
+      <ul>
+        <li><a href="/tc/education/index">瑞銀輪證教室</a></li>
+        <li><a href="/tc/webcast/video">每月輪證大市專題</a></li>
+        <li><a href="/tc/education/article">輪證專欄</a></li>
+        <li><a href="/tc/education/video">講座及教育短片</a></li>
+        <li><a href="/tc/education/warrant-tutorial">認股證投資者教育</a></li>
+        <li><a href="/tc/education/cbbc-tutorial">牛熊證投資者教育</a></li>
+        <li><a href="/home/pdf/faq_c.pdf" target="_blank">認股證牛熊證常問問題</a></li>
+        <!--li><a href="/home/pdf/principles_c.pdf" target="_blank">流通量供應的業界準則</a></li-->
+      </ul>
+    </li>
+    <li><a href="/tc/contact-us">聯絡我們</a></li>
+
+  </ul>
+
+</nav>
+ 
+    <div id="site-disclaimer" class="hk" style="display: none">
+	<div class="fade"></div>
+	<div class="wrapper">
+		<div class="disclaimer-lang">
+			<a href="javascript:void(0)" class="disclaimer-change-lang active" data-disclaimer-lang="tc">繁</a> / <a href="javascript:void(0)" class="disclaimer-change-lang" data-disclaimer-lang="sc">簡</a> / <a href="javascript:void(0)" class="disclaimer-change-lang" data-disclaimer-lang="en">EN</a>
+		</div>
+		<h3 class="head">
+			<div class="tl pdisclaimer_title" id="tc_pdisclaimer_title">免責聲明（香港）</div>
+			<div class="tl pdisclaimer_title" id="sc_pdisclaimer_title" style="display: none">免责声明（香港）</div>
+			<div class="tl pdisclaimer_title" id="en_pdisclaimer_title" style="display: none">Disclaimers (Hong Kong)</div>
+		</h3>
+		<div class="content">
+			<div class="content-scroller">
+				<div id="tc_pdisclaimer" class="disclaimer-text">
+					<div class="text-box">
+						<div class="desktop-only">
+							<p>瀏覽本網頁包括其刊載的文件及資料（統稱<strong>“資料”</strong>）需受下列以及網站刊載的免責聲明及條款約束。</p>
+							<p>該等資料由瑞銀證券亞洲有限公司編制，受香港證券及期貨事務監察委員會監管。本網站所述金融產品（<strong>“結構性產品”</strong>）僅針對及擬向<strong>香港</strong>居民發售。香港境外人士不得瀏覽、使用、依賴或根據該等資料行事。有意就任何結構性產品進行交易的其他國家居民應聯絡其傳統證券商。</p>
+							<p>當地法律及法規或會禁止或限制閣下瀏覽、下載、傳閱、分派、分享或以任何其他方式使用任何部分或全部該等資料，若閣下於所居住地區違反其任何法律或法規，瑞士銀行、瑞銀證券亞洲有限公司及其相關附屬公司及聯屬公司（統稱<strong>“瑞銀集團”</strong>）概不就閣下的行為負責或承擔任何責任。</p>
+							<p>此外，若任何人士或實體就其所居住地區提供虛假資料，其瀏覽、下載、傳閱、分派、分享或以任何其他方式使用對該等資料，瑞銀集團拒絕及一概不負責或承擔任何責任。</p>
+						</div>
+					</div>
+					<p data-nosnippet>請確認閣下為香港居民，及並非美籍人士（定義見美國1933年證券法規則S），並已閱讀、理解及接受本網頁的<span class="read-disclaimer">免責聲明及條款</span>。</p>
+					<p><label><input class="agree-7-day" type="checkbox" value="1">未來7日不再顯示本免責聲明。</label></p>
+				</div>
+				<div id="sc_pdisclaimer" style="display: none" class="disclaimer-text">
+					<div class="text-box">
+						<div class="desktop-only">
+							<p>浏览本网页包括其刊载的文件及资料（统称<strong>“资料”</strong>）需受下列以及网站刊载的免责声明及条款约束。</p>
+							<p>该等资料由瑞银证券亚洲有限公司编制，受香港证券及期货事务监察委员会监管。本网站所述金融产品（<strong>“结构性产品”</strong>）仅针对及拟向<strong>香港</strong>居民发售。香港境外人士不得浏览、使用、依赖或根据该等资料行事。有意就任何结构性产品进行交易的其他国家居民应联络其传统证券商。</p>
+							<p>当地法律及法规或会禁止或限制阁下浏览、下载、传阅、分派、分享或以任何其他方式使用任何部分或全部该等资料，若阁下于所居住地区违反其任何法律或法规，瑞士银行、瑞银证券亚洲有限公司及其相关附属公司及联属公司（统称<strong>“瑞银集团”</strong>）概不就阁下的行为负责或承担任何责任。</p>
+							<p>此外，若任何人士或实体就其所居住地区提供虚假资料，其浏览、下载、传阅、分派、分享或以任何其他方式使用对该等资料，瑞银集团拒绝及一概不负责或承担任何责任。</p>
+						</div>
+					</div>
+					<p data-nosnippet>请确认阁下为香港居民，及并非美籍人士（定义见美国1933年证券法规则S），并已阅读、理解及接受本网页的<span class="read-disclaimer">免责声明及条款</span>。</p>
+					<p><label><input class="agree-7-day" type="checkbox" value="1">未来7日不再显示本免责声明。</label></p>
+				</div>
+				<div id="en_pdisclaimer" style="display: none" class="disclaimer-text">
+					<div class="text-box">
+						<div class="desktop-only">
+							<p>Access to these web pages, including posted documents and information, (together, <strong>"Materials"</strong>) is subject to the disclaimers and covenants set out below and published on this website. </p>
+							<p>The Materials are produced by UBS Securities Asia Limited, which is regulated by the Securities and Futures Commission of Hong Kong. The financial products described in this website (<strong>"Structured Products"</strong>) are only directed at and intended for residents of <strong>Hong Kong</strong>. The Materials must not be accessed, used, relied or acted upon by persons outside of Hong Kong. Residents of other countries wishing to effect transactions in relation to any Structured Products should contact their traditional brokers. </p>
+							<p>There may be local laws and regulations which prohibit or limit your rights to access, download, distribute, disseminate, share or otherwise use any or all of the Materials and UBS AG, UBS Securities Asia Limited and their respective subsidiaries and affiliates (collectively <strong>"UBS Group"</strong>) accept no liability or responsibility whatsoever for your actions in breach of any laws or regulations of the country in which you are a resident of. </p>
+							<p>UBS Group further specifically disclaims and accepts no liability or responsibility whatsoever for the access, downloading, distribution, dissemination, sharing or other use of any Materials by or to individuals or entities which provide false information regarding their place of residence.</p>
+						</div>
+					</div>
+					<p data-nosnippet>Please confirm that you are a resident of Hong Kong. By selecting your place of residence, you confirm that you are not a US Person (as defined under the Regulation S promulgated under the US Securities Act of 1933) and have read, understood and accept <span class="read-disclaimer">the disclaimers and covenants</span> as stated above.</p>
+					<p><label><input class="agree-7-day" type="checkbox" value="1">Do not show this disclaimer for the next 7 days.</label></p>
+				</div>
+			</div>
+		</div>
+		<div class="popup-footer">
+			<p class="buttons pdisclaimer_btn" id="tc_pdisclaimer_btn">
+				<button class="btn btn-secondary" title="確認" data-disclaimer-action="agree_disclaimer" type="button">確認</button>
+				<button class="btn btn-light" title="取消" type="button">取消</button>
+			</p>
+			<p class="buttons pdisclaimer_btn" style="display: none" id="sc_pdisclaimer_btn">
+				<button class="btn btn-secondary" title="确认" data-disclaimer-action="agree_disclaimer" type="button">确认</button>
+				<button class="btn btn-light" title="取消" type="button">取消</button>
+			</p>
+			<p class="buttons pdisclaimer_btn" style="display: none" id="en_pdisclaimer_btn">
+				<button class="btn btn-secondary" title="Confirm" data-disclaimer-action="agree_disclaimer" type="button">Confirm</button>
+				<button class="btn btn-light" title="Cancel" type="button">Cancel</button>
+			</p>
+
+		</div>
+	</div>
+</div> 
+    <!-- <div class="container mt-4"> -->
+        
+
+<div class="container mt-4">
+	<div>
+	  <nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+		  <li class="breadcrumb-item">
+			<a href="#">主頁</a>
+		  </li>
+		  <li class="breadcrumb-item active" aria-current="page">網站地圖</li>
+		</ol>
+	  </nav>
+	</div>
+	<div class="error-page">
+	  <img src="/home/images/404.jpg" alt="">
+	  <div class="tl mt-3 mb-2">抱歉!</div>
+	  <p class="mb-5">我們找不到您想瀏覽的頁面，或許該頁面已經被移除了。<br>
+		請到我們的主頁，或以下列出的其他專頁，尋找您想要的資訊。</p>
+	  <a class="btn btn-primary" href="/tc/index" type="button"><span id="counting">3</span>秒後返回首頁</a>
+
+	  	<div class="link my-5">
+			<ul class="row">
+				<li class="col-lg-3">
+					<a href="warrants/warrants-search">認股證搜尋 
+						<svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+							<g fill="none" stroke="#e60000" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+							<path class="arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23"></path>
+							<path class="arrow-icon-hover" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
+							</g>
+						</svg>
+					</a>
+				</li>
+				<li class="col-lg-3">
+					<a href="cbbc/cbbc-search">牛熊證搜尋 
+						<svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+							<g fill="none" stroke="#e60000" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+							<path class="arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23"></path>
+							<path class="arrow-icon-hover" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
+							</g>
+						</svg>
+					</a>
+				</li>
+				<li class="col-lg-3">
+					<a href="cbbc/cbbc-chart-search">圖搜牛熊 
+						<svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+							<g fill="none" stroke="#e60000" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+							<path class="arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23"></path>
+							<path class="arrow-icon-hover" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
+							</g>
+						</svg>
+					</a>
+				</li>
+				<li class="col-lg-3">
+					<a href="cbbc/index-cbbc-outstanding">牛熊證街貨分佈圖 
+						<svg class="arrow-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+							<g fill="none" stroke="#e60000" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+							<path class="arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23"></path>
+							<path class="arrow-icon-hover" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
+							</g>
+						</svg>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<!-- <div class="contact my-5"> 您致電瑞銀香港認股證熱線﹕+852 2971 6668，我們將盡快跟進。</div> -->
+	</div>
+  </div>
+        <div class="footer_topline">
+            <div class="container">
+                <div class="backtotop_base" role="navigation">
+                    <a href="#" class="backtotop_link">返回頁頂</a>
+                </div>
+            </div>
+        </div>
+    <!-- </div> -->
+    <div class="footer">
+  <div class="container">
+    <div class="row desktop-only">
+      <div class="col">
+        <h5>認股證</h5>
+        <ul>
+          <li><a href="/tc/warrants/warrants-search">認股證搜尋</a></li>
+          <li><a href="/tc/warrants/ubs-warrants-list">瑞銀認股證一覽</a></li>
+          <li><a href="/tc/warrants/new-ubs-warrants">新發行瑞銀認股證</a></li>
+          <li><a href="/tc/warrants/expiring-ubs-warrants">即將到期認股證</a></li>
+          <li><a href="/tc/warrants/warrants-settlement-price">認股證到期結算價查詢</a></li>
+          <li><a href="#">認股證分析儀</a></li>
+          <li>
+            <ul>
+              <li><a href="/tc/warrants/warrants-analyzer-performance">表現</a></li>
+              <li><a href="/tc/warrants/warrants-analyzer-outstanding-quantity">街貨統計</a></li>
+              <li><a href="/tc/warrants/warrants-analyzer-comparison">比較</a></li>
+            </ul>
+          </li>
+          <li><a href="/tc/warrants/warrants-calculator">認股證速算機</a></li>
+          <li><a href="/tc/warrants/options-implied-volatility">引伸波幅比較圖</a></li>
+          <li><a href="/tc/warrants/warrants-newsletter">認股證/牛熊證日誌</a></li>
+          <li><a href="/tc/warrants/warrants-documents-and-announcements">認股證文件及公告</a></li>
+          <li><a href="/tc/warrants/warrants-documents-and-announcements-cs">認股證文件及公告 (瑞信)</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h5>牛熊證</h5>
+        <ul>
+          <li><a href="/tc/cbbc/cbbc-chart-search">圖搜牛熊</a></li>
+          <li><a href="/tc/cbbc/cbbc-quick-search">牛熊全景快搜</a></li>
+          <li><a href="/tc/cbbc/cbbc-search">牛熊證搜尋</a></li>
+          <li><a href="/tc/cbbc/index-cbbc-outstanding">牛熊證街貨分佈圖</a></li>
+          <li><a href="/tc/cbbc/stockcbbc">正股牛熊證列表</a></li>
+          <li><a href="/tc/cbbc/new-ubs-cbbc">新發行瑞銀牛熊證</a></li>
+          <li><a href="/tc/cbbc/residual-value-of-cbbc">已收回牛熊證剩餘價值</a></li>
+          <li><a href="/tc/cbbc/expiring-ubs-cbbcs">即將到期牛熊證</a></li>
+          <li><a href="/tc/cbbc/cbbc-settlement-price">牛熊證到期結算價查詢</a></li>
+          <li><a href="#">牛熊證分析儀</a></li>
+          <li>
+            <ul>
+              <li><a href="/tc/cbbc/cbbc-analyzer-performance">表現</a></li>
+              <li><a href="/tc/cbbc/cbbc-analyzer-outstanding-quantity">街貨統計</a></li>
+              <li><a href="/tc/cbbc/cbbc-analyzer-comparison">比較</a></li>
+            </ul>
+          </li>
+          <li><a href="/tc/cbbc/cbbc-calculator">牛熊證速算機</a></li>
+          <li><a href="/tc/cbbc/cbbc-documents-and-announcements">牛熊證文件及公告</a></li>
+          <li><a href="/tc/cbbc/cbbc-documents-and-announcements-cs">牛熊證文件及公告 (瑞信)</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <a href="/tc/us-index">
+          <h5 class="mb-4">美股指數產品</h5>
+        </a>
+        <h5>輪證市場統計</h5>
+
+        <ul>
+          <li><a href="/tc/market-statistics/top10-turnover-warrants">十大成交</a></li>
+          <li><a href="/tc/market-statistics/top10-gainers-losers-warrants">十大升幅/跌幅</a></li>
+          <li><a href="/tc/market-statistics/top10-turnover-distribution-warrants">十大認股證成交分佈</a></li>
+          <li><a href="/tc/market-statistics/10days-turnover-warrants">十天股證佔大市成交</a></li>
+          <li><a href="/tc/market-statistics/money-flow/type/stock">資金流</a></li>
+          <li><a href="/tc/market-statistics/outstanding-quantity-warrants">街貨統計</a></li>
+          <li><a href="/tc/market-statistics/top30-average-implied-volatility">三十大平均引伸波幅</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h5>正股資料及市場統計</h5>
+        <ul>
+          <li><a href="#">港股通資金流</a></li>
+          <li>
+            <ul>
+              <li><a href="/tc/underlying/southbound-moneyflow-turnover">十大成交</a></li>
+              <li><a href="/tc/underlying/southbound-moneyflow-holdings">持股比重</a></li>
+              <li><a href="/tc/underlying/southbound-moneyflow-all">顯示所有持股比重</a></li>
+            </ul>
+          </li>
+          <li><a href="/tc/underlying/underlying-analyzer">正股分析儀</a></li>
+          <li><a href="/tc/underlying/top20-active-stocks">二十大活躍股份</a></li>
+          <li><a href="/tc/underlying/hsi-and-constituent-stocks">恒指成份股</a></li>
+          <li><a href="/tc/underlying/hscei-and-constituent-stocks">國指成份股</a></li>
+          <li><a href="/tc/underlying/hstech-and-constituent-stocks">科指成份股</a></li>
+          <li><a href="/tc/underlying/underlying-short-sell">相關資產沽空</a></li>
+          <li><a href="/tc/underlying/calendar">業績及經濟日曆</a></li>
+          <li><a href="/tc/underlying/ashares-etfs-premium">中資ETFs溢價比較</a></li>
+          <li><a href="/tc/underlying/ah">AH 股價對照</a></li>
+          <li><a href="/tc/underlying/sector">即市板塊表現</a></li>
+          <li><a href="/tc/underlying/adr">ADR</a></li>
+          <li><a href="/tc/underlying/closing-auction">收市競價變化</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h5>瑞銀輪證教室</h5>
+        <ul>
+          <li><a href="/tc/education/index">瑞銀輪證教室</a></li>
+          <li><a href="/tc/webcast/video">每月輪證大市專題</a></li>
+          <li><a href="/tc/education/article">輪證專欄</a></li>
+          <li><a href="/tc/education/video">講座及教育短片</a></li>
+          <li><a href="/tc/education/warrant-tutorial">認股證投資者教育</a></li>
+          <li><a href="/tc/education/cbbc-tutorial">牛熊證投資者教育</a></li>
+          <li><a href="/home/pdf/faq_c.pdf" target="_blank">認股證牛熊證常問問題</a></li>
+          <li><a href="/home/pdf/principles_c.pdf" target="_blank">流通量供應的業界準則</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="row border-bottom">
+      <div class="col-lg-10 footer-lang">
+        <a href="/en/404" data-lang-link="en">English</a>
+        <a href="/sc/404" data-lang-link="sc">简体中文</a>
+        <a href="/tc/404" data-lang-link="tc">繁體中文</a>
+      </div>
+      <div class="col-lg-2 follow">
+        關注瑞銀
+        <a href="https://www.instagram.com/ubs/" target="_blank"><img src="/home/images/ins.jpg" alt="瑞銀 Instagram"></a>
+        <a href="https://www.facebook.com/UBSglobal" target="_blank"><img src="/home/images/fb.jpg" alt="瑞銀 Facebook"></a>
+
+      </div>
+    </div>
+    <div class="row footer_linksList">
+      <div class="col">
+        <a href="/tc/contact-us">聯絡我們</a>
+        <a href="/tc/sitemap" >網站地圖</a>
+        <a href="https://www.ubs.com/global/tc/legalinfo2/privacy.html" target="_blank">私隱聲明</a>
+        <a href="https://www.ubs.com" target="_blank">ubs.com</a>
+      </div>
+    </div>
+
+    <div class="row footer_disclaimer">
+      <div class="col-lg-8">
+        <p>重要法律及規管數據 -請先閱讀 <a href="https://www.ubs.com/global/tc/legalinfo2/disclaimer.html" target="_blank">免責聲明</a> 及 <a href="/tc/ubs-disclaimer2">具體香港產品免責聲明</a> 。其他國家的居民或不能使用這些網站的產品及服務。
+          進一步資料請參閱有關個別服務的銷售限制。報價或數據的傳送可能因為數據提供者或網上交通而延誤。
+          <br><br>
+          以上精選及焦點產品根據產品或相關資產市場走勢而篩選展示
+        </p>
+        <p>© UBS 1998-<span class="copyright"><span id="footeryear"></span> . 版權所有。</p>
+        <p>信息由 DB Power Online Ltd<span>“財經智珠網”提供<a href="javascript:void(0);" id="dbpower-disclaimer">免責聲明</a></span></p>
+      </div>
+      <div class="col-lg-4 text-end">
+        <img src="/home/images/UBS_Logo_Semibold_Grey.svg" alt="瑞銀商標灰階">
+      </div>
+    </div>
+  </div>
+</div>
+
+ <script src="/home/js/jquery-latest.js?date=2611120411512"></script><script src="/home/js/jquery-ui.min.js?date=2611120411512"></script><script src="/home/js/jquery.cookie.min.js?date=2611120411512"></script><script src="/home/js/mmenu.js?date=2611120411512"></script><script src="/home/js/bootstrap.bundle.min.js?date=2611120411512"></script><script src="/home/js/select2.min.js?date=2611120411512"></script><script type="text/javascript" src="/home/js/jquery.autocomplete.min.js?date=2611120411512"></script><script>
+        $('.404-link').addClass('active');
+    </script><script src="/home/js/ubs_general.js?date=2611120411512"></script><script>
+  
+  if ($(window).width() <= 1300) {
+    $('#mobile-menu').show();
+    let menu = new Mmenu("#mobile-menu", {
+      "offCanvas": {
+        "position": "left-front"
+      },
+      "theme": "light",
+      "navbars": [
+        // {
+        //     "position": "top",
+        //     "content": [
+
+        //     ]
+        // },
+        {
+            "position": "bottom",
+            "content": [
+              "<a href='/en/404'>English</a>",
+              "<a href='/sc/404'>简体中文</a>",
+              "<a href='/tc/404'>繁體中文</a>"
+            ]
+        }
+      ]
+    });
+  }
+
+</script><script src="/home/js/pagejs/404.js?date=2611120411512"></script><script>
+  var d = new Date();
+  var x = document.getElementById("footeryear");
+  x.innerHTML = d.getFullYear();
+</script> 
+
+
+
+<script escape>
+    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+    
+    ga('create', 'UA-69083804-1', 'auto');
+    ga('send', 'pageview');
+    
+
+    function GAevent_url(eventCategory, eventAction, eventLabel, url){
+        if (typeof ga == 'function') {
+            ga('send', 'event',  eventCategory, eventAction, eventLabel); 
+            if (console && typeof console.log == 'function'){
+                console.log("submit ga:"+eventCategory+","+eventAction+","+eventLabel);
+            }
+        }
+        if (url.length > 0) {
+            window.location = url;
+        }
+    }
+</script>
+
+
+</body>
+
+</html>

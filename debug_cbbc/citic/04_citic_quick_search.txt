@@ -1,0 +1,2964 @@
+SOURCE: citic
+URL: https://www.citicswarrants.com/tc/cbbc/quick-search
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: text/html; charset=UTF-8
+SERVER: 
+BODY-LEN: 193753
+========================================================================
+<?xml encoding="UTF-8"><!--Language define *must--><html lang="zh-Hant">
+<head>
+    <!--//ANCHOR head-->
+    <!-- icons & theme-->
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="favicon.ico"> -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/home/setup/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/home/setup/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/home/setup/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/home/setup/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/home/setup/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/home/setup/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/home/setup/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/home/setup/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/home/setup/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/home/setup/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/home/setup/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/home/setup/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/home/setup/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <!-- misc setup-->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0,minimum-scale=1.0">
+    <!--facebook (og)-->
+    <meta name="og:title" content="中信證券輪證網站">
+    <meta name="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://citicswarrants.com/home/setup/clsa-share-bg.jpg">
+    <meta property="og:locale" content="zh-Hant">
+    <!--seo basic-->
+    <title>中信證券輪證網站</title>
+    <meta name="description" content="">
+
+    <!-- resources css-->
+    <link href="/home/css/clsa.css?date=261222041206" rel="stylesheet" type="text/css">
+
+
+    <!-- Google tag (gtag.js) -->
+    <script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '8tXxufFHb9EHhlV1iFr8Kw==');f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','G-MDCV2LDYX8');
+    </script>
+    <script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-MDCV2LDYX8');
+    </script>
+
+    <!-- Google tag (gtag.js) --> 
+    <script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '8tXxufFHb9EHhlV1iFr8Kw==');f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','G-6XGZC1XMLS');
+    </script>
+    <script escape nonce="8tXxufFHb9EHhlV1iFr8Kw=="> 
+        window.dataLayer = window.dataLayer || []; 
+        function gtag(){dataLayer.push(arguments);} 
+        gtag('js', new Date()); 
+        gtag('config', 'G-6XGZC1XMLS'); 
+    </script>
+
+    <!-- resources js-->
+    
+    
+    
+    <style>
+        .no-animate{
+            animation: none !important;
+        }
+    </style>
+	
+	<!-- Google tag (gtag.js) -->
+  <script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '8tXxufFHb9EHhlV1iFr8Kw==');f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','DC-14194680');
+  </script>
+	<script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'DC-14194680');
+	</script>
+	<!-- End of global snippet: Please do not remove -->
+	
+	
+	<!--
+	Event snippet for Citic - Sitewide on https://www.citicswarrants.com: Please do not remove.
+	Place this snippet on pages with events you’re tracking. 
+	Creation date: 02/22/2024
+	-->
+	<script escape nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+	  gtag('event', 'conversion', {
+		'allow_custom_scripts': true,
+		'u1': '中信證券輪證網站',
+		'u2': 'http://www.citicswarrants.com/tc/cbbc/quick-search',
+		'u3': 'tc',
+		'send_to': 'DC-14194680/sitew0/citic0+standard'
+	  });
+	</script>
+	<noscript>
+	<img src="https://ad.doubleclick.net/ddm/activity/src=14194680;type=sitew0;cat=citic0;u1=%E4%B8%AD%E4%BF%A1%E8%AD%89%E5%88%B8%E8%BC%AA%E8%AD%89%E7%B6%B2%E7%AB%99;u2=http://www.citicswarrants.com/tc/cbbc/quick-search;u3=tc;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" alt="">
+  <img src="https://ad.doubleclick.net/ddm/activity/src=14194680;type=tcx3m0;cat=citic000;u1=%E4%B8%AD%E4%BF%A1%E8%AD%89%E5%88%B8%E8%BC%AA%E8%AD%89%E7%B6%B2%E7%AB%99;u2=http://www.citicswarrants.com/tc/cbbc/quick-search;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" alt="">
+	</noscript>
+	<!-- End of event snippet: Please do not remove -->
+	
+</head>
+
+
+<body>
+    <div class="menu">
+    <ul class="menu__ul">
+        <li class="menu__li">
+            <a href="/tc/index" class="menu__link">主頁</a>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">市場數據</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/underlying" class="menu__link-lv2">個股走勢</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/calendar" class="menu__link-lv2">交易日曆</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">輪證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/os-map" class="menu__link-lv2">牛熊證街貨分布</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/stock-connect" class="menu__link-lv2">港股通</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/closing-auction" class="menu__link-lv2">收市競價變化</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">認股證</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/search/warrant" class="menu__link-lv2">認股證搜尋</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/terms" class="menu__link-lv2">認股證條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">認股證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/new-listing" class="menu__link-lv2">新上市認股證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/calculator" class="menu__link-lv2">計算機</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/settlement" class="menu__link-lv2">結算價查詢</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/document" class="menu__link-lv2">文件及公告</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">牛熊證</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/quick-search" class="menu__link-lv2">「信」搜牛熊</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/search/cbbc" class="menu__link-lv2">牛熊證搜尋</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/terms" class="menu__link-lv2">牛熊證條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/os-map" class="menu__link-lv2">牛熊證街貨圖</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">牛熊證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/new-listing" class="menu__link-lv2">新上市牛熊證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/knock-out" class="menu__link-lv2">牛熊證剩餘價值速查</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/calculator" class="menu__link-lv2">計算機</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/document/type/cbbc" class="menu__link-lv2">文件及公告</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">市場焦點 <span class="menu__badge"><img src="/home/images/icons/icon-flame.png" alt="" class="menu__badge-icon">NEW</span></span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <span class="menu__link-lv2 menu__link-lv2--subheader">AI專頁</span>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-five" class="menu__link-lv2 menu__link-lv2--trending">聯想(0992)進入增長新階段？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-four" class="menu__link-lv2 menu__link-lv2--trending">Meta Muse橫行出世，AI Agent機不可失？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-two" class="menu__link-lv2 menu__link-lv2--trending">中際旭創(3308)為何受資金追捧？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending" class="menu__link-lv2 menu__link-lv2--trending">智譜(2513)及MiniMax(0100)首批輪證登場！</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <span class="menu__link-lv2 menu__link-lv2--subheader">生科專頁</span>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-three" class="menu__link-lv2 menu__link-lv2--trending">國產創新藥板塊「炒完又炒」！如何有效部署？</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">輪證教學</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/news/focus" class="menu__link-lv2">信證焦點</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/news/article" class="menu__link-lv2">「信」而有證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/video-channel" class="menu__link-lv2">信證頻道</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/app-education" target="_blank" class="menu__link-lv2">信證手機應用程式 – 信搜牛熊</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/full-education" class="menu__link-lv2">信證教室 – 基礎篇</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/picture-education" class="menu__link-lv2">信證教室 – 一圖秒學</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/home/pdf/faq_c.pdf" target="_blank" class="menu__link-lv2">常見問題</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/home/pdf/principles_c.pdf" target="_blank" class="menu__link-lv2">業界準則</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">關於我們</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="https://www.citics.com.hk/company-profile.php" target="_blank" class="menu__link-lv2">公司簡介</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/terms-of-use" class="menu__link-lv2">使用條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/privacy" class="menu__link-lv2">私隱政策聲明</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <div class="menu__lang">
+        <a class="menu__lang-btn" data-lang="sc">
+            简
+        </a>
+        <a class="menu__lang-btn" data-lang="en">
+            EN
+        </a>
+    </div>
+</div>
+<div class="menu__mask"></div>
+ 
+    <header class=" header">
+    <div class="container header__container">
+        <a class="header__logo" href="/tc/index">
+            <img src="/home/images/clsa-logo.jpg" alt="">
+        </a>
+
+        <div class="header__contact d-none d-xl-block">
+            <div class="text-red">本結構性產品並無抵押品</div>
+            <div class="hstack flex-bottom"><div class="hotline">熱線: (852) 26008008 <br class="d-xxl-none"> (交易時段早上9:30 - 中午12:00及下午1:00 - 4:00)  </div><a class="email" href="mailto:warrants@citics.com.hk">warrants@citics.com.hk</a></div>
+        </div>
+
+        <div class="header__search">
+            <input type="text" class="header__search-input" placeholder="請輸入輪證或正股編號">
+            <div class="header__search-container">
+                <div class="header__search-box">
+                    <div class="header__search-title history-title">你的搜尋記錄</div>
+                    <div class="header__search-noHistory header-search-start" style="display: none">
+                        <div class="header__search-title">快速搜尋</div>
+                        <img src="/home/images/icons/icon-header-search.svg" alt="">
+                        請輸入產品或相關資產編號/名稱
+                    </div>
+
+                    <div class="header__search-noHistory header-no-result" style="display: none">
+                        <img src="/home/images/icons/icon-no-result.svg" alt="">
+                        找不到相關資料
+                    </div>
+                    <div class="header__search-history"></div>
+                    <div class="header__search-result"></div>
+                    <div class="header__search-timestamp fs-1">
+                        最後更新時間: <span id="header-timestamp"></span>(15分鐘延遲)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="header__menu-btn">
+            <div class="header__menu-name d-none d-md-block">
+                目錄
+            </div>
+            <span class="header__menu-line line1"></span>
+            <span class="header__menu-line line2"></span>
+            <span class="header__menu-line line3"></span>
+        </a>
+        <a class="header__menu-close">
+            <img src="/home/images/icons/icon-close.svg" alt="">
+        </a>
+    </div>
+</header>
+
+<nav class="site-nav" aria-label="主導航">
+    <div class="container site-nav__container">
+        <ul class="site-nav__list">
+            <li class="site-nav__item site-nav__item--home" data-nav-key="home">
+                <a href="/tc/index" class="site-nav__link site-nav__link--home" title="主頁">
+                    <svg class="site-nav__home-icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewbox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                        <path d="M 16 2.59375 L 15.28125 3.28125 L 2.28125 16.28125 L 3.71875 17.71875 L 5 16.4375 L 5 28 L 14 28 L 14 18 L 18 18 L 18 28 L 27 28 L 27 16.4375 L 28.28125 17.71875 L 29.71875 16.28125 L 16.71875 3.28125 Z M 16 5.4375 L 25 14.4375 L 25 26 L 20 26 L 20 16 L 12 16 L 12 26 L 7 26 L 7 14.4375 Z"></path>
+                    </svg>
+                </a>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="market">
+                <span class="site-nav__link">市場數據</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/underlying">個股走勢</a></li>
+                    <li><a href="/tc/market/calendar">交易日曆</a></li>
+                    <li><a href="/tc/market/money-flow">輪證資金流向</a></li>
+                    <li><a href="/tc/cbbc/os-map">牛熊證街貨分布</a></li>
+                    <li><a href="/tc/market/stock-connect">港股通</a></li>
+                    <li><a href="/tc/market/closing-auction">收市競價變化</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="warrant">
+                <span class="site-nav__link">認股證</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/search/warrant">認股證搜尋</a></li>
+                    <li><a href="/tc/warrant/terms">認股證條款</a></li>
+                    <li><a href="/tc/market/money-flow">認股證資金流向</a></li>
+                    <li><a href="/tc/warrant/new-listing">新上市認股證</a></li>
+                    <li><a href="/tc/warrant/calculator">計算機</a></li>
+                    <li><a href="/tc/warrant/settlement">結算價查詢</a></li>
+                    <li><a href="/tc/document">文件及公告</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="cbbc">
+                <span class="site-nav__link">牛熊證</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/cbbc/quick-search">「信」搜牛熊</a></li>
+                    <li><a href="/tc/search/cbbc">牛熊證搜尋</a></li>
+                    <li><a href="/tc/cbbc/terms">牛熊證條款</a></li>
+                    <li><a href="/tc/cbbc/os-map">牛熊證街貨圖</a></li>
+                    <li><a href="/tc/market/money-flow">牛熊證資金流向</a></li>
+                    <li><a href="/tc/cbbc/new-listing">新上市牛熊證</a></li>
+                    <li><a href="/tc/cbbc/knock-out">牛熊證剩餘價值速查</a></li>
+                    <li><a href="/tc/cbbc/calculator">計算機</a></li>
+                    <li><a href="/tc/document/type/cbbc">文件及公告</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="trending">
+                <span class="site-nav__link">
+                    市場焦點
+                    
+                    <span class="menu__badge"><img src="/home/images/icons/icon-flame.png" alt="" class="site-nav__badge-icon">NEW</span>
+                </span>
+                <ul class="site-nav__dropdown site-nav__dropdown--mega">
+                    <li class="site-nav__dropdown-mega">
+                        <ul class="site-nav__dropdown-sidebar">
+                            <li class="site-nav__dropdown-tab-item">
+                                <button type="button" class="site-nav__dropdown-tab">AI專頁</button>
+                                <div class="site-nav__dropdown-panel">
+                                    <ul class="site-nav__dropdown-panel-links">
+                                        <li><a href="/tc/trending-five" class="site-nav__dropdown-link--trending">聯想(0992)進入增長新階段？</a></li>
+                                        <li><a href="/tc/trending-four" class="site-nav__dropdown-link--trending">Meta Muse橫行出世，AI Agent機不可失？</a></li>
+                                        <li><a href="/tc/trending-two" class="site-nav__dropdown-link--trending">中際旭創(3308)為何受資金追捧？</a></li>
+                                        <li><a href="/tc/trending" class="site-nav__dropdown-link--trending">智譜(2513)及MiniMax(0100)首批輪證登場！</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="site-nav__dropdown-tab-item">
+                                <button type="button" class="site-nav__dropdown-tab">生科專頁</button>
+                                <div class="site-nav__dropdown-panel">
+                                    <ul class="site-nav__dropdown-panel-links">
+                                        <li><a href="/tc/trending-three" class="site-nav__dropdown-link--trending">國產創新藥板塊「炒完又炒」！如何有效部署？</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="education">
+                <span class="site-nav__link">輪證教學</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/education/news/focus">信證焦點</a></li>
+                    <li><a href="/tc/education/news/article">「信」而有證</a></li>
+                    <li><a href="/tc/education/video-channel">信證頻道</a></li>
+                    <li><a href="/tc/education/app-education" target="_blank">信證手機應用程式 – 信搜牛熊</a></li>
+                    <li><a href="/tc/education/full-education">信證教室 – 基礎篇</a></li>
+                    <li><a href="/tc/education/picture-education">信證教室 – 一圖秒學</a></li>
+                    <li><a href="/home/pdf/faq_c.pdf" target="_blank">常見問題</a></li>
+                    <li><a href="/home/pdf/principles_c.pdf" target="_blank">業界準則</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="about">
+                <span class="site-nav__link">關於我們</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="https://www.citics.com.hk/company-profile.php" target="_blank">公司簡介</a></li>
+                    <li><a href="/tc/terms-of-use">使用條款</a></li>
+                    <li><a href="/tc/privacy">私隱政策聲明</a></li>
+                </ul>
+            </li>
+        </ul>
+        <div class="site-nav__lang">
+            <a class="site-nav__lang-btn" data-lang="sc" href="#">简</a>
+            <a class="site-nav__lang-btn" data-lang="en" href="#">EN</a>
+        </div>
+    </div>
+</nav> 
+    
+
+
+
+
+
+<main class="animate__animated animate__fadeInUpSmall animate__faster">
+    <div class="container inner-cbbc-quicksearch">
+        <div class="row mt-3 mt-md-4">
+            <div class="col-xl-6">
+                <div class="card-none card-md clsa-cbbc inner-clsa-cbbc">
+                    <div class="card-body p-0 p-md-3 os-right-data">
+                        <div class="row g-lg-3 flex-middle flex-space">
+                            <div class="col-auto">
+                                <h1 class="main-title mb-0 title-bg-style-1">「信」搜牛熊</h1>
+                            </div>
+                            <div class="col-auto d-md-none">
+                                <div class="btn-group">
+                                    <div class="btn btn-pill mr-1 active" data-toggle-jump="-">看好</div>
+                                    <div class="btn btn-pill mr-1" data-toggle-jump="+">看淡</div>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="row flex-middle mt-3">
+                                    <div class="col-auto d-none d-md-block">
+                                        <div class="btn-group">
+                                            <div class="btn btn-pill mr-1 active" data-toggle-jump="-">看好</div>
+                                            <div class="btn btn-pill mr-1" data-toggle-jump="+">看淡</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-auto">
+                                        <span class="fs-2">距離現價</span>
+                                    </div>
+                                    <div class="col-auto option-view pl-0">
+                                        <div class="btn-group d-flex flex-nowrap option-content drag-area">
+                                            <div class="btn btn-pill mr-1 mr-md-2" data-jump="200">200</div>
+                                            <div class="btn btn-pill mr-1 mr-md-2" data-jump="400">400</div>
+                                            <div class="btn btn-pill mr-1 mr-md-2" data-jump="600">600</div>
+                                            <div class="btn btn-pill mr-1 mr-md-2" data-jump="800">800</div>
+                                            <div class="btn btn-pill mr-1 mr-md-0" data-jump="1000">1000</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="quicksearch__box">
+                            <table class="table e-table hv-border td-space-small mt-3 bg-white mobile-no-white">
+                                <colgroup class="cbbc-qs-col-a">
+                                    <col class="cbbc-qs-col-1">
+                                    <col class="cbbc-qs-col-2">
+                                    <col class="cbbc-qs-col-3">
+                                    <col class="cbbc-qs-col-4">
+                                    <col class="cbbc-qs-col-5">
+                                    <col class="cbbc-qs-col-6">
+                                </colgroup>
+                                <thead class="quicksearch__thead">
+                                    <tr>
+                                        <th class="table__th quicksearch__range pl-md-3 pl-2 bg-red-gra">收回價</th>
+                                        <th class="table__th quicksearch__picks pl-2">信證精選</th>
+                                        <th class="table__th quicksearch__bid bg-red"><label class="realtime">信證<br class="d-md-none"></label>買入*</th>
+                                        <th class="table__th quicksearch__ask bg-green pr-3"><label class="realtime">信證<br class="d-md-none"></label>賣出*</th>
+                                        <th class="table__th quicksearch__gearing pr-3">實際<br class="d-md-none">槓桿*</th>
+                                        <th class="table__th quicksearch__calllvdiff pr-3">收回距離</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+
+                        <div class="quicksearch__box scrolling">
+                            <table class="table e-table hv-border td-space-small bg-white mobile-tbg">
+                                <colgroup class="cbbc-qs-col-b">
+                                    <col class="cbbc-qs-col-1">
+                                    <col class="cbbc-qs-col-2">
+                                    <col class="cbbc-qs-col-3">
+                                    <col class="cbbc-qs-col-4">
+                                    <col class="cbbc-qs-col-5">
+                                    <col class="cbbc-qs-col-6">
+                                </colgroup>
+                                <tbody class="quicksearch__tbody">
+                                    <tr data-calllv="31000" data-cbbc-code="54465" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">31,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54465"><span class="bear">54465</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54465">0.780</td>
+		<td class="quick-search__ask table__td" id="ask-54465">0.830</td>
+		<td class="quick-search__gearing table__td pr-3">2.7倍</td>
+		<td class="quick-search__calllvdiff table__td">8,226.52點(36.1%)</td>
+	</tr><tr data-calllv="30800" data-cbbc-code="53622" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53622"><span class="bear">53622</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53622">0.780</td>
+		<td class="quick-search__ask table__td" id="ask-53622">0.830</td>
+		<td class="quick-search__gearing table__td pr-3">2.7倍</td>
+		<td class="quick-search__calllvdiff table__td">8,026.52點(35.2%)</td>
+	</tr><tr data-calllv="30600" data-cbbc-code="65198" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65198"><span class="bear">65198</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65198">0.730</td>
+		<td class="quick-search__ask table__td" id="ask-65198">0.780</td>
+		<td class="quick-search__gearing table__td pr-3">2.9倍</td>
+		<td class="quick-search__calllvdiff table__td">7,826.52點(34.4%)</td>
+	</tr><tr data-calllv="30500" data-cbbc-code="53497" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53497"><span class="bear">53497</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53497">0.720</td>
+		<td class="quick-search__ask table__td" id="ask-53497">0.770</td>
+		<td class="quick-search__gearing table__td pr-3">3.0倍</td>
+		<td class="quick-search__calllvdiff table__td">7,726.52點(33.9%)</td>
+	</tr><tr data-calllv="30400" data-cbbc-code="54511" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54511"><span class="bear">54511</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54511">0.740</td>
+		<td class="quick-search__ask table__td" id="ask-54511">0.790</td>
+		<td class="quick-search__gearing table__td pr-3">2.9倍</td>
+		<td class="quick-search__calllvdiff table__td">7,626.52點(33.5%)</td>
+	</tr><tr data-calllv="30300" data-cbbc-code="54825" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54825"><span class="bear">54825</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54825">0.730</td>
+		<td class="quick-search__ask table__td" id="ask-54825">0.780</td>
+		<td class="quick-search__gearing table__td pr-3">2.9倍</td>
+		<td class="quick-search__calllvdiff table__td">7,526.52點(33.0%)</td>
+	</tr><tr data-calllv="30200" data-cbbc-code="65157" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65157"><span class="bear">65157</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65157">0.700</td>
+		<td class="quick-search__ask table__td" id="ask-65157">0.750</td>
+		<td class="quick-search__gearing table__td pr-3">3.0倍</td>
+		<td class="quick-search__calllvdiff table__td">7,426.52點(32.6%)</td>
+	</tr><tr data-calllv="30100" data-cbbc-code="53492" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53492"><span class="bear">53492</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53492">0.680</td>
+		<td class="quick-search__ask table__td" id="ask-53492">0.730</td>
+		<td class="quick-search__gearing table__td pr-3">3.1倍</td>
+		<td class="quick-search__calllvdiff table__td">7,326.52點(32.2%)</td>
+	</tr><tr data-calllv="30000" data-cbbc-code="60747" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">30,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60747"><span class="bear">60747</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60747">0.690</td>
+		<td class="quick-search__ask table__td" id="ask-60747">0.740</td>
+		<td class="quick-search__gearing table__td pr-3">3.1倍</td>
+		<td class="quick-search__calllvdiff table__td">7,226.52點(31.7%)</td>
+	</tr><tr data-calllv="29900" data-cbbc-code="54516" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54516"><span class="bear">54516</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54516">0.670</td>
+		<td class="quick-search__ask table__td" id="ask-54516">0.720</td>
+		<td class="quick-search__gearing table__td pr-3">3.2倍</td>
+		<td class="quick-search__calllvdiff table__td">7,126.52點(31.3%)</td>
+	</tr><tr data-calllv="29800" data-cbbc-code="53488" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53488"><span class="bear">53488</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53488">0.650</td>
+		<td class="quick-search__ask table__td" id="ask-53488">0.700</td>
+		<td class="quick-search__gearing table__td pr-3">3.3倍</td>
+		<td class="quick-search__calllvdiff table__td">7,026.52點(30.9%)</td>
+	</tr><tr data-calllv="29700" data-cbbc-code="54508" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54508"><span class="bear">54508</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54508">0.650</td>
+		<td class="quick-search__ask table__td" id="ask-54508">0.700</td>
+		<td class="quick-search__gearing table__td pr-3">3.3倍</td>
+		<td class="quick-search__calllvdiff table__td">6,926.52點(30.4%)</td>
+	</tr><tr data-calllv="29600" data-cbbc-code="65134" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65134"><span class="bear">65134</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65134">0.630</td>
+		<td class="quick-search__ask table__td" id="ask-65134">0.670</td>
+		<td class="quick-search__gearing table__td pr-3">3.4倍</td>
+		<td class="quick-search__calllvdiff table__td">6,826.52點(30.0%)</td>
+	</tr><tr data-calllv="29500" data-cbbc-code="54460" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54460"><span class="bear">54460</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54460">0.630</td>
+		<td class="quick-search__ask table__td" id="ask-54460">0.680</td>
+		<td class="quick-search__gearing table__td pr-3">3.3倍</td>
+		<td class="quick-search__calllvdiff table__td">6,726.52點(29.5%)</td>
+	</tr><tr data-calllv="29450" data-cbbc-code="53487" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53487"><span class="bear">53487</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53487">0.620</td>
+		<td class="quick-search__ask table__td" id="ask-53487">0.670</td>
+		<td class="quick-search__gearing table__td pr-3">3.4倍</td>
+		<td class="quick-search__calllvdiff table__td">6,676.52點(29.3%)</td>
+	</tr><tr data-calllv="29400" data-cbbc-code="57932" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57932"><span class="bear">57932</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57932">0.630</td>
+		<td class="quick-search__ask table__td" id="ask-57932">0.680</td>
+		<td class="quick-search__gearing table__td pr-3">3.3倍</td>
+		<td class="quick-search__calllvdiff table__td">6,626.52點(29.1%)</td>
+	</tr><tr data-calllv="29300" data-cbbc-code="54459" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54459"><span class="bear">54459</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54459">0.610</td>
+		<td class="quick-search__ask table__td" id="ask-54459">0.660</td>
+		<td class="quick-search__gearing table__td pr-3">3.5倍</td>
+		<td class="quick-search__calllvdiff table__td">6,526.52點(28.7%)</td>
+	</tr><tr data-calllv="29250" data-cbbc-code="65126" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65126"><span class="bear">65126</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65126">0.600</td>
+		<td class="quick-search__ask table__td" id="ask-65126">0.650</td>
+		<td class="quick-search__gearing table__td pr-3">3.5倍</td>
+		<td class="quick-search__calllvdiff table__td">6,476.52點(28.4%)</td>
+	</tr><tr data-calllv="29200" data-cbbc-code="57930" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57930"><span class="bear">57930</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57930">0.600</td>
+		<td class="quick-search__ask table__td" id="ask-57930">0.650</td>
+		<td class="quick-search__gearing table__td pr-3">3.5倍</td>
+		<td class="quick-search__calllvdiff table__td">6,426.52點(28.2%)</td>
+	</tr><tr data-calllv="29150" data-cbbc-code="54821" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54821"><span class="bear">54821</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54821">0.580</td>
+		<td class="quick-search__ask table__td" id="ask-54821">0.630</td>
+		<td class="quick-search__gearing table__td pr-3">3.6倍</td>
+		<td class="quick-search__calllvdiff table__td">6,376.52點(28.0%)</td>
+	</tr><tr data-calllv="29100" data-cbbc-code="54440" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54440"><span class="bear">54440</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54440">0.590</td>
+		<td class="quick-search__ask table__td" id="ask-54440">0.640</td>
+		<td class="quick-search__gearing table__td pr-3">3.6倍</td>
+		<td class="quick-search__calllvdiff table__td">6,326.52點(27.8%)</td>
+	</tr><tr data-calllv="29000" data-cbbc-code="58927" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">29,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58927"><span class="bear">58927</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58927">0.610</td>
+		<td class="quick-search__ask table__td" id="ask-58927">0.660</td>
+		<td class="quick-search__gearing table__td pr-3">3.5倍</td>
+		<td class="quick-search__calllvdiff table__td">6,226.52點(27.3%)</td>
+	</tr><tr data-calllv="28950" data-cbbc-code="53478" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,950.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53478"><span class="bear">53478</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53478">0.560</td>
+		<td class="quick-search__ask table__td" id="ask-53478">0.610</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">6,176.52點(27.1%)</td>
+	</tr><tr data-calllv="28900" data-cbbc-code="60746" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60746"><span class="bear">60746</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60746">0.570</td>
+		<td class="quick-search__ask table__td" id="ask-60746">0.620</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">6,126.52點(26.9%)</td>
+	</tr><tr data-calllv="28850" data-cbbc-code="65090" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,850.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65090"><span class="bear">65090</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65090">0.560</td>
+		<td class="quick-search__ask table__td" id="ask-65090">0.610</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">6,076.52點(26.7%)</td>
+	</tr><tr data-calllv="28800" data-cbbc-code="60938" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60938"><span class="bear">60938</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60938">0.560</td>
+		<td class="quick-search__ask table__td" id="ask-60938">0.610</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">6,026.52點(26.5%)</td>
+	</tr><tr data-calllv="28750" data-cbbc-code="58797" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58797"><span class="bear">58797</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58797">0.560</td>
+		<td class="quick-search__ask table__td" id="ask-58797">0.610</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">5,976.52點(26.2%)</td>
+	</tr><tr data-calllv="28700" data-cbbc-code="60745" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60745"><span class="bear">60745</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60745">0.550</td>
+		<td class="quick-search__ask table__td" id="ask-60745">0.600</td>
+		<td class="quick-search__gearing table__td pr-3">3.8倍</td>
+		<td class="quick-search__calllvdiff table__td">5,926.52點(26.0%)</td>
+	</tr><tr data-calllv="28688" data-cbbc-code="53612" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,688.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53612"><span class="bear">53612</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53612">0.570</td>
+		<td class="quick-search__ask table__td" id="ask-53612">0.610</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">5,914.52點(26.0%)</td>
+	</tr><tr data-calllv="28650" data-cbbc-code="57915" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,650.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57915"><span class="bear">57915</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57915">0.540</td>
+		<td class="quick-search__ask table__td" id="ask-57915">0.590</td>
+		<td class="quick-search__gearing table__td pr-3">3.9倍</td>
+		<td class="quick-search__calllvdiff table__td">5,876.52點(25.8%)</td>
+	</tr><tr data-calllv="28600" data-cbbc-code="57539" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57539"><span class="bear">57539</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57539">0.540</td>
+		<td class="quick-search__ask table__td" id="ask-57539">0.590</td>
+		<td class="quick-search__gearing table__td pr-3">3.9倍</td>
+		<td class="quick-search__calllvdiff table__td">5,826.52點(25.6%)</td>
+	</tr><tr data-calllv="28550" data-cbbc-code="58787" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,550.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58787"><span class="bear">58787</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58787">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-58787">0.570</td>
+		<td class="quick-search__gearing table__td pr-3">4.0倍</td>
+		<td class="quick-search__calllvdiff table__td">5,776.52點(25.4%)</td>
+	</tr><tr data-calllv="28500" data-cbbc-code="60468" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60468"><span class="bear">60468</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60468">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-60468">0.580</td>
+		<td class="quick-search__gearing table__td pr-3">3.9倍</td>
+		<td class="quick-search__calllvdiff table__td">5,726.52點(25.1%)</td>
+	</tr><tr data-calllv="28450" data-cbbc-code="54428" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54428"><span class="bear">54428</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54428">0.520</td>
+		<td class="quick-search__ask table__td" id="ask-54428">0.570</td>
+		<td class="quick-search__gearing table__td pr-3">4.0倍</td>
+		<td class="quick-search__calllvdiff table__td">5,676.52點(24.9%)</td>
+	</tr><tr data-calllv="28400" data-cbbc-code="61730" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61730"><span class="bear">61730</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61730">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-61730">0.580</td>
+		<td class="quick-search__gearing table__td pr-3">3.9倍</td>
+		<td class="quick-search__calllvdiff table__td">5,626.52點(24.7%)</td>
+	</tr><tr data-calllv="28388" data-cbbc-code="53611" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,388.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53611"><span class="bear">53611</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53611">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-53611">0.560</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,614.52點(24.7%)</td>
+	</tr><tr data-calllv="28350" data-cbbc-code="57910" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57910"><span class="bear">57910</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57910">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-57910">0.560</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,576.52點(24.5%)</td>
+	</tr><tr data-calllv="28300" data-cbbc-code="60941" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60941"><span class="bear">60941</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60941">0.530</td>
+		<td class="quick-search__ask table__td" id="ask-60941">0.560</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,526.52點(24.3%)</td>
+	</tr><tr data-calllv="28288" data-cbbc-code="64838" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,288.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64838"><span class="bear">64838</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64838">0.520</td>
+		<td class="quick-search__ask table__td" id="ask-64838">0.550</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,514.52點(24.2%)</td>
+	</tr><tr data-calllv="28250" data-cbbc-code="54407" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54407"><span class="bear">54407</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54407">0.510</td>
+		<td class="quick-search__ask table__td" id="ask-54407">0.540</td>
+		<td class="quick-search__gearing table__td pr-3">4.2倍</td>
+		<td class="quick-search__calllvdiff table__td">5,476.52點(24.0%)</td>
+	</tr><tr data-calllv="28200" data-cbbc-code="60466" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60466"><span class="bear">60466</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60466">0.510</td>
+		<td class="quick-search__ask table__td" id="ask-60466">0.540</td>
+		<td class="quick-search__gearing table__td pr-3">4.2倍</td>
+		<td class="quick-search__calllvdiff table__td">5,426.52點(23.8%)</td>
+	</tr><tr data-calllv="28188" data-cbbc-code="53610" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,188.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53610"><span class="bear">53610</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53610">0.510</td>
+		<td class="quick-search__ask table__td" id="ask-53610">0.550</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,414.52點(23.8%)</td>
+	</tr><tr data-calllv="28150" data-cbbc-code="57901" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57901"><span class="bear">57901</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57901">0.500</td>
+		<td class="quick-search__ask table__td" id="ask-57901">0.530</td>
+		<td class="quick-search__gearing table__td pr-3">4.3倍</td>
+		<td class="quick-search__calllvdiff table__td">5,376.52點(23.6%)</td>
+	</tr><tr data-calllv="28128" data-cbbc-code="64799" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,128.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64799"><span class="bear">64799</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64799">0.500</td>
+		<td class="quick-search__ask table__td" id="ask-64799">0.530</td>
+		<td class="quick-search__gearing table__td pr-3">4.3倍</td>
+		<td class="quick-search__calllvdiff table__td">5,354.52點(23.5%)</td>
+	</tr><tr data-calllv="28100" data-cbbc-code="61721" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61721"><span class="bear">61721</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61721">0.510</td>
+		<td class="quick-search__ask table__td" id="ask-61721">0.540</td>
+		<td class="quick-search__gearing table__td pr-3">4.2倍</td>
+		<td class="quick-search__calllvdiff table__td">5,326.52點(23.4%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">28,056.10 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">52星期高位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr data-calllv="28050" data-cbbc-code="54809" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54809"><span class="bear">54809</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54809">0.500</td>
+		<td class="quick-search__ask table__td" id="ask-54809">0.530</td>
+		<td class="quick-search__gearing table__td pr-3">4.3倍</td>
+		<td class="quick-search__calllvdiff table__td">5,276.52點(23.2%)</td>
+	</tr><tr data-calllv="28000" data-cbbc-code="53605" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">28,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53605"><span class="bear">53605</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53605">0.500</td>
+		<td class="quick-search__ask table__td" id="ask-53605">0.530</td>
+		<td class="quick-search__gearing table__td pr-3">4.3倍</td>
+		<td class="quick-search__calllvdiff table__td">5,226.52點(23.0%)</td>
+	</tr><tr data-calllv="27928" data-cbbc-code="64737" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,928.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64737"><span class="bear">64737</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64737">0.490</td>
+		<td class="quick-search__ask table__td" id="ask-64737">0.510</td>
+		<td class="quick-search__gearing table__td pr-3">4.5倍</td>
+		<td class="quick-search__calllvdiff table__td">5,154.52點(22.6%)</td>
+	</tr><tr data-calllv="27900" data-cbbc-code="61297" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61297"><span class="bear">61297</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61297">0.490</td>
+		<td class="quick-search__ask table__td" id="ask-61297">0.510</td>
+		<td class="quick-search__gearing table__td pr-3">4.5倍</td>
+		<td class="quick-search__calllvdiff table__td">5,126.52點(22.5%)</td>
+	</tr><tr data-calllv="27827" data-cbbc-code="53498" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,827.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53498"><span class="bear">53498</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53498">0.480</td>
+		<td class="quick-search__ask table__td" id="ask-53498">0.495</td>
+		<td class="quick-search__gearing table__td pr-3">4.6倍</td>
+		<td class="quick-search__calllvdiff table__td">5,053.52點(22.2%)</td>
+	</tr><tr data-calllv="27800" data-cbbc-code="54807" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54807"><span class="bear">54807</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54807">0.480</td>
+		<td class="quick-search__ask table__td" id="ask-54807">0.495</td>
+		<td class="quick-search__gearing table__td pr-3">4.6倍</td>
+		<td class="quick-search__calllvdiff table__td">5,026.52點(22.1%)</td>
+	</tr><tr data-calllv="27750" data-cbbc-code="64710" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64710"><span class="bear">64710</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64710">0.475</td>
+		<td class="quick-search__ask table__td" id="ask-64710">0.490</td>
+		<td class="quick-search__gearing table__td pr-3">4.6倍</td>
+		<td class="quick-search__calllvdiff table__td">4,976.52點(21.9%)</td>
+	</tr><tr data-calllv="27728" data-cbbc-code="61298" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,728.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61298"><span class="bear">61298</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61298">0.475</td>
+		<td class="quick-search__ask table__td" id="ask-61298">0.490</td>
+		<td class="quick-search__gearing table__td pr-3">4.6倍</td>
+		<td class="quick-search__calllvdiff table__td">4,954.52點(21.8%)</td>
+	</tr><tr data-calllv="27700" data-cbbc-code="55005" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55005"><span class="bear">55005</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55005">0.465</td>
+		<td class="quick-search__ask table__td" id="ask-55005">0.480</td>
+		<td class="quick-search__gearing table__td pr-3">4.7倍</td>
+		<td class="quick-search__calllvdiff table__td">4,926.52點(21.6%)</td>
+	</tr><tr data-calllv="27650" data-cbbc-code="54802" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,650.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54802"><span class="bear">54802</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54802">0.465</td>
+		<td class="quick-search__ask table__td" id="ask-54802">0.480</td>
+		<td class="quick-search__gearing table__td pr-3">4.7倍</td>
+		<td class="quick-search__calllvdiff table__td">4,876.52點(21.4%)</td>
+	</tr><tr data-calllv="27600" data-cbbc-code="64690" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64690"><span class="bear">64690</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64690">0.460</td>
+		<td class="quick-search__ask table__td" id="ask-64690">0.475</td>
+		<td class="quick-search__gearing table__td pr-3">4.8倍</td>
+		<td class="quick-search__calllvdiff table__td">4,826.52點(21.2%)</td>
+	</tr><tr data-calllv="27550" data-cbbc-code="61296" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,550.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61296"><span class="bear">61296</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61296">0.455</td>
+		<td class="quick-search__ask table__td" id="ask-61296">0.470</td>
+		<td class="quick-search__gearing table__td pr-3">4.8倍</td>
+		<td class="quick-search__calllvdiff table__td">4,776.52點(21.0%)</td>
+	</tr><tr data-calllv="27528" data-cbbc-code="54841" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,528.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54841"><span class="bear">54841</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54841">0.460</td>
+		<td class="quick-search__ask table__td" id="ask-54841">0.475</td>
+		<td class="quick-search__gearing table__td pr-3">4.8倍</td>
+		<td class="quick-search__calllvdiff table__td">4,754.52點(20.9%)</td>
+	</tr><tr data-calllv="27500" data-cbbc-code="60378" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60378"><span class="bear">60378</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60378">0.445</td>
+		<td class="quick-search__ask table__td" id="ask-60378">0.460</td>
+		<td class="quick-search__gearing table__td pr-3">5.0倍</td>
+		<td class="quick-search__calllvdiff table__td">4,726.52點(20.8%)</td>
+	</tr><tr data-calllv="27450" data-cbbc-code="54992" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54992"><span class="bear">54992</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54992">0.445</td>
+		<td class="quick-search__ask table__td" id="ask-54992">0.450</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,676.52點(20.5%)</td>
+	</tr><tr data-calllv="27428" data-cbbc-code="65519" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,428.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65519"><span class="bear">65519</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65519">0.440</td>
+		<td class="quick-search__ask table__td" id="ask-65519">0.445</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,654.52點(20.4%)</td>
+	</tr><tr data-calllv="27400" data-cbbc-code="64655" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64655"><span class="bear">64655</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64655">0.440</td>
+		<td class="quick-search__ask table__td" id="ask-64655">0.450</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,626.52點(20.3%)</td>
+	</tr><tr data-calllv="27388" data-cbbc-code="61280" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,388.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61280"><span class="bear">61280</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61280">0.440</td>
+		<td class="quick-search__ask table__td" id="ask-61280">0.445</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,614.52點(20.3%)</td>
+	</tr><tr data-calllv="27350" data-cbbc-code="60376" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60376"><span class="bear">60376</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60376">0.440</td>
+		<td class="quick-search__ask table__td" id="ask-60376">0.450</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,576.52點(20.1%)</td>
+	</tr><tr data-calllv="27300" data-cbbc-code="63652" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63652"><span class="bear">63652</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63652">0.435</td>
+		<td class="quick-search__ask table__td" id="ask-63652">0.445</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,526.52點(19.9%)</td>
+	</tr><tr data-calllv="27288" data-cbbc-code="65520" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,288.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65520"><span class="bear">65520</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65520">0.435</td>
+		<td class="quick-search__ask table__td" id="ask-65520">0.445</td>
+		<td class="quick-search__gearing table__td pr-3">5.1倍</td>
+		<td class="quick-search__calllvdiff table__td">4,514.52點(19.8%)</td>
+	</tr><tr data-calllv="27250" data-cbbc-code="59658" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/59658"><span class="bear">59658</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-59658">0.430</td>
+		<td class="quick-search__ask table__td" id="ask-59658">0.440</td>
+		<td class="quick-search__gearing table__td pr-3">5.2倍</td>
+		<td class="quick-search__calllvdiff table__td">4,476.52點(19.7%)</td>
+	</tr><tr data-calllv="27228" data-cbbc-code="62409" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,228.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62409"><span class="bear">62409</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62409">0.430</td>
+		<td class="quick-search__ask table__td" id="ask-62409">0.435</td>
+		<td class="quick-search__gearing table__td pr-3">5.2倍</td>
+		<td class="quick-search__calllvdiff table__td">4,454.52點(19.6%)</td>
+	</tr><tr data-calllv="27200" data-cbbc-code="60364" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60364"><span class="bear">60364</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60364">0.425</td>
+		<td class="quick-search__ask table__td" id="ask-60364">0.435</td>
+		<td class="quick-search__gearing table__td pr-3">5.2倍</td>
+		<td class="quick-search__calllvdiff table__td">4,426.52點(19.4%)</td>
+	</tr><tr data-calllv="27184" data-cbbc-code="61273" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,184.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61273"><span class="bear">61273</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61273">0.420</td>
+		<td class="quick-search__ask table__td" id="ask-61273">0.430</td>
+		<td class="quick-search__gearing table__td pr-3">5.3倍</td>
+		<td class="quick-search__calllvdiff table__td">4,410.52點(19.4%)</td>
+	</tr><tr data-calllv="27150" data-cbbc-code="63639" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63639"><span class="bear">63639</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63639">0.425</td>
+		<td class="quick-search__ask table__td" id="ask-63639">0.435</td>
+		<td class="quick-search__gearing table__td pr-3">5.2倍</td>
+		<td class="quick-search__calllvdiff table__td">4,376.52點(19.2%)</td>
+	</tr><tr data-calllv="27100" data-cbbc-code="65528" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65528"><span class="bear">65528</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65528">0.410</td>
+		<td class="quick-search__ask table__td" id="ask-65528">0.420</td>
+		<td class="quick-search__gearing table__td pr-3">5.4倍</td>
+		<td class="quick-search__calllvdiff table__td">4,326.52點(19.0%)</td>
+	</tr><tr data-calllv="27050" data-cbbc-code="65599" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65599"><span class="bear">65599</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65599">0.415</td>
+		<td class="quick-search__ask table__td" id="ask-65599">0.425</td>
+		<td class="quick-search__gearing table__td pr-3">5.4倍</td>
+		<td class="quick-search__calllvdiff table__td">4,276.52點(18.8%)</td>
+	</tr><tr data-calllv="27028" data-cbbc-code="69036" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,028.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/69036"><span class="bear">69036</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-69036">0.410</td>
+		<td class="quick-search__ask table__td" id="ask-69036">0.415</td>
+		<td class="quick-search__gearing table__td pr-3">5.5倍</td>
+		<td class="quick-search__calllvdiff table__td">4,254.52點(18.7%)</td>
+	</tr><tr data-calllv="27000" data-cbbc-code="66748" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">27,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66748"><span class="bear">66748</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66748">0.400</td>
+		<td class="quick-search__ask table__td" id="ask-66748">0.410</td>
+		<td class="quick-search__gearing table__td pr-3">5.6倍</td>
+		<td class="quick-search__calllvdiff table__td">4,226.52點(18.6%)</td>
+	</tr><tr data-calllv="26975" data-cbbc-code="66564" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,975.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66564"><span class="bear">66564</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66564">0.400</td>
+		<td class="quick-search__ask table__td" id="ask-66564">0.410</td>
+		<td class="quick-search__gearing table__td pr-3">5.6倍</td>
+		<td class="quick-search__calllvdiff table__td">4,201.52點(18.4%)</td>
+	</tr><tr data-calllv="26950" data-cbbc-code="58064" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,950.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58064"><span class="bear">58064</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58064">0.400</td>
+		<td class="quick-search__ask table__td" id="ask-58064">0.420</td>
+		<td class="quick-search__gearing table__td pr-3">5.4倍</td>
+		<td class="quick-search__calllvdiff table__td">4,176.52點(18.3%)</td>
+	</tr><tr data-calllv="26900" data-cbbc-code="67932" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67932"><span class="bear">67932</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67932">0.395</td>
+		<td class="quick-search__ask table__td" id="ask-67932">0.400</td>
+		<td class="quick-search__gearing table__td pr-3">5.7倍</td>
+		<td class="quick-search__calllvdiff table__td">4,126.52點(18.1%)</td>
+	</tr><tr data-calllv="26878" data-cbbc-code="55366" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,878.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55366"><span class="bear">55366</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55366">0.395</td>
+		<td class="quick-search__ask table__td" id="ask-55366">0.400</td>
+		<td class="quick-search__gearing table__td pr-3">5.7倍</td>
+		<td class="quick-search__calllvdiff table__td">4,104.52點(18.0%)</td>
+	</tr><tr data-calllv="26850" data-cbbc-code="66742" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,850.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66742"><span class="bear">66742</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66742">0.395</td>
+		<td class="quick-search__ask table__td" id="ask-66742">0.405</td>
+		<td class="quick-search__gearing table__td pr-3">5.6倍</td>
+		<td class="quick-search__calllvdiff table__td">4,076.52點(17.9%)</td>
+	</tr><tr data-calllv="26800" data-cbbc-code="54523" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54523"><span class="bear">54523</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54523">0.385</td>
+		<td class="quick-search__ask table__td" id="ask-54523">0.390</td>
+		<td class="quick-search__gearing table__td pr-3">5.8倍</td>
+		<td class="quick-search__calllvdiff table__td">4,026.52點(17.7%)</td>
+	</tr><tr data-calllv="26750" data-cbbc-code="58510" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58510"><span class="bear">58510</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58510">0.375</td>
+		<td class="quick-search__ask table__td" id="ask-58510">0.380</td>
+		<td class="quick-search__gearing table__td pr-3">6.0倍</td>
+		<td class="quick-search__calllvdiff table__td">3,976.52點(17.5%)</td>
+	</tr><tr data-calllv="26678" data-cbbc-code="58063" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,678.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58063"><span class="bear">58063</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58063">0.375</td>
+		<td class="quick-search__ask table__td" id="ask-58063">0.380</td>
+		<td class="quick-search__gearing table__td pr-3">6.0倍</td>
+		<td class="quick-search__calllvdiff table__td">3,904.52點(17.1%)</td>
+	</tr><tr data-calllv="26600" data-cbbc-code="58513" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58513"><span class="bear">58513</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58513">0.360</td>
+		<td class="quick-search__ask table__td" id="ask-58513">0.365</td>
+		<td class="quick-search__gearing table__td pr-3">6.2倍</td>
+		<td class="quick-search__calllvdiff table__td">3,826.52點(16.8%)</td>
+	</tr><tr data-calllv="26550" data-cbbc-code="57415" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,550.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57415"><span class="bear">57415</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57415">0.360</td>
+		<td class="quick-search__ask table__td" id="ask-57415">0.365</td>
+		<td class="quick-search__gearing table__td pr-3">6.2倍</td>
+		<td class="quick-search__calllvdiff table__td">3,776.52點(16.6%)</td>
+	</tr><tr data-calllv="26500" data-cbbc-code="54500" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54500"><span class="bear">54500</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54500">0.350</td>
+		<td class="quick-search__ask table__td" id="ask-54500">0.360</td>
+		<td class="quick-search__gearing table__td pr-3">6.3倍</td>
+		<td class="quick-search__calllvdiff table__td">3,726.52點(16.4%)</td>
+	</tr><tr data-calllv="26450" data-cbbc-code="59001" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/59001"><span class="bear">59001</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-59001">0.345</td>
+		<td class="quick-search__ask table__td" id="ask-59001">0.355</td>
+		<td class="quick-search__gearing table__td pr-3">6.4倍</td>
+		<td class="quick-search__calllvdiff table__td">3,676.52點(16.1%)</td>
+	</tr><tr data-calllv="26400" data-cbbc-code="58055" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58055"><span class="bear">58055</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58055">0.345</td>
+		<td class="quick-search__ask table__td" id="ask-58055">0.350</td>
+		<td class="quick-search__gearing table__td pr-3">6.5倍</td>
+		<td class="quick-search__calllvdiff table__td">3,626.52點(15.9%)</td>
+	</tr><tr data-calllv="26389" data-cbbc-code="58508" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,389.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58508"><span class="bear">58508</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58508">0.345</td>
+		<td class="quick-search__ask table__td" id="ask-58508">0.360</td>
+		<td class="quick-search__gearing table__td pr-3">6.3倍</td>
+		<td class="quick-search__calllvdiff table__td">3,615.52點(15.9%)</td>
+	</tr><tr data-calllv="26350" data-cbbc-code="60766" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60766"><span class="bear">60766</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60766">0.340</td>
+		<td class="quick-search__ask table__td" id="ask-60766">0.350</td>
+		<td class="quick-search__gearing table__td pr-3">6.5倍</td>
+		<td class="quick-search__calllvdiff table__td">3,576.52點(15.7%)</td>
+	</tr><tr data-calllv="26328" data-cbbc-code="69917" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,328.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/69917"><span class="bear">69917</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-69917">0.335</td>
+		<td class="quick-search__ask table__td" id="ask-69917">0.350</td>
+		<td class="quick-search__gearing table__td pr-3">6.5倍</td>
+		<td class="quick-search__calllvdiff table__td">3,554.52點(15.6%)</td>
+	</tr><tr data-calllv="26300" data-cbbc-code="58999" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58999"><span class="bear">58999</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-58999">0.340</td>
+		<td class="quick-search__ask table__td" id="ask-58999">0.345</td>
+		<td class="quick-search__gearing table__td pr-3">6.6倍</td>
+		<td class="quick-search__calllvdiff table__td">3,526.52點(15.5%)</td>
+	</tr><tr data-calllv="26278" data-cbbc-code="53870" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,278.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53870"><span class="bear">53870</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53870">0.325</td>
+		<td class="quick-search__ask table__td" id="ask-53870">0.335</td>
+		<td class="quick-search__gearing table__td pr-3">6.8倍</td>
+		<td class="quick-search__calllvdiff table__td">3,504.52點(15.4%)</td>
+	</tr><tr data-calllv="26250" data-cbbc-code="59859" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/59859"><span class="bear">59859</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-59859">0.325</td>
+		<td class="quick-search__ask table__td" id="ask-59859">0.330</td>
+		<td class="quick-search__gearing table__td pr-3">6.9倍</td>
+		<td class="quick-search__calllvdiff table__td">3,476.52點(15.3%)</td>
+	</tr><tr data-calllv="26228" data-cbbc-code="54238" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,228.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54238"><span class="bear">54238</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54238">0.335</td>
+		<td class="quick-search__ask table__td" id="ask-54238">0.340</td>
+		<td class="quick-search__gearing table__td pr-3">6.7倍</td>
+		<td class="quick-search__calllvdiff table__td">3,454.52點(15.2%)</td>
+	</tr><tr data-calllv="26200" data-cbbc-code="60749" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60749"><span class="bear">60749</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60749">0.325</td>
+		<td class="quick-search__ask table__td" id="ask-60749">0.330</td>
+		<td class="quick-search__gearing table__td pr-3">6.9倍</td>
+		<td class="quick-search__calllvdiff table__td">3,426.52點(15.0%)</td>
+	</tr><tr data-calllv="26178" data-cbbc-code="62432" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,178.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62432"><span class="bear">62432</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62432">0.325</td>
+		<td class="quick-search__ask table__td" id="ask-62432">0.330</td>
+		<td class="quick-search__gearing table__td pr-3">6.9倍</td>
+		<td class="quick-search__calllvdiff table__td">3,404.52點(14.9%)</td>
+	</tr><tr data-calllv="26150" data-cbbc-code="55034" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55034"><span class="bear">55034</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55034">0.320</td>
+		<td class="quick-search__ask table__td" id="ask-55034">0.330</td>
+		<td class="quick-search__gearing table__td pr-3">6.9倍</td>
+		<td class="quick-search__calllvdiff table__td">3,376.52點(14.8%)</td>
+	</tr><tr data-calllv="26128" data-cbbc-code="57549" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,128.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57549"><span class="bear">57549</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57549">0.320</td>
+		<td class="quick-search__ask table__td" id="ask-57549">0.325</td>
+		<td class="quick-search__gearing table__td pr-3">7.0倍</td>
+		<td class="quick-search__calllvdiff table__td">3,354.52點(14.7%)</td>
+	</tr><tr data-calllv="26100" data-cbbc-code="55601" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55601"><span class="bear">55601</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55601">0.320</td>
+		<td class="quick-search__ask table__td" id="ask-55601">0.325</td>
+		<td class="quick-search__gearing table__td pr-3">7.0倍</td>
+		<td class="quick-search__calllvdiff table__td">3,326.52點(14.6%)</td>
+	</tr><tr data-calllv="26078" data-cbbc-code="53846" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,078.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53846"><span class="bear">53846</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53846">0.315</td>
+		<td class="quick-search__ask table__td" id="ask-53846">0.320</td>
+		<td class="quick-search__gearing table__td pr-3">7.1倍</td>
+		<td class="quick-search__calllvdiff table__td">3,304.52點(14.5%)</td>
+	</tr><tr data-calllv="26050" data-cbbc-code="56991" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56991"><span class="bear">56991</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56991">0.325</td>
+		<td class="quick-search__ask table__td" id="ask-56991">0.330</td>
+		<td class="quick-search__gearing table__td pr-3">6.9倍</td>
+		<td class="quick-search__calllvdiff table__td">3,276.52點(14.4%)</td>
+	</tr><tr data-calllv="26000" data-cbbc-code="62684" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">26,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62684"><span class="bear">62684</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62684">0.305</td>
+		<td class="quick-search__ask table__td" id="ask-62684">0.310</td>
+		<td class="quick-search__gearing table__td pr-3">7.3倍</td>
+		<td class="quick-search__calllvdiff table__td">3,226.52點(14.2%)</td>
+	</tr><tr data-calllv="25928" data-cbbc-code="61570" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,928.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/61570"><span class="bear">61570</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-61570">0.300</td>
+		<td class="quick-search__ask table__td" id="ask-61570">0.310</td>
+		<td class="quick-search__gearing table__td pr-3">7.3倍</td>
+		<td class="quick-search__calllvdiff table__td">3,154.52點(13.9%)</td>
+	</tr><tr data-calllv="25900" data-cbbc-code="62428" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62428"><span class="bear">62428</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62428">0.295</td>
+		<td class="quick-search__ask table__td" id="ask-62428">0.300</td>
+		<td class="quick-search__gearing table__td pr-3">7.6倍</td>
+		<td class="quick-search__calllvdiff table__td">3,126.52點(13.7%)</td>
+	</tr><tr data-calllv="25878" data-cbbc-code="63978" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,878.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63978"><span class="bear">63978</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63978">0.290</td>
+		<td class="quick-search__ask table__td" id="ask-63978">0.300</td>
+		<td class="quick-search__gearing table__td pr-3">7.6倍</td>
+		<td class="quick-search__calllvdiff table__td">3,104.52點(13.6%)</td>
+	</tr><tr data-calllv="25828" data-cbbc-code="62683" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,828.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62683"><span class="bear">62683</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62683">0.290</td>
+		<td class="quick-search__ask table__td" id="ask-62683">0.300</td>
+		<td class="quick-search__gearing table__td pr-3">7.6倍</td>
+		<td class="quick-search__calllvdiff table__td">3,054.52點(13.4%)</td>
+	</tr><tr data-calllv="25800" data-cbbc-code="63319" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63319"><span class="bear">63319</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63319">0.290</td>
+		<td class="quick-search__ask table__td" id="ask-63319">0.295</td>
+		<td class="quick-search__gearing table__td pr-3">7.7倍</td>
+		<td class="quick-search__calllvdiff table__td">3,026.52點(13.3%)</td>
+	</tr><tr data-calllv="25750" data-cbbc-code="55768" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55768"><span class="bear">55768</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55768">0.285</td>
+		<td class="quick-search__ask table__td" id="ask-55768">0.290</td>
+		<td class="quick-search__gearing table__td pr-3">7.9倍</td>
+		<td class="quick-search__calllvdiff table__td">2,976.52點(13.1%)</td>
+	</tr><tr data-calllv="25700" data-cbbc-code="55089" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55089"><span class="bear">55089</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55089">0.275</td>
+		<td class="quick-search__ask table__td" id="ask-55089">0.280</td>
+		<td class="quick-search__gearing table__td pr-3">8.1倍</td>
+		<td class="quick-search__calllvdiff table__td">2,926.52點(12.9%)</td>
+	</tr><tr data-calllv="25650" data-cbbc-code="55295" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,650.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55295"><span class="bear">55295</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55295">0.270</td>
+		<td class="quick-search__ask table__td" id="ask-55295">0.280</td>
+		<td class="quick-search__gearing table__td pr-3">8.1倍</td>
+		<td class="quick-search__calllvdiff table__td">2,876.52點(12.6%)</td>
+	</tr><tr data-calllv="25600" data-cbbc-code="55452" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55452"><span class="bear">55452</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55452">0.265</td>
+		<td class="quick-search__ask table__td" id="ask-55452">0.275</td>
+		<td class="quick-search__gearing table__td pr-3">8.3倍</td>
+		<td class="quick-search__calllvdiff table__td">2,826.52點(12.4%)</td>
+	</tr><tr data-calllv="25550" data-cbbc-code="60012" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,550.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60012"><span class="bear">60012</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60012">0.260</td>
+		<td class="quick-search__ask table__td" id="ask-60012">0.270</td>
+		<td class="quick-search__gearing table__td pr-3">8.4倍</td>
+		<td class="quick-search__calllvdiff table__td">2,776.52點(12.2%)</td>
+	</tr><tr data-calllv="25500" data-cbbc-code="55085" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55085"><span class="bear">55085</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55085">0.255</td>
+		<td class="quick-search__ask table__td" id="ask-55085">0.265</td>
+		<td class="quick-search__gearing table__td pr-3">8.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,726.52點(12.0%)</td>
+	</tr><tr data-calllv="25450" data-cbbc-code="55294" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55294"><span class="bear">55294</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55294">0.250</td>
+		<td class="quick-search__ask table__td" id="ask-55294">0.260</td>
+		<td class="quick-search__gearing table__td pr-3">8.8倍</td>
+		<td class="quick-search__calllvdiff table__td">2,676.52點(11.8%)</td>
+	</tr><tr data-calllv="25400" data-cbbc-code="54641" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54641"><span class="bear">54641</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54641">0.250</td>
+		<td class="quick-search__ask table__td" id="ask-54641">0.255</td>
+		<td class="quick-search__gearing table__td pr-3">8.9倍</td>
+		<td class="quick-search__calllvdiff table__td">2,626.52點(11.5%)</td>
+	</tr><tr data-calllv="25318" data-cbbc-code="55451" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,318.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55451"><span class="bear">55451</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55451">0.250</td>
+		<td class="quick-search__ask table__td" id="ask-55451">0.255</td>
+		<td class="quick-search__gearing table__td pr-3">8.9倍</td>
+		<td class="quick-search__calllvdiff table__td">2,544.52點(11.2%)</td>
+	</tr><tr data-calllv="25250" data-cbbc-code="63210" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63210"><span class="bear">63210</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63210">0.240</td>
+		<td class="quick-search__ask table__td" id="ask-63210">0.242</td>
+		<td class="quick-search__gearing table__td pr-3">9.4倍</td>
+		<td class="quick-search__calllvdiff table__td">2,476.52點(10.9%)</td>
+	</tr><tr data-calllv="25200" data-cbbc-code="60668" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60668"><span class="bear">60668</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60668">0.234</td>
+		<td class="quick-search__ask table__td" id="ask-60668">0.236</td>
+		<td class="quick-search__gearing table__td pr-3">9.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,426.52點(10.7%)</td>
+	</tr><tr data-calllv="25150" data-cbbc-code="68825" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68825"><span class="bear">68825</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68825">0.232</td>
+		<td class="quick-search__ask table__td" id="ask-68825">0.234</td>
+		<td class="quick-search__gearing table__td pr-3">9.7倍</td>
+		<td class="quick-search__calllvdiff table__td">2,376.52點(10.4%)</td>
+	</tr><tr data-calllv="25100" data-cbbc-code="60007" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60007"><span class="bear">60007</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60007">0.221</td>
+		<td class="quick-search__ask table__td" id="ask-60007">0.222</td>
+		<td class="quick-search__gearing table__td pr-3">10.3倍</td>
+		<td class="quick-search__calllvdiff table__td">2,326.52點(10.2%)</td>
+	</tr><tr data-calllv="25050" data-cbbc-code="64778" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64778"><span class="bear">64778</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64778">0.217</td>
+		<td class="quick-search__ask table__td" id="ask-64778">0.219</td>
+		<td class="quick-search__gearing table__td pr-3">10.4倍</td>
+		<td class="quick-search__calllvdiff table__td">2,276.52點(10.0%)</td>
+	</tr><tr data-calllv="25000" data-cbbc-code="59580" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">25,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/59580"><span class="bear">59580</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-59580">0.210</td>
+		<td class="quick-search__ask table__td" id="ask-59580">0.214</td>
+		<td class="quick-search__gearing table__td pr-3">10.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,226.52點(9.8%)</td>
+	</tr><tr data-calllv="24950" data-cbbc-code="67118" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,950.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67118"><span class="bear">67118</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-67118">0.116</td>
+		<td class="quick-search__ask table__td" id="ask-67118">0.117</td>
+		<td class="quick-search__gearing table__td pr-3">9.7倍</td>
+		<td class="quick-search__calllvdiff table__td">2,176.52點(9.6%)</td>
+	</tr><tr data-calllv="24900" data-cbbc-code="63791" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63791"><span class="bear">63791</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63791">0.206</td>
+		<td class="quick-search__ask table__td" id="ask-63791">0.207</td>
+		<td class="quick-search__gearing table__td pr-3">11.0倍</td>
+		<td class="quick-search__calllvdiff table__td">2,126.52點(9.3%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">24,871.92 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">3個月高位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr data-calllv="24800" data-cbbc-code="64736" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64736"><span class="bear">64736</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64736">0.194</td>
+		<td class="quick-search__ask table__td" id="ask-64736">0.196</td>
+		<td class="quick-search__gearing table__td pr-3">11.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,026.52點(8.9%)</td>
+	</tr><tr data-calllv="24750" data-cbbc-code="53228" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53228"><span class="bear">53228</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53228">0.189</td>
+		<td class="quick-search__ask table__td" id="ask-53228">0.190</td>
+		<td class="quick-search__gearing table__td pr-3">12.0倍</td>
+		<td class="quick-search__calllvdiff table__td">1,976.52點(8.7%)</td>
+	</tr><tr data-calllv="24700" data-cbbc-code="63206" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63206"><span class="bear">63206</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63206">0.182</td>
+		<td class="quick-search__ask table__td" id="ask-63206">0.184</td>
+		<td class="quick-search__gearing table__td pr-3">12.4倍</td>
+		<td class="quick-search__calllvdiff table__td">1,926.52點(8.5%)</td>
+	</tr><tr data-calllv="24600" data-cbbc-code="67062" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67062"><span class="bear">67062</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67062">0.177</td>
+		<td class="quick-search__ask table__td" id="ask-67062">0.178</td>
+		<td class="quick-search__gearing table__td pr-3">12.8倍</td>
+		<td class="quick-search__calllvdiff table__td">1,826.52點(8.0%)</td>
+	</tr><tr data-calllv="24482" data-cbbc-code="64734" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,482.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64734"><span class="bear">64734</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64734">0.165</td>
+		<td class="quick-search__ask table__td" id="ask-64734">0.167</td>
+		<td class="quick-search__gearing table__td pr-3">13.6倍</td>
+		<td class="quick-search__calllvdiff table__td">1,708.52點(7.5%)</td>
+	</tr><tr data-calllv="24449" data-cbbc-code="68795" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,449.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68795"><span class="bear">68795</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68795">0.162</td>
+		<td class="quick-search__ask table__td" id="ask-68795">0.164</td>
+		<td class="quick-search__gearing table__td pr-3">13.9倍</td>
+		<td class="quick-search__calllvdiff table__td">1,675.52點(7.4%)</td>
+	</tr><tr data-calllv="24400" data-cbbc-code="55681" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55681"><span class="bear">55681</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55681">0.080</td>
+		<td class="quick-search__ask table__td" id="ask-55681">0.081</td>
+		<td class="quick-search__gearing table__td pr-3">14.1倍</td>
+		<td class="quick-search__calllvdiff table__td">1,626.52點(7.1%)</td>
+	</tr><tr data-calllv="24316" data-cbbc-code="53233" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,316.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/53233"><span class="bear">53233</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-53233">0.151</td>
+		<td class="quick-search__ask table__td" id="ask-53233">0.153</td>
+		<td class="quick-search__gearing table__td pr-3">14.9倍</td>
+		<td class="quick-search__calllvdiff table__td">1,542.52點(6.8%)</td>
+	</tr><tr data-calllv="24200" data-cbbc-code="55323" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55323"><span class="bear">55323</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55323">0.142</td>
+		<td class="quick-search__ask table__td" id="ask-55323">0.143</td>
+		<td class="quick-search__gearing table__td pr-3">15.9倍</td>
+		<td class="quick-search__calllvdiff table__td">1,426.52點(6.3%)</td>
+	</tr><tr data-calllv="24100" data-cbbc-code="54724" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54724"><span class="bear">54724</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54724">0.134</td>
+		<td class="quick-search__ask table__td" id="ask-54724">0.135</td>
+		<td class="quick-search__gearing table__td pr-3">16.9倍</td>
+		<td class="quick-search__calllvdiff table__td">1,326.52點(5.8%)</td>
+	</tr><tr data-calllv="24009" data-cbbc-code="54227" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">24,009.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54227"><span class="bear">54227</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54227">0.125</td>
+		<td class="quick-search__ask table__td" id="ask-54227">0.126</td>
+		<td class="quick-search__gearing table__td pr-3">18.1倍</td>
+		<td class="quick-search__calllvdiff table__td">1,235.52點(5.4%)</td>
+	</tr><tr data-calllv="23900" data-cbbc-code="56046" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56046"><span class="bear">56046</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56046">0.115</td>
+		<td class="quick-search__ask table__td" id="ask-56046">0.116</td>
+		<td class="quick-search__gearing table__td pr-3">19.6倍</td>
+		<td class="quick-search__calllvdiff table__td">1,126.52點(4.9%)</td>
+	</tr><tr data-calllv="23787" data-cbbc-code="54719" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,787.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54719"><span class="bear">54719</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54719">0.105</td>
+		<td class="quick-search__ask table__td" id="ask-54719">0.106</td>
+		<td class="quick-search__gearing table__td pr-3">21.5倍</td>
+		<td class="quick-search__calllvdiff table__td">1,013.52點(4.5%)</td>
+	</tr><tr data-calllv="23638" data-cbbc-code="54728" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,638.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/54728"><span class="bear">54728</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-54728">0.090</td>
+		<td class="quick-search__ask table__td" id="ask-54728">0.092</td>
+		<td class="quick-search__gearing table__td pr-3">24.8倍</td>
+		<td class="quick-search__calllvdiff table__td">864.52點(3.8%)</td>
+	</tr><tr data-calllv="23575" data-cbbc-code="56600" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,575.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56600"><span class="bear">56600</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56600">0.084</td>
+		<td class="quick-search__ask table__td" id="ask-56600">0.086</td>
+		<td class="quick-search__gearing table__td pr-3">26.5倍</td>
+		<td class="quick-search__calllvdiff table__td">801.52點(3.5%)</td>
+	</tr><tr data-calllv="23509" data-cbbc-code="56044" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,509.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56044"><span class="bear">56044</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56044">0.079</td>
+		<td class="quick-search__ask table__td" id="ask-56044">0.080</td>
+		<td class="quick-search__gearing table__td pr-3">28.5倍</td>
+		<td class="quick-search__calllvdiff table__td">735.52點(3.2%)</td>
+	</tr><tr data-calllv="23400" data-cbbc-code="55693" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55693"><span class="bear">55693</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55693">0.035</td>
+		<td class="quick-search__ask table__td" id="ask-55693">0.036</td>
+		<td class="quick-search__gearing table__td pr-3">31.6倍</td>
+		<td class="quick-search__calllvdiff table__td">626.52點(2.8%)</td>
+	</tr><tr data-calllv="23300" data-cbbc-code="63930" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63930"><span class="bear">63930</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63930">0.059</td>
+		<td class="quick-search__ask table__td" id="ask-63930">0.060</td>
+		<td class="quick-search__gearing table__td pr-3">38.0倍</td>
+		<td class="quick-search__calllvdiff table__td">526.52點(2.3%)</td>
+	</tr><tr data-calllv="23242" data-cbbc-code="56598" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,242.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56598"><span class="bear">56598</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-moon.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-56598">0.055</td>
+		<td class="quick-search__ask table__td" id="ask-56598">0.057</td>
+		<td class="quick-search__gearing table__td pr-3">40.0倍</td>
+		<td class="quick-search__calllvdiff table__td">468.52點(2.1%)</td>
+	</tr><tr data-calllv="23150" data-cbbc-code="57810" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57810"><span class="bear">57810</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57810">0.049</td>
+		<td class="quick-search__ask table__td" id="ask-57810">0.050</td>
+		<td class="quick-search__gearing table__td pr-3">45.5倍</td>
+		<td class="quick-search__calllvdiff table__td">376.52點(1.7%)</td>
+	</tr><tr data-calllv="23100" data-cbbc-code="57429" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57429"><span class="bear">57429</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57429">0.043</td>
+		<td class="quick-search__ask table__td" id="ask-57429">0.044</td>
+		<td class="quick-search__gearing table__td pr-3">51.8倍</td>
+		<td class="quick-search__calllvdiff table__td">326.52點(1.4%)</td>
+	</tr><tr data-calllv="23078" data-cbbc-code="63179" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,078.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63179"><span class="bear">63179</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-moon.svg" style="height:100%;"></i><i><img src="/home/images/title_icon_bear.png" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-63179">0.041</td>
+		<td class="quick-search__ask table__td" id="ask-63179">0.042</td>
+		<td class="quick-search__gearing table__td pr-3">54.2倍</td>
+		<td class="quick-search__calllvdiff table__td">304.52點(1.3%)</td>
+	</tr><tr data-calllv="23000" data-cbbc-code="59646" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">23,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/59646"><span class="bear">59646</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-59646">0.035</td>
+		<td class="quick-search__ask table__td" id="ask-59646">0.036</td>
+		<td class="quick-search__gearing table__td pr-3">63.3倍</td>
+		<td class="quick-search__calllvdiff table__td">226.52點(1.0%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">22,949.09 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">1個月高位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr data-calllv="22900" data-cbbc-code="66232" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">22,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66232"><span class="bear">66232</span> <span class="bear">熊</span></a><i><img src="/app/home/images/icon-star.svg" style="height:100%;"></i><i><img src="/home/images/title_icon_bear.png" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-66232">0.025</td>
+		<td class="quick-search__ask table__td" id="ask-66232">0.027</td>
+		<td class="quick-search__gearing table__td pr-3">84.3倍</td>
+		<td class="quick-search__calllvdiff table__td">126.52點(0.6%)</td>
+	</tr><tr data-calllv="22800" data-cbbc-code="57924" data-wtype="bear">
+		<td class="quick-search__range table__td bg-clsa-pink">22,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57924"><span class="bear">57924</span> <span class="bear">熊</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57924">0.018</td>
+		<td class="quick-search__ask table__td" id="ask-57924">0.019</td>
+		<td class="quick-search__gearing table__td pr-3">119.9倍</td>
+		<td class="quick-search__calllvdiff table__td">26.52點(0.1%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">22,797.34 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">1星期高位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr class="current-price">
+		<td colspan="6" class="table__td">現價 <label>22,773.48</label> <span class="up">+49.67 (+0.2%)</span></td>
+	</tr><tr data-calllv="22400" data-cbbc-code="57991" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57991"><span class="bull">57991</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57991">0.041</td>
+		<td class="quick-search__ask table__td" id="ask-57991">0.044</td>
+		<td class="quick-search__gearing table__td pr-3">51.8倍</td>
+		<td class="quick-search__calllvdiff table__td">373.48點(1.6%)</td>
+	</tr><tr data-calllv="22350" data-cbbc-code="58270" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58270"><span class="bull">58270</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-star.svg" style="height:100%;"></i><i><img src="/home/images/title_icon_bull.png" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-58270">0.047</td>
+		<td class="quick-search__ask table__td" id="ask-58270">0.048</td>
+		<td class="quick-search__gearing table__td pr-3">47.4倍</td>
+		<td class="quick-search__calllvdiff table__td">423.48點(1.9%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">22,330.91 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">1星期低位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr data-calllv="22300" data-cbbc-code="57456" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/57456"><span class="bull">57456</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-57456">0.052</td>
+		<td class="quick-search__ask table__td" id="ask-57456">0.054</td>
+		<td class="quick-search__gearing table__td pr-3">42.2倍</td>
+		<td class="quick-search__calllvdiff table__td">473.48點(2.1%)</td>
+	</tr><tr data-calllv="22262" data-cbbc-code="56923" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,262.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56923"><span class="bull">56923</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56923">0.057</td>
+		<td class="quick-search__ask table__td" id="ask-56923">0.058</td>
+		<td class="quick-search__gearing table__td pr-3">39.3倍</td>
+		<td class="quick-search__calllvdiff table__td">511.48點(2.2%)</td>
+	</tr><tr data-calllv="22214" data-cbbc-code="56774" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,214.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56774"><span class="bull">56774</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56774">0.062</td>
+		<td class="quick-search__ask table__td" id="ask-56774">0.063</td>
+		<td class="quick-search__gearing table__td pr-3">36.1倍</td>
+		<td class="quick-search__calllvdiff table__td">559.48點(2.5%)</td>
+	</tr><tr data-calllv="22100" data-cbbc-code="58264" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/58264"><span class="bull">58264</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-star.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-58264">0.075</td>
+		<td class="quick-search__ask table__td" id="ask-58264">0.076</td>
+		<td class="quick-search__gearing table__td pr-3">30.0倍</td>
+		<td class="quick-search__calllvdiff table__td">673.48點(3.0%)</td>
+	</tr><tr data-calllv="22054" data-cbbc-code="56000" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,054.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/56000"><span class="bull">56000</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-56000">0.080</td>
+		<td class="quick-search__ask table__td" id="ask-56000">0.081</td>
+		<td class="quick-search__gearing table__td pr-3">28.1倍</td>
+		<td class="quick-search__calllvdiff table__td">719.48點(3.2%)</td>
+	</tr><tr data-calllv="22000" data-cbbc-code="55201" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">22,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55201"><span class="bull">55201</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55201">0.086</td>
+		<td class="quick-search__ask table__td" id="ask-55201">0.087</td>
+		<td class="quick-search__gearing table__td pr-3">26.2倍</td>
+		<td class="quick-search__calllvdiff table__td">773.48點(3.4%)</td>
+	</tr><tr data-calllv="21900" data-cbbc-code="55672" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55672"><span class="bull">55672</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-moon.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55672">0.097</td>
+		<td class="quick-search__ask table__td" id="ask-55672">0.098</td>
+		<td class="quick-search__gearing table__td pr-3">23.2倍</td>
+		<td class="quick-search__calllvdiff table__td">873.48點(3.8%)</td>
+	</tr><tr data-calllv="21800" data-cbbc-code="55999" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55999"><span class="bull">55999</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-55999">0.107</td>
+		<td class="quick-search__ask table__td" id="ask-55999">0.108</td>
+		<td class="quick-search__gearing table__td pr-3">21.1倍</td>
+		<td class="quick-search__calllvdiff table__td">973.48點(4.3%)</td>
+	</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">21,714.37 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">1個月低位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">21,714.37 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">3個月低位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr class="non-cbbc">
+			<td class="quick-search__range py-0 bg-brown table__td">21,714.37 </td>
+			<td class="quicksearch__border-box py-0  table__td" colspan="6">
+				<div class="row p-0 mx-1">
+					<div class="border-dashed col-auto-line"></div>
+					<div class="quicksearch__border-text col-auto">52星期低位</div>
+					<div class="border-dashed col-auto-line"></div>
+				</div>
+			</td>
+		</tr><tr data-calllv="21700" data-cbbc-code="67617" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67617"><span class="bull">67617</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-moon.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-67617">0.116</td>
+		<td class="quick-search__ask table__td" id="ask-67617">0.118</td>
+		<td class="quick-search__gearing table__td pr-3">19.3倍</td>
+		<td class="quick-search__calllvdiff table__td">1,073.48點(4.7%)</td>
+	</tr><tr data-calllv="21650" data-cbbc-code="68356" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,650.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68356"><span class="bull">68356</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68356">0.124</td>
+		<td class="quick-search__ask table__td" id="ask-68356">0.125</td>
+		<td class="quick-search__gearing table__td pr-3">18.2倍</td>
+		<td class="quick-search__calllvdiff table__td">1,123.48點(4.9%)</td>
+	</tr><tr data-calllv="21600" data-cbbc-code="68070" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68070"><span class="bull">68070</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68070">0.129</td>
+		<td class="quick-search__ask table__td" id="ask-68070">0.130</td>
+		<td class="quick-search__gearing table__td pr-3">17.5倍</td>
+		<td class="quick-search__calllvdiff table__td">1,173.48點(5.2%)</td>
+	</tr><tr data-calllv="21562" data-cbbc-code="66689" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,562.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66689"><span class="bull">66689</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66689">0.137</td>
+		<td class="quick-search__ask table__td" id="ask-66689">0.138</td>
+		<td class="quick-search__gearing table__td pr-3">16.5倍</td>
+		<td class="quick-search__calllvdiff table__td">1,211.48點(5.3%)</td>
+	</tr><tr data-calllv="21500" data-cbbc-code="67618" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67618"><span class="bull">67618</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67618">0.139</td>
+		<td class="quick-search__ask table__td" id="ask-67618">0.140</td>
+		<td class="quick-search__gearing table__td pr-3">16.3倍</td>
+		<td class="quick-search__calllvdiff table__td">1,273.48點(5.6%)</td>
+	</tr><tr data-calllv="21450" data-cbbc-code="68461" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68461"><span class="bull">68461</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68461">0.142</td>
+		<td class="quick-search__ask table__td" id="ask-68461">0.144</td>
+		<td class="quick-search__gearing table__td pr-3">15.8倍</td>
+		<td class="quick-search__calllvdiff table__td">1,323.48點(5.8%)</td>
+	</tr><tr data-calllv="21398" data-cbbc-code="66271" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,398.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66271"><span class="bull">66271</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66271">0.150</td>
+		<td class="quick-search__ask table__td" id="ask-66271">0.152</td>
+		<td class="quick-search__gearing table__td pr-3">15.0倍</td>
+		<td class="quick-search__calllvdiff table__td">1,375.48點(6.0%)</td>
+	</tr><tr data-calllv="21350" data-cbbc-code="66114" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66114"><span class="bull">66114</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66114">0.153</td>
+		<td class="quick-search__ask table__td" id="ask-66114">0.154</td>
+		<td class="quick-search__gearing table__td pr-3">14.8倍</td>
+		<td class="quick-search__calllvdiff table__td">1,423.48點(6.3%)</td>
+	</tr><tr data-calllv="21300" data-cbbc-code="66675" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66675"><span class="bull">66675</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66675">0.160</td>
+		<td class="quick-search__ask table__td" id="ask-66675">0.161</td>
+		<td class="quick-search__gearing table__td pr-3">14.1倍</td>
+		<td class="quick-search__calllvdiff table__td">1,473.48點(6.5%)</td>
+	</tr><tr data-calllv="21250" data-cbbc-code="67624" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,250.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67624"><span class="bull">67624</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67624">0.170</td>
+		<td class="quick-search__ask table__td" id="ask-67624">0.171</td>
+		<td class="quick-search__gearing table__td pr-3">13.3倍</td>
+		<td class="quick-search__calllvdiff table__td">1,523.48點(6.7%)</td>
+	</tr><tr data-calllv="21200" data-cbbc-code="66272" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66272"><span class="bull">66272</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66272">0.171</td>
+		<td class="quick-search__ask table__td" id="ask-66272">0.172</td>
+		<td class="quick-search__gearing table__td pr-3">13.2倍</td>
+		<td class="quick-search__calllvdiff table__td">1,573.48點(6.9%)</td>
+	</tr><tr data-calllv="21150" data-cbbc-code="66115" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,150.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66115"><span class="bull">66115</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66115">0.173</td>
+		<td class="quick-search__ask table__td" id="ask-66115">0.174</td>
+		<td class="quick-search__gearing table__td pr-3">13.1倍</td>
+		<td class="quick-search__calllvdiff table__td">1,623.48點(7.1%)</td>
+	</tr><tr data-calllv="21100" data-cbbc-code="65836" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65836"><span class="bull">65836</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65836">0.180</td>
+		<td class="quick-search__ask table__td" id="ask-65836">0.182</td>
+		<td class="quick-search__gearing table__td pr-3">12.5倍</td>
+		<td class="quick-search__calllvdiff table__td">1,673.48點(7.3%)</td>
+	</tr><tr data-calllv="21050" data-cbbc-code="66683" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66683"><span class="bull">66683</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66683">0.185</td>
+		<td class="quick-search__ask table__td" id="ask-66683">0.186</td>
+		<td class="quick-search__gearing table__td pr-3">12.2倍</td>
+		<td class="quick-search__calllvdiff table__td">1,723.48點(7.6%)</td>
+	</tr><tr data-calllv="21000" data-cbbc-code="65428" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">21,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65428"><span class="bull">65428</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65428">0.191</td>
+		<td class="quick-search__ask table__td" id="ask-65428">0.193</td>
+		<td class="quick-search__gearing table__td pr-3">11.8倍</td>
+		<td class="quick-search__calllvdiff table__td">1,773.48點(7.8%)</td>
+	</tr><tr data-calllv="20950" data-cbbc-code="66279" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,950.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66279"><span class="bull">66279</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66279">0.196</td>
+		<td class="quick-search__ask table__td" id="ask-66279">0.197</td>
+		<td class="quick-search__gearing table__td pr-3">11.6倍</td>
+		<td class="quick-search__calllvdiff table__td">1,823.48點(8.0%)</td>
+	</tr><tr data-calllv="20900" data-cbbc-code="66122" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,900.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66122"><span class="bull">66122</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66122">0.198</td>
+		<td class="quick-search__ask table__td" id="ask-66122">0.200</td>
+		<td class="quick-search__gearing table__td pr-3">11.4倍</td>
+		<td class="quick-search__calllvdiff table__td">1,873.48點(8.2%)</td>
+	</tr><tr data-calllv="20850" data-cbbc-code="68459" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,850.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68459"><span class="bull">68459</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68459">0.210</td>
+		<td class="quick-search__ask table__td" id="ask-68459">0.211</td>
+		<td class="quick-search__gearing table__td pr-3">10.8倍</td>
+		<td class="quick-search__calllvdiff table__td">1,923.48點(8.4%)</td>
+	</tr><tr data-calllv="20800" data-cbbc-code="65427" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65427"><span class="bull">65427</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65427">0.215</td>
+		<td class="quick-search__ask table__td" id="ask-65427">0.216</td>
+		<td class="quick-search__gearing table__td pr-3">10.5倍</td>
+		<td class="quick-search__calllvdiff table__td">1,973.48點(8.7%)</td>
+	</tr><tr data-calllv="20750" data-cbbc-code="68561" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,750.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/68561"><span class="bull">68561</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-68561">0.220</td>
+		<td class="quick-search__ask table__td" id="ask-68561">0.222</td>
+		<td class="quick-search__gearing table__td pr-3">10.3倍</td>
+		<td class="quick-search__calllvdiff table__td">2,023.48點(8.9%)</td>
+	</tr><tr data-calllv="20681" data-cbbc-code="64615" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,681.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64615"><span class="bull">64615</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64615">0.237</td>
+		<td class="quick-search__ask table__td" id="ask-64615">0.238</td>
+		<td class="quick-search__gearing table__td pr-3">9.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,092.48點(9.2%)</td>
+	</tr><tr data-calllv="20600" data-cbbc-code="65018" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65018"><span class="bull">65018</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65018">0.244</td>
+		<td class="quick-search__ask table__td" id="ask-65018">0.245</td>
+		<td class="quick-search__gearing table__td pr-3">9.3倍</td>
+		<td class="quick-search__calllvdiff table__td">2,173.48點(9.5%)</td>
+	</tr><tr data-calllv="20550" data-cbbc-code="66118" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,550.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66118"><span class="bull">66118</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66118">0.243</td>
+		<td class="quick-search__ask table__td" id="ask-66118">0.244</td>
+		<td class="quick-search__gearing table__td pr-3">9.3倍</td>
+		<td class="quick-search__calllvdiff table__td">2,223.48點(9.8%)</td>
+	</tr><tr data-calllv="20500" data-cbbc-code="65429" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/65429"><span class="bull">65429</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-65429">0.250</td>
+		<td class="quick-search__ask table__td" id="ask-65429">0.260</td>
+		<td class="quick-search__gearing table__td pr-3">8.8倍</td>
+		<td class="quick-search__calllvdiff table__td">2,273.48點(10.0%)</td>
+	</tr><tr data-calllv="20450" data-cbbc-code="55697" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,450.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55697"><span class="bull">55697</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55697">0.127</td>
+		<td class="quick-search__ask table__td" id="ask-55697">0.128</td>
+		<td class="quick-search__gearing table__td pr-3">8.9倍</td>
+		<td class="quick-search__calllvdiff table__td">2,323.48點(10.2%)</td>
+	</tr><tr data-calllv="20404" data-cbbc-code="62937" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,404.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62937"><span class="bull">62937</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62937">0.265</td>
+		<td class="quick-search__ask table__td" id="ask-62937">0.270</td>
+		<td class="quick-search__gearing table__td pr-3">8.4倍</td>
+		<td class="quick-search__calllvdiff table__td">2,369.48點(10.4%)</td>
+	</tr><tr data-calllv="20350" data-cbbc-code="66117" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,350.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66117"><span class="bull">66117</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66117">0.260</td>
+		<td class="quick-search__ask table__td" id="ask-66117">0.265</td>
+		<td class="quick-search__gearing table__td pr-3">8.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,423.48點(10.6%)</td>
+	</tr><tr data-calllv="20300" data-cbbc-code="64613" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64613"><span class="bull">64613</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64613">0.275</td>
+		<td class="quick-search__ask table__td" id="ask-64613">0.285</td>
+		<td class="quick-search__gearing table__td pr-3">8.0倍</td>
+		<td class="quick-search__calllvdiff table__td">2,473.48點(10.9%)</td>
+	</tr><tr data-calllv="20264" data-cbbc-code="64143" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,264.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64143"><span class="bull">64143</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64143">0.290</td>
+		<td class="quick-search__ask table__td" id="ask-64143">0.295</td>
+		<td class="quick-search__gearing table__td pr-3">7.7倍</td>
+		<td class="quick-search__calllvdiff table__td">2,509.48點(11.0%)</td>
+	</tr><tr data-calllv="20200" data-cbbc-code="62939" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62939"><span class="bull">62939</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62939">0.290</td>
+		<td class="quick-search__ask table__td" id="ask-62939">0.300</td>
+		<td class="quick-search__gearing table__td pr-3">7.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,573.48點(11.3%)</td>
+	</tr><tr data-calllv="20140" data-cbbc-code="63803" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,140.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/63803"><span class="bull">63803</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-63803">0.300</td>
+		<td class="quick-search__ask table__td" id="ask-63803">0.305</td>
+		<td class="quick-search__gearing table__td pr-3">7.5倍</td>
+		<td class="quick-search__calllvdiff table__td">2,633.48點(11.6%)</td>
+	</tr><tr data-calllv="20100" data-cbbc-code="64151" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,100.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64151"><span class="bull">64151</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64151">0.300</td>
+		<td class="quick-search__ask table__td" id="ask-64151">0.305</td>
+		<td class="quick-search__gearing table__td pr-3">7.5倍</td>
+		<td class="quick-search__calllvdiff table__td">2,673.48點(11.7%)</td>
+	</tr><tr data-calllv="20050" data-cbbc-code="66120" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,050.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/66120"><span class="bull">66120</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-66120">0.310</td>
+		<td class="quick-search__ask table__td" id="ask-66120">0.315</td>
+		<td class="quick-search__gearing table__td pr-3">7.2倍</td>
+		<td class="quick-search__calllvdiff table__td">2,723.48點(12.0%)</td>
+	</tr><tr data-calllv="20000" data-cbbc-code="62943" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">20,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62943"><span class="bull">62943</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62943">0.315</td>
+		<td class="quick-search__ask table__td" id="ask-62943">0.320</td>
+		<td class="quick-search__gearing table__td pr-3">7.1倍</td>
+		<td class="quick-search__calllvdiff table__td">2,773.48點(12.2%)</td>
+	</tr><tr data-calllv="19950" data-cbbc-code="55699" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,950.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55699"><span class="bull">55699</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55699">0.153</td>
+		<td class="quick-search__ask table__td" id="ask-55699">0.154</td>
+		<td class="quick-search__gearing table__td pr-3">7.4倍</td>
+		<td class="quick-search__calllvdiff table__td">2,823.48點(12.4%)</td>
+	</tr><tr data-calllv="19800" data-cbbc-code="62958" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/62958"><span class="bull">62958</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-62958">0.330</td>
+		<td class="quick-search__ask table__td" id="ask-62958">0.345</td>
+		<td class="quick-search__gearing table__td pr-3">6.6倍</td>
+		<td class="quick-search__calllvdiff table__td">2,973.48點(13.1%)</td>
+	</tr><tr data-calllv="19500" data-cbbc-code="64120" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,500.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/64120"><span class="bull">64120</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-64120">0.365</td>
+		<td class="quick-search__ask table__td" id="ask-64120">0.370</td>
+		<td class="quick-search__gearing table__td pr-3">6.2倍</td>
+		<td class="quick-search__calllvdiff table__td">3,273.48點(14.4%)</td>
+	</tr><tr data-calllv="19400" data-cbbc-code="55704" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,400.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/55704"><span class="bull">55704</span> <span class="bull">牛</span></a><i><img src="/app/home/images/icon-two.svg" style="height:100%;"></i></td>
+		<td class="quick-search__bid table__td" id="bid-55704">0.179</td>
+		<td class="quick-search__ask table__td" id="ask-55704">0.183</td>
+		<td class="quick-search__gearing table__td pr-3">6.2倍</td>
+		<td class="quick-search__calllvdiff table__td">3,373.48點(14.8%)</td>
+	</tr><tr data-calllv="19200" data-cbbc-code="67422" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,200.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67422"><span class="bull">67422</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67422">0.395</td>
+		<td class="quick-search__ask table__td" id="ask-67422">0.410</td>
+		<td class="quick-search__gearing table__td pr-3">5.6倍</td>
+		<td class="quick-search__calllvdiff table__td">3,573.48點(15.7%)</td>
+	</tr><tr data-calllv="19000" data-cbbc-code="67148" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">19,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67148"><span class="bull">67148</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67148">0.390</td>
+		<td class="quick-search__ask table__td" id="ask-67148">0.415</td>
+		<td class="quick-search__gearing table__td pr-3">5.5倍</td>
+		<td class="quick-search__calllvdiff table__td">3,773.48點(16.6%)</td>
+	</tr><tr data-calllv="18800" data-cbbc-code="67699" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">18,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67699"><span class="bull">67699</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67699">0.415</td>
+		<td class="quick-search__ask table__td" id="ask-67699">0.440</td>
+		<td class="quick-search__gearing table__td pr-3">5.2倍</td>
+		<td class="quick-search__calllvdiff table__td">3,973.48點(17.4%)</td>
+	</tr><tr data-calllv="18600" data-cbbc-code="60878" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">18,600.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/60878"><span class="bull">60878</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-60878">0.435</td>
+		<td class="quick-search__ask table__td" id="ask-60878">0.460</td>
+		<td class="quick-search__gearing table__td pr-3">5.0倍</td>
+		<td class="quick-search__calllvdiff table__td">4,173.48點(18.3%)</td>
+	</tr><tr data-calllv="18300" data-cbbc-code="50626" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">18,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/50626"><span class="bull">50626</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-50626">0.480</td>
+		<td class="quick-search__ask table__td" id="ask-50626">0.510</td>
+		<td class="quick-search__gearing table__td pr-3">4.5倍</td>
+		<td class="quick-search__calllvdiff table__td">4,473.48點(19.6%)</td>
+	</tr><tr data-calllv="18000" data-cbbc-code="50277" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">18,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/50277"><span class="bull">50277</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-50277">0.480</td>
+		<td class="quick-search__ask table__td" id="ask-50277">0.510</td>
+		<td class="quick-search__gearing table__td pr-3">4.5倍</td>
+		<td class="quick-search__calllvdiff table__td">4,773.48點(21.0%)</td>
+	</tr><tr data-calllv="17700" data-cbbc-code="50276" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">17,700.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/50276"><span class="bull">50276</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-50276">0.500</td>
+		<td class="quick-search__ask table__td" id="ask-50276">0.550</td>
+		<td class="quick-search__gearing table__td pr-3">4.1倍</td>
+		<td class="quick-search__calllvdiff table__td">5,073.48點(22.3%)</td>
+	</tr><tr data-calllv="17300" data-cbbc-code="50006" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">17,300.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/50006"><span class="bull">50006</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-50006">0.540</td>
+		<td class="quick-search__ask table__td" id="ask-50006">0.590</td>
+		<td class="quick-search__gearing table__td pr-3">3.9倍</td>
+		<td class="quick-search__calllvdiff table__td">5,473.48點(24.0%)</td>
+	</tr><tr data-calllv="17000" data-cbbc-code="69705" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">17,000.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/69705"><span class="bull">69705</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-69705">0.570</td>
+		<td class="quick-search__ask table__td" id="ask-69705">0.620</td>
+		<td class="quick-search__gearing table__td pr-3">3.7倍</td>
+		<td class="quick-search__calllvdiff table__td">5,773.48點(25.4%)</td>
+	</tr><tr data-calllv="16800" data-cbbc-code="67673" data-wtype="bull">
+		<td class="quick-search__range table__td quick-search__picks_green">16,800.00 </td>
+		<td class="quick-search__picks table__td"><a href="/tc/cbbc/terms/code/67673"><span class="bull">67673</span> <span class="bull">牛</span></a></td>
+		<td class="quick-search__bid table__td" id="bid-67673">0.590</td>
+		<td class="quick-search__ask table__td" id="ask-67673">0.670</td>
+		<td class="quick-search__gearing table__td pr-3">3.4倍</td>
+		<td class="quick-search__calllvdiff table__td">5,973.48點(26.2%)</td>
+	</tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row mt-1 icon-label"><div class="col-auto pr-0 py-1"><div class="os__icon os__icon-bull">即市牛證成交密集區</div></div><div class="col-auto pr-0 py-1"><div class="os__icon os__icon-bear">即市熊證成交密集區</div></div><div class="col-auto pr-0 py-1"><div class="os__icon os__icon-star">即市熱門</div></div><div class="col-auto pr-0 py-1"><div class="os__icon os__icon-moon">信證過市精選 (系統參考近期波幅數據所揀選)</div></div><div class="col-auto pr-0 py-1"><div class="os__icon os__icon-two">換股比率 20,000:1</div></div></div>
+
+                        <div class="time mt-4">
+                            <div class="row flex-space">
+                                <div class="col-auto">最後更新時間: <time class="stime">2026-12-31 16:35</time>(15分鐘延遲)</div>
+                                <div class="col-auto realtime">*以上數據於<time id="clsa-cbbc-stime">2026-12-31 16:35:00</time>自動更新<br>(即時報價僅供參考，或因網絡問題有所延遲)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 mt-md-4 mt-xl-0 mt-5">
+                <div class="card-none card-md">
+                    <div class="card-body p-0 p-md-3 right-data">
+                        <div class="btn-group" id="right-menu">
+                            <a class="btn btn-nav active" mobile-content-target="chart">
+                                <h2>圖表走勢</h2>
+                            </a>
+                            <a class="btn btn-nav" mobile-content-target="os-map">
+                                <h2>街貨分布圖</h2>
+                            </a>
+                            <a class="btn btn-nav" mobile-content-target="money-flow">
+                                <h2>資金流</h2>
+                            </a>
+                        </div>
+                        <div class="hr hr__red nmargin mt-3 d-none d-md-block"></div>
+
+                        <div class="tab" content-type="chart">
+                            <div class="row flex-middle gx-3">
+                                <div class="col-12">
+                                    <div class="row flex-middle gx-md-3 gx-2 mt-2">
+                                        <div class="col-auto">
+                                            <div class="btn-group" id="period">
+                                                <div class="btn btn-pill mr-1" data-value="day">即市</div>
+                                                <div class="btn btn-pill mr-1" data-value="1 week">1星期</div>
+                                                <div class="btn btn-pill mr-1" data-value="1 month">1個月</div>
+                                                <div class="btn btn-pill mr-1" data-value="3 month">3個月</div>
+                                                <div class="btn btn-pill mr-1 active" data-value="52 week">52週</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 pb-0 pt-2">
+                                    <div class="row quicksearch-moving-average px-3" style="align-items: center;">
+                                        <div class="col-auto pl-1 pr-0">
+                                            <span class="fs-2"> 移動平均線</span>
+                                        </div>
+                                        <div class="col-md-auto col option-view1 pl-1">
+                                            <div class="btn-group chart_ma drag-area" id="sma">
+                                                <div class="btn btn-pill multi hv-label ma10 mr-1" data-ma="10" data-color="#3CCCD6">10天</div>
+                                                <div class="btn btn-pill multi hv-label ma20 mr-1" data-ma="20" data-color="#FFC107">20天</div>
+                                                <div class="btn btn-pill multi hv-label ma50 mr-1" data-ma="50" data-color="#D40A0E">50天</div>
+                                                <div class="btn btn-pill multi hv-label ma100 mr-1" data-ma="100" data-color="#B945E2">100天</div>
+                                                <div class="btn btn-pill multi hv-label ma200" data-ma="250" data-color="#D2D2D2">250天</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-auto ml-md-auto pl-1 mt-2 mt-md-0">
+                                            <div class="col-auto p-0">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="checkbox" id="turnover-visible" checked>
+                                                    <label class="fs-2" for="turnover-visible">大市成交額</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row flex-middle gx-3">
+                                        <div class="row ml-0 mt-2 mt-1">
+                                            <div class="row px-3 col-auto">
+                                                <div class="col-auto p-0" id="chartx-text"></div>
+                                                <div class="col-auto pl-3 pr-0">成交額:<label id="to-text"></label></div>
+                                            </div>
+                                            <div class="row px-3 col-auto mt-1 mt-md-0 ml-md-1">
+                                                <div class="col-auto p-0">開:<label id="ohlc-text-o"></label></div>
+                                                <div class="col-auto pl-3 pr-0">高:<label id="ohlc-text-h"></label></div>
+                                                <div class="col-auto pl-3 pr-0">低:<label id="ohlc-text-l"></label></div>
+                                                <div class="col-auto pl-3 pr-0">收:<label id="ohlc-text-c"></label></div>
+                                            </div>
+                                            <div class="row col-12 gx-2 mt-1 mt-md-0">
+                                                <div class="col-auto p-0">移動平均線:</div>
+                                                <div class="col-auto">(10) <label id="sma10-text"></label></div>
+                                                <div class="col-auto">(20) <label id="sma20-text"></label></div>
+                                                <div class="col-auto">(50) <label id="sma50-text"></label></div>
+                                                <div class="col-auto">(100) <label id="sma100-text"></label></div>
+                                                <div class="col-auto">(250) <label id="sma250-text"></label></div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row pb-2 pt-2">
+                                        <div class="quick-search-chart" id="quick-intraday-chart"></div>
+                                        <div class="quick-search-chart" id="quick-intra_hist-chart"></div>
+                                        <div class="quick-search-chart" id="quick-history-chart"></div>
+                                    </div>
+                                </div>
+
+                                <hr class="mt-5" style=" color: #4d4d4d;">
+
+                                <div class="row d-flex">
+                                    <div class="col-md-6 mt-3">
+                                        <h3 class="volatility__table-title fs-4 mb-3 fw-600">參考波幅</h3>
+                                        <table class="table e-table hv-border bg-white">
+                                            <thead>
+                                                <tr>
+                                                    <th nowrap class="table__th">週期</th>
+                                                    <th nowrap class="table__th">最低</th>
+                                                    <th nowrap class="table__th">最高</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="table__td">1星期:</td>
+                                                    <td class="table__td">22,330.91</td>
+                                                    <td class="table__td">22,797.34</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="table__td">1個月:</td>
+                                                    <td class="table__td">21,714.37</td>
+                                                    <td class="table__td">22,949.09</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="table__td">3個月:</td>
+                                                    <td class="table__td">21,714.37</td>
+                                                    <td class="table__td">24,871.92</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="table__td">52週:</td>
+                                                    <td class="table__td">21,714.37</td>
+                                                    <td class="table__td">28,056.10</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6 mt-3">
+                                        <div class="row flex-middle gx-md-3 gx-2">
+                                            <div class="col-auto">
+                                                <span class="fs-4 mb-3 fw-600">波幅數據:</span>
+                                            </div>
+                                            <div class="col-auto ml-xxl-auto">
+                                                <div class="btn-group" id="vday">
+                                                    <div class="btn btn-pill" data-day="5">5天</div><div class="btn btn-pill" data-day="10">10天</div><div class="btn btn-pill" data-day="20">20天</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="table-container">
+                                            <table class="table e-table hv-border bg-white" id="volatility">
+                                                <tbody data-content="volatility5">
+				<tr>
+					<td class="table__td">最大即市波幅:</td>
+					<td class="table__td">375.60點</td>
+				</tr>
+				<tr>
+					<td class="table__td">平均單日波幅:</td>
+					<td class="table__td">258.22點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大高開幅度:</td>
+					<td class="table__td">168.65點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大低開幅度:</td>
+					<td class="table__td">150.11點</td>
+				</tr>
+			</tbody><tbody data-content="volatility10">
+				<tr>
+					<td class="table__td">最大即市波幅:</td>
+					<td class="table__td">435.30點</td>
+				</tr>
+				<tr>
+					<td class="table__td">平均單日波幅:</td>
+					<td class="table__td">255.41點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大高開幅度:</td>
+					<td class="table__td">192.22點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大低開幅度:</td>
+					<td class="table__td">150.11點</td>
+				</tr>
+			</tbody><tbody data-content="volatility20">
+				<tr>
+					<td class="table__td">最大即市波幅:</td>
+					<td class="table__td">435.30點</td>
+				</tr>
+				<tr>
+					<td class="table__td">平均單日波幅:</td>
+					<td class="table__td">261.31點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大高開幅度:</td>
+					<td class="table__td">192.22點</td>
+				</tr>
+				<tr>
+					<td class="table__td">最大低開幅度:</td>
+					<td class="table__td">380.33點</td>
+				</tr>
+			</tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab" content-type="os-map">
+                            <div class="row flex-middle gx-3 mt-3">
+                                <div class="col-auto col-lg-4">
+                                    <select name="date" title="過往記錄" id="date" class="selector line-md-1">
+                                        <option value="" selected>最新</option>
+                                        <option value="2026-12-30">2026-12-30</option><option value="2026-12-29">2026-12-29</option><option value="2026-12-28">2026-12-28</option><option value="2026-12-24">2026-12-24</option>
+                                    </select>
+                                </div>
+                                <div class="col-auto col-lg-3">
+                                    <select name="spread" title="指數區域" id="spread" class="selector line-md-1">
+                                        <option value="" selected>100</option>
+                                        <option value="1">200</option>
+                                        <option value="2">500</option>
+                                        <option value="3">1000</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-auto col-xl-12 col-xxl-auto ml-md-auto mt-2 mt-md-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="showko" checked>
+                                        <label class="form-check-label" for="showko">
+                                            顯示已收回
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row flex-space mt-3 mb-1 gx-0 fs-1 fs-md-2">
+                                <div class="col-auto">
+                                    牛證街貨
+                                </div>
+                                <div class="col-auto text-dark-blue fs-2">
+                                    - <label class="underlying-name"></label>牛熊證<label class="eq-unit-text"></label>比例 -
+                                </div>
+                                <div class="col-auto">
+                                    熊證街貨
+                                </div>
+                            </div>
+                            <div class="radio-bar row mt-0 mt-md-1 m-0 mt-md-0">
+                                <div class="radio-bar__bar bar-left col-auto locked bull">
+                                    <div class="radio-bar__text"> </div>
+                                </div>
+                                <div class="radio-bar__bar bar-right col bear">
+                                    <div class="radio-bar__text"> </div>
+                                </div>
+                            </div>
+                            <div class="row flex-space mt-1 mt-md-2 gx-0 fs-1 fs-md-2">
+                                <div class="col-auto" id="diff_bull">
+                                </div>
+                                <div class="col-auto">
+                                    (以<label class="equivalent-text"></label>計算)
+                                </div>
+                                <div class="col-auto" id="diff_bear">
+                                </div>
+                            </div>
+                            <div class="cbbc-os-map mt-md-3 mt-2">
+                                <div class="cbbc-os-map__popup" style="display: none; top: 53.5px;">
+                                    <p class="small m-0"><label class="calllv-text"></label>:-<br class="d-md-none"><br>街貨量:百萬份<br><label class="equivalent-text"></label>:</p>
+                                </div>
+                                <div class="cbbc-os-map__scroll-box locked">
+                                    <table class="cbbc-os-map__box" id="os_map">
+                                        <colgroup class="d-none d-md-table-column-group">
+                                            <col style="width: 110px">
+                                            <col>
+                                            <col style="width: 100px">
+                                            <col style="width: 100px">
+                                            <col style="width: 60px">
+                                        </colgroup>
+                                        <colgroup class="d-md-none">
+                                            <col style="width: 60px;">
+                                            <col>
+                                            <col style="width: 85px;">
+                                            <col style="width: 60px;">
+                                            <col style="width: 38px;">
+                                        </colgroup>
+                                        <thead>
+                                            <tr>
+                                                <th class="cbbc-os-map__th cbbc-os-map__range"><label class="calllv-text"></label><br class="d-md-none">區域</th>
+                                                <th class="cbbc-os-map__th pl-0 pl-md-0" colspan="2"><label class="equivalent-text"></label><br class="d-md-none">[括號內為一日變化]</th>
+                                                <th class="cbbc-os-map__th">信證<br class="d-md-none">精選</th>
+                                                <th class="cbbc-os-map__th ta-right">實際<br class="d-md-none">槓桿</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="cbbc-os-map__tbody bear">
+                                        </tbody>
+                                        <tbody class="cbbc-os-map__tbody">
+                                            <tr>
+                                                <td colspan="5" class="cbbc-os-map__middle-row">
+                                                    <div class="row gx-0 flex-middle px-3 px-md-0">
+                                                        <div class="col-auto">
+                                                            現價 *
+                                                        </div>
+                                                        <div class="col-auto ml-4 ml-md-2">
+                                                            <label id="last"></label><br class="d-md-none"> <span id="change" class="up"></span>
+                                                        </div>
+                                                        <div class="col-auto ml-auto border-left pl-3 py-2">
+                                                            上午最高/低: <label id="last_am"></label><br class=" d-lg-block d-xxl-none"><span class="pl-xxl-3">下午最高/低: <label id="last_pm"></label></span>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                        <tbody class="cbbc-os-map__tbody bull">
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-auto">
+                                    <div class="chart__label red">
+                                        熊證街貨
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="chart__label blue">
+                                        牛證街貨
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <div class="row flex-space">
+                                    <div class="col-auto">最後更新時間: <time class="os-map"></time>(15分鐘延遲)</div>
+                                    <div class="col-auto">*現價更新時間為 <time class="underlying"></time>(15分鐘延遲)</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab" content-type="money-flow">
+                            <div class="row mt-2 flex-space">
+                                <div class="col-auto">
+                                    <div class="row flex-middle gx-md-3 gx-2">
+                                        <div class="col-auto">
+                                            <span class="fs-1 fs-md-2">日數:</span>
+                                        </div>
+                                        <div class="col-auto">
+                                            <div class="btn-group" id="day-tab2">
+                                                <div class="btn btn-pill mr-1 active" data-day="5">5日</div>
+                                                <div class="btn btn-pill mr-1" data-day="10">10日</div>
+                                                <div class="btn btn-pill mr-1" data-day="month">最近一個月</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="row flex-middle gx-md-3 gx-2">
+                                        <div class="col-auto">
+                                            <span class="fs-1 fs-md-2">類型:</span>
+                                        </div>
+                                        <div class="col-md-auto">
+                                            <div class="btn-group" id="type">
+                                                <div class="btn btn-pill mr-1 active" data-type="long">好倉</div>
+                                                <div class="btn btn-pill mr-1" data-type="short">淡倉</div>
+                                                <div class="btn btn-pill mr-1" data-type="call">認購</div>
+                                                <div class="btn btn-pill mr-1" data-type="bull">牛證</div>
+                                                <div class="btn btn-pill mr-1" data-type="put">認沽</div>
+                                                <div class="btn btn-pill mr-1" data-type="bear">熊證</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row my-3">
+                                <div class="col-md-auto col">
+                                    <div class="row">
+                                        <div class="col-auto">
+                                            <div class="row">
+                                                <div class="col-auto">
+                                                    <div class="chart__label blue">
+                                                        流入金額
+                                                    </div>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="chart__label orange">
+                                                        流出金額
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-auto mt-1 mt-md-0">
+                                                    <div class="chart__label green">
+                                                        相關資產價格
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-auto col ml-auto">
+                                    <span class="fw-600 fs-2">期間淨變化: <label id="total_mflow"></label></span>
+                                </div>
+                            </div>
+                            <div id="mflow_chart"></div>
+                            <div class="table-container mt-3">
+                                <div class="h-scroll">
+                                    <table class="table e-table hv-border bg-white" id="mflow_table">
+                                        <thead>
+                                            <tr>
+                                                <th nowrap class="table__th  pl-3">
+                                                    交易日
+                                                </th>
+                                                <th nowrap class="table__th">
+                                                    <label id="type_text"></label>資金流向<br class="d-md-none">(百萬)
+                                                </th>
+                                                <th nowrap class="table__th">
+                                                    股價(<span id="curr"></span>)
+                                                </th>
+                                                <th nowrap class="table__th">
+                                                    股價變化%
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="fs-1 mt-2 ta-right">
+                                    最後更新時間 <time></time>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<style>
+    .scrolling {
+        overflow-y: auto;
+        max-height: 660px;
+    }
+
+    /* cbbc */
+    .tab[content-type="os-ratio"] {
+        display: flex;
+    }
+
+    .cbbc-os-map__tbody td {
+        color: #000;
+    }
+
+    .os-chart-box {
+        height: 360px;
+    }
+
+    .table-container.block-loading {
+        min-height: 260px
+    }
+
+    @media (max-width: 767px) {
+        .table.bg-white .table__th,
+        .table.bg-white .table__td {
+            background: #f5f5f5 !important;
+            font-size: 12px !important;
+        }
+
+        .tab[content-type="os-ratio"],
+        [content-type="os-ratio"] {
+            display: none;
+        }
+
+        .btn.btn-nav {
+            padding: 0 0.7rem;
+        }
+
+        .main-title {
+            font-size: 24px;
+        }
+
+        .cbbc-os-map__tbody tr>td:last-child {
+            padding-right: .3rem
+        }
+    }
+
+    [for="showko"] {
+        position: relative;
+        padding-left: 20px;
+    }
+
+    [for="showko"]:before {
+        position: absolute;
+        left: 1px;
+        width: 13px;
+        height: 13px;
+        top: 0px;
+        content: "";
+        background: #d2d2d2;
+    }
+
+    /* money-flow */
+    .h-scroll {
+        height: 200px;
+        overflow-y: auto;
+    }
+
+    .e-table th {
+        position: sticky;
+        top: 0;
+    }
+
+    #mflow_chart {
+        height: 320px;
+    }
+
+    .money-flow-chart__container {
+        min-height: 272px;
+    }
+
+    @media (max-width: 1500px) {
+        #mflow_table br {
+            display: block !important
+        }
+
+        #mflow_table .table-focus {
+            display: block;
+            margin: 0;
+        }
+
+        #mflow_table .table-focus+.table-focus {
+            margin-top: 3px;
+        }
+    }
+
+    @media (max-width: 1400px) {
+        .h-scroll {
+            max-height: none;
+            height: auto;
+            overflow-y: unset;
+        }
+    }
+
+    @media (max-width: 767px) {
+        #mflow_chart {
+            height: 200px;
+        }
+
+        .money-flow-chart__container {
+            min-height: 123px;
+            padding-top: 5px !important
+        }
+
+        .money-flow-chart__container>div:nth-child(n+7):not(.loading-block) {
+            display: none;
+        }
+
+        .table.bg-white .table__th,
+        .table.bg-white .table__td {
+            background: #f4f4f4 !important
+        }
+
+        .btn.btn-nav {
+            height: 32px;
+            padding: 0 0.75rem;
+            font-size: 12px;
+            box-shadow: none;
+            color: #000;
+        }
+
+        #main-tab {
+            margin-top: 0px !important
+        }
+    }
+
+    @media (min-width: 992px) {
+        .btn.btn-nav {
+            font-size: 17px;
+            font-weight: 600;
+            padding: 0 1rem;
+        }
+    }
+
+    @media (max-width: 1596px) {
+        #main-tab {
+            margin-top: 16px;
+        }
+    }
+
+    .drag-area {
+        display: flex;
+        flex-wrap: nowrap;
+    }
+
+    .drag-area>* {
+        flex: 0 0 auto
+    }
+
+    .inner-clsa-cbbc .table__th {
+        padding: 0.5rem 0.5rem !important;
+    }
+
+    .inner-clsa-cbbc .table__td {
+        padding: 0.5rem 0.5rem !important;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-1 {
+        width: 80px;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-2 {
+        width: 150px;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-3 {
+        width: 100px;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-4 {
+        width: 85px;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-5 {
+        width: 100px;
+    }
+
+    .cbbc-qs-col-a .cbbc-qs-col-6 {
+        width: 140px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-1 {
+        width: 90px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-2 {
+        width: 150px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-3 {
+        width: 100px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-4 {
+        width: 100px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-5 {
+        width: 100px;
+    }
+
+    .cbbc-qs-col-b .cbbc-qs-col-6 {
+        width: 140px;
+    }
+
+    .btn-group .btn-pill {
+        margin-right: 6px
+    }
+
+    #volatility {
+        margin-top: 15px;
+    }
+
+    @media (min-width: 1400px) {
+        #volatility {
+            margin-top: 36px;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .clsa-cbbc .table.bg-white .table__td {
+            background: transparent !important;
+        }
+
+        .clsa-cbbc .table.bg-white .non-cbbc .clsa-cbbc__range,
+        .clsa-cbbc .table.bg-white .non-cbbc .table__td,
+        .clsa-cbbc .table.bg-white .current-price .table__td {
+            background: #ffd9d9 !important;
+        }
+
+        .mobile-no-white {}
+
+        .bg-white.mobile-tbg {
+            background: transparent !important
+        }
+
+        .clsa-cbbc .table.bg-white .current-price td.table__td {
+
+            background: #fff !important;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-1 {
+            width: 70px;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-2 {
+            width: 90px;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-3 {
+            width: 44px;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-4 {
+            width: 44px;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-5 {
+            width: 55px;
+        }
+
+        .cbbc-qs-col-a .cbbc-qs-col-6 {
+            width: auto;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-1 {
+            width: 70px;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-2 {
+            width: 90px;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-3 {
+            width: 44px;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-4 {
+            width: 44px;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-5 {
+            width: 60px;
+        }
+
+        .cbbc-qs-col-b .cbbc-qs-col-6 {
+            width: auto;
+        }
+    }
+</style>
+</body>
+    <footer class="footer">
+
+    <div class="container">
+        <h1 class="main-title mb-4">
+            捷徑
+        </h1>
+
+        <div class="row mb-4 gy-3 gx-4">
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/app-education">信搜牛熊 App</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/search">認股證搜尋</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/search/type/CBBC">牛熊證搜尋</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/cbbc/os-map">牛熊證街貨圖</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/article">信證焦點</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/market/money-flow"> 資金流</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/market/stock-connect">港股通數據</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/full-education">信證教室—基礎篇</a>
+            </div>
+            <div class="col-12 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/picture-education">信證教室—一圖秒學</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="link-line mb-5"></div>
+
+    <div class="container">
+        <div class="risk " style="line-height: 1.4;">
+            <h2 class="fs-2 fw-600 mb-2">風險披露及免責聲明</h2>
+            <p class="mb-2">本結構性產品並無抵押品，如發行人無力償債或違約，投資者可能無法收回部份或全部應收款項。</p>
+            <p class="mb-2">結構性產品屬複雜產品，投資前閣下應詳閱有關上市文件，完全了解其性質及潛在風險，自行評估箇中風險，並於需要時尋求專業意見。以上資料僅供參考，並不構成購買或出售結構性産品或達成任何交易的要約、遊說、邀請、意見或建議，亦不構成投資意見或服務。結構性產品的價格可急跌或急升，投資者或會損失所有投資。牛熊證設有強制收回機制，因此有可能提早終止，在此情況下（i）N類牛熊證投資者會損失於牛熊證的全部投資；而（ii）R類牛熊證之剩餘價值則可能為零。過往表現並非未來表現的指標。結構性產品的二級市場可能有限。</p>
+            <p class="mb-5">所有數據及圖表僅作參考用途。所有例子僅作說明用途。</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md">
+                <div class="row">
+                    <div class="col-auto">
+                        本結構性產品並無抵押品
+                    </div>
+                    <div class="col-auto">
+                        Copyright ©<span id="footeryear"></span> 中信証券經紀(香港)有限公司，版權所有
+                    </div>
+                    <div class="w-100"></div>
+                    <div class="col-md-auto ">
+                        熱線：(852) 26008008 <br class="d-md-none">(交易時段早上9:30 - 中午12:00及下午1:00 - 4:00) <a class="email" href="mailto:warrants@citics.com.hk">warrants@citics.com.hk</a>
+                    </div>
+
+                    <div class="col-auto">
+                        資訊由 財經智珠網 提供 [<a class="db-tc">免責聲明</a>]
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-auto ml-md-auto">
+                <div class="footer__quick-bar row">
+                    <div class="col-auto border-right">
+                        <a href="/tc/terms-of-use" class="footer__quick-link">使用條款</a>
+                    </div>
+                    <div class="col-auto border-right">
+                        <a href="/tc/privacy" class="footer__quick-link">私隱聲明</a>
+                    </div>
+                    <div class="col-auto ">
+                        <a href="/home/pdf/faq_c.pdf" target="_blank" class="footer__quick-link">常見問題</a>
+                    </div>
+                    <!--                     <div  class="col-auto ">
+                        <a href="/tc/risk-disclosure" class="footer__quick-link">風險披露及免責聲明</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <p class="mb-0">上市結構性產品持有人可於任何營業日（星期六、星期日及公眾假期除外）的一般營業時間內，於香港中環添美道1號中信大廈26樓應要求免費索取各上市文件及公告之印刷本。</p>
+    </div>
+</footer>
+
+<div class="footer-icon-list">
+    <ul class="footer-icon-list__ul">
+        <li class="footer-icon-list__li">
+            <a href="/tc/market/calendar" class="footer-icon-list__link calendar">
+                交易日曆
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/cbbc/os-map" class="footer-icon-list__link cbbc-map">
+                牛熊證重貨區
+            </a>
+        </li>
+        <li class="footer-icon-list__li footer-search-icon">
+            <a href="/tc/search" class="footer-icon-list__link search">
+                「信」搜輪證
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/warrant/new-listing" class="footer-icon-list__link new-list">
+                新上市產品
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/education/news/focus" class="footer-icon-list__link focus">
+                信證焦點
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+
+
+<style>
+    .footer-icon-list__link.search {
+        height: 66px;
+        margin-top: -6px;
+        background-color: #fff;
+        border-radius: 12px 12px 0 0;
+        padding-top: 45px;
+        box-shadow: 0 2px 6px rgba(56, 65, 74, .2);
+        -webkit-appearance: none;
+        -webkit-box-shadow: 0 2px 6px rgba(56, 65, 74, .2);
+        background: url(/home/images/footer-icon/icon-search.svg) no-repeat top 10px center #fff;
+        margin-left: 3px;
+        margin-right: 3px;
+    }
+</style>
+    <div class="modal fade" id="dbpower-terms" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body small">
+                <h2 class="fw-600 fs-5">免責聲明：</h2>
+                <p>
+                    財經智珠網有限公司 、「香港交易所資訊服務有限公司、其控股公司及／或該等控股公司的任何附屬公司」、中國投資信息有限公司、第三方資訊供應商均竭力確保所提供資訊的準確和可靠度，但不能保證其絕對準確和可靠，且亦不會承擔因任何不準確或遺漏而引起的任何損失或損害的責任(不管是否侵權法下的責任或合約責任又或其他責任)。
+                    <br>
+                    <br>
+                    <!-- 「基本報價服務」旨在提供投資參考資料。「基本報價服務」只提供基本巿場資訊作參考用途，投資者應考慮是否須要更詳細的巿場資訊作參考或協助他們作投資決定。 -->
+					「中央結算系統持股紀錄」旨在提供投資參考資料。您不得以任何格式和任何方式仿製、複製、下載或儲存此處提供的任何內容、文件、提要或數據。香港交易所資訊服務有限公司、其控股公司及/或該等控股公司的任何附屬公司均力確保提供資料的準確和可靠度，但不能保證其絕對準確和可靠，且亦不會承擔因任何不準確或遺漏而引起的任何損失或損害的責任(不管是否侵權法下的責任或合約責任又或其他責任)。
+
+                </p>
+                <p class="text-right p-0"><img src="/home/images/dbpower-logo.gif" alt="財經智珠網有限公司商標"></p>
+                
+            </div>
+        </div>
+    </div>
+</div> 
+    <script src="/home/js/clsa-app.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/clsa-script.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+        const lang = 'tc';
+        const pageTitle = '中信證券輪證網站';
+        const curUrl = 'http://www.citicswarrants.com/tc/cbbc/quick-search';
+        const gtagType = 'tcx3m0';
+    </script><script src="/home/js/highstock11/highstock-all.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/highstock11/modules/draggable-points.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/chart/common.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/chart/quickSearch.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/chart/mflow.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script src="/home/js/pagejs/cbbc/quick-search.js?date=261222041206" nonce="8tXxufFHb9EHhlV1iFr8Kw=="></script><script nonce="8tXxufFHb9EHhlV1iFr8Kw==">
+    $('.db-tc').on('click',function(){
+        $('#dbpower-terms').modal('show')
+    })
+
+    var d = new Date();
+    var x = document.getElementById("footeryear");
+    x.innerHTML = d.getFullYear();
+</script>
+</html>

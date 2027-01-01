@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "defaultPriority": [
+    "citic",
+    "ubs",
+    "jpm",
+    "boci"
+  ],
+  "lastAttemptAtHkt": "2027-01-02 03:49 HKT",
+  "succeededSources": [
+    "boci"
+  ],
+  "failedSources": [
+    "citic",
+    "ubs",
+    "jpm"
+  ],
+  "defaultSourceId": "boci",
+  "sources": {
+    "citic": {
+      "id": "citic",
+      "name": "中信證券",
+      "source": "中信證券 (citicswarrants.com)",
+      "sourceUrl": "https://www.citicswarrants.com/api/cbbc/distribution?underlying=HSI&lang=tc",
+      "fetchStatus": "failed_no_real_data",
+      "isRealData": false,
+      "asOfDate": null,
+      "fetchedAtHkt": null,
+      "lastAttemptAtHkt": "2027-01-02 03:49 HKT",
+      "spotHsi": null,
+      "bullRatioPct": null,
+      "bearRatioPct": null,
+      "buckets": [],
+      "methodology": {
+        "ratioMethod": "按全市場牛熊證街貨對沖期指張數佔比計算",
+        "zoneInterval": "100 點收回價區間（依發行商分桶）",
+        "unitLabel": "對沖期指張數（張）",
+        "updateSchedule": "港股盤後更新（以頁面標示時間為準）"
+      },
+      "errorMessage": "中信證券 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "citic_dist_api",
+          "url": "https://www.citicswarrants.com/api/cbbc/distribution?underlying=HSI&lang=tc",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/01_citic_dist_api.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_dist_page",
+          "url": "https://www.citicswarrants.com/tc/market-data/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/02_citic_dist_page.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_cbbc_chart",
+          "url": "https://www.citicswarrants.com/tc/cbbc/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/03_citic_cbbc_chart.txt",
+          "bodyLen": 33222
+        },
+        {
+          "tag": "citic_quick_search",
+          "url": "https://www.citicswarrants.com/tc/cbbc/quick-search",
+          "status": 200,
+          "note": "OK",
+          "debugFile": "debug_cbbc/citic/04_citic_quick_search.txt",
+          "bodyLen": 193753
+        },
+        {
+          "tag": "citic_focus",
+          "url": "https://www.citicswarrants.com/tc/education/citics-focus",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/citic/05_citic_focus.txt",
+          "bodyLen": 33222
+        }
+      ]
+    },
+    "ubs": {
+      "id": "ubs",
+      "name": "瑞銀（瑞信舊工具）",
+      "source": "瑞銀 / 瑞信舊工具 (warrants.ubs.com)",
+      "sourceUrl": "https://warrants.ubs.com/tc/cbbc/outstanding-chart-data?ucode=HSI",
+      "fetchStatus": "failed_no_real_data",
+      "isRealData": false,
+      "asOfDate": null,
+      "fetchedAtHkt": null,
+      "lastAttemptAtHkt": "2027-01-02 03:49 HKT",
+      "spotHsi": null,
+      "bullRatioPct": null,
+      "bearRatioPct": null,
+      "buckets": [],
+      "methodology": {
+        "ratioMethod": "按全市場牛熊證街貨相對期指張數比例計算",
+        "zoneInterval": "100 點收回價區間（依瑞銀街貨圖分桶）",
+        "unitLabel": "相對期指張數（張）",
+        "updateSchedule": "港股盤後更新（以網站標示時間為準）"
+      },
+      "errorMessage": "瑞銀（瑞信舊工具） 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "ubs_cbbc_json",
+          "url": "https://warrants.ubs.com/tc/cbbc/outstanding-chart-data?ucode=HSI",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/01_ubs_cbbc_json.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_api",
+          "url": "https://warrants.ubs.com/api/cbbc/outstanding?ucode=HSI&lang=tc",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/02_ubs_cbbc_api.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_page",
+          "url": "https://warrants.ubs.com/tc/cbbc/outstanding-chart",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/03_ubs_cbbc_page.txt",
+          "bodyLen": 42537
+        },
+        {
+          "tag": "ubs_cbbc_dist",
+          "url": "https://warrants.ubs.com/tc/market-statistics/cbbc-outstanding",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/ubs/04_ubs_cbbc_dist.txt",
+          "bodyLen": 42537
+        }
+      ]
+    },
+    "jpm": {
+      "id": "jpm",
+      "name": "摩通",
+      "source": "摩通 (jpmhkwarrants.com)",
+      "sourceUrl": "https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution-data?ucode=HSI",
+      "fetchStatus": "failed_no_real_data",
+      "isRealData": false,
+      "asOfDate": null,
+      "fetchedAtHkt": null,
+      "lastAttemptAtHkt": "2027-01-02 03:49 HKT",
+      "spotHsi": null,
+      "bullRatioPct": null,
+      "bearRatioPct": null,
+      "buckets": [],
+      "methodology": {
+        "ratioMethod": "按全市場牛熊證街貨比例統計",
+        "zoneInterval": "100 點收回價區間",
+        "unitLabel": "對沖期指張數（張）",
+        "updateSchedule": "港股盤後更新（以摩通頁面為準）"
+      },
+      "errorMessage": "摩通 自動抓取失敗（HTTP 404: Not Found），尚無歷史真實數據",
+      "attempts": [
+        {
+          "tag": "jpm_cbbc_api",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution-data?ucode=HSI",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/01_jpm_cbbc_api.txt",
+          "bodyLen": 186445
+        },
+        {
+          "tag": "jpm_cbbc_page",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/02_jpm_cbbc_page.txt",
+          "bodyLen": 186445
+        },
+        {
+          "tag": "jpm_home",
+          "url": "https://www.jpmhkwarrants.com/zh_hk/home",
+          "status": 404,
+          "note": "HTTP 404: Not Found",
+          "debugFile": "debug_cbbc/jpm/03_jpm_home.txt",
+          "bodyLen": 186445
+        }
+      ]
+    },
+    "boci": {
+      "id": "boci",
+      "name": "中銀國際",
+      "source": "中銀國際 (bocifp.com)",
+      "sourceUrl": "https://www.bocifp.com/tc/cbbc/cbbc-hsi-os",
+      "fetchStatus": "ok",
+      "isRealData": true,
+      "asOfDate": "2026-12-31",
+      "fetchedAtHkt": "2027-01-02 03:49 HKT",
+      "lastAttemptAtHkt": "2027-01-02 03:49 HKT",
+      "spotHsi": null,
+      "bullRatioPct": 57.3,
+      "bearRatioPct": 42.7,
+      "buckets": [
+        {
+          "zone": "24,100-24,199",
+          "mid": 24150,
+          "bear": 31,
+          "bull": 0,
+          "bearChange": -1
+        },
+        {
+          "zone": "24,000-24,099",
+          "mid": 24050,
+          "bear": 94,
+          "bull": 0,
+          "bearChange": -1
+        },
+        {
+          "zone": "23,900-23,999",
+          "mid": 23950,
+          "bear": 44,
+          "bull": 0,
+          "bearChange": -2
+        },
+        {
+          "zone": "23,800-23,899",
+          "mid": 23850,
+          "bear": 54,
+          "bull": 0,
+          "bearChange": -2
+        },
+        {
+          "zone": "23,700-23,799",
+          "mid": 23750,
+          "bear": 57,
+          "bull": 0,
+          "bearChange": -13
+        },
+        {
+          "zone": "23,600-23,699",
+          "mid": 23650,
+          "bear": 283,
+          "bull": 0,
+          "bearChange": -19
+        },
+        {
+          "zone": "23,500-23,599",
+          "mid": 23550,
+          "bear": 309,
+          "bull": 0,
+          "bearChange": -18
+        },
+        {
+          "zone": "23,400-23,499",
+          "mid": 23450,
+          "bear": 203,
+          "bull": 0,
+          "bearChange": -3
+        },
+        {
+          "zone": "23,300-23,399",
+          "mid": 23350,
+          "bear": 180,
+          "bull": 0,
+          "bearChange": -26
+        },
+        {
+          "zone": "23,200-23,299",
+          "mid": 23250,
+          "bear": 510,
+          "bull": 0,
+          "bearChange": -103
+        },
+        {
+          "zone": "23,100-23,199",
+          "mid": 23150,
+          "bear": 481,
+          "bull": 0,
+          "bearChange": -122
+        },
+        {
+          "zone": "23,000-23,099",
+          "mid": 23050,
+          "bear": 588,
+          "bull": 0,
+          "bearChange": -34
+        },
+        {
+          "zone": "22,900-22,999",
+          "mid": 22950,
+          "bear": 0,
+          "bull": 695,
+          "bullChange": 124
+        },
+        {
+          "zone": "22,800-22,899",
+          "mid": 22850,
+          "bear": 0,
+          "bull": 252,
+          "bullChange": -82
+        },
+        {
+          "zone": "22,500-22,599",
+          "mid": 22550,
+          "bear": 0,
+          "bull": 55,
+          "bullChange": 55
+        },
+        {
+          "zone": "22,400-22,499",
+          "mid": 22450,
+          "bear": 0,
+          "bull": 244,
+          "bullChange": 35
+        },
+        {
+          "zone": "22,300-22,399",
+          "mid": 22350,
+          "bear": 0,
+          "bull": 313,
+          "bullChange": 100
+        },
+        {
+          "zone": "22,200-22,299",
+          "mid": 22250,
+          "bear": 0,
+          "bull": 577,
+          "bullChange": 62
+        },
+        {
+          "zone": "22,100-22,199",
+          "mid": 22150,
+          "bear": 0,
+          "bull": 188,
+          "bullChange": 31
+        },
+        {
+          "zone": "22,000-22,099",
+          "mid": 22050,
+          "bear": 0,
+          "bull": 534,
+          "bullChange": 35
+        },
+        {
+          "zone": "21,900-21,999",
+          "mid": 21950,
+          "bear": 0,
+          "bull": 210,
+          "bullChange": 26
+        },
+        {
+          "zone": "21,800-21,899",
+          "mid": 21850,
+          "bear": 0,
+          "bull": 169,
+          "bullChange": 1
+        },
+        {
+          "zone": "21,700-21,799",
+          "mid": 21750,
+          "bear": 0,
+          "bull": 273,
+          "bullChange": 0
+        },
+        {
+          "zone": "21,600-21,699",
+          "mid": 21650,
+          "bear": 0,
+          "bull": 392,
+          "bullChange": 42
+        },
+        {
+          "zone": "21,500-21,599",
+          "mid": 21550,
+          "bear": 0,
+          "bull": 452,
+          "bullChange": 5
+        },
+        {
+          "zone": "21,400-21,499",
+          "mid": 21450,
+          "bear": 0,
+          "bull": 494,
+          "bullChange": -13
+        },
+        {
+          "zone": "21,300-21,399",
+          "mid": 21350,
+          "bear": 0,
+          "bull": 320,
+          "bullChange": -2
+        },
+        {
+          "zone": "21,200-21,299",
+          "mid": 21250,
+          "bear": 0,
+          "bull": 320,
+          "bullChange": 5
+        }
+      ],
+      "methodology": {
+        "ratioMethod": "按全市場牛熊證街貨相對期指張數比例計算（由財經智珠網提供）",
+        "zoneInterval": "100 點收回價區間（預設，頁面另支援 50–500 點）",
+        "unitLabel": "街貨相對期指對沖張數（張）［括號內為一日變化］",
+        "updateSchedule": "每日更新兩次：晚上 22:00（反映當日）及早上 08:00（反映上日）"
+      },
+      "errorMessage": null,
+      "attempts": [
+        {
+          "tag": "boci_hsi_os",
+          "url": "https://www.bocifp.com/tc/cbbc/cbbc-hsi-os",
+          "status": 200,
+          "note": "OK",
+          "debugFile": "debug_cbbc/boci/01_boci_hsi_os.txt",
+          "bodyLen": 51083
+        }
+      ]
+    }
+  }
+}

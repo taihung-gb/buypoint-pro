@@ -1,0 +1,711 @@
+SOURCE: citic
+URL: https://www.citicswarrants.com/tc/education/citics-focus
+STATUS: 404
+NOTE: HTTP 404: Not Found
+CONTENT-TYPE: text/html; charset=UTF-8
+SERVER: 
+BODY-LEN: 33222
+========================================================================
+<?xml encoding="UTF-8"><!--Language define *must--><html lang="zh-Hant">
+<head>
+    <!--//ANCHOR head-->
+    <!-- icons & theme-->
+    <!-- <link rel="shortcut icon" type="image/x-icon" href="favicon.ico"> -->
+    <link rel="apple-touch-icon" sizes="57x57" href="/home/setup/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/home/setup/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/home/setup/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/home/setup/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/home/setup/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/home/setup/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/home/setup/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/home/setup/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/home/setup/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/home/setup/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/home/setup/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/home/setup/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/home/setup/favicon-16x16.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <!-- misc setup-->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,user-scalable=0,minimum-scale=1.0">
+    <!--facebook (og)-->
+    <meta name="og:title" content="中信證券輪證網站">
+    <meta name="og:description" content="">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://citicswarrants.com/home/setup/clsa-share-bg.jpg">
+    <meta property="og:locale" content="zh-Hant">
+    <!--seo basic-->
+    <title>中信證券輪證網站</title>
+    <meta name="description" content="">
+
+    <!-- resources css-->
+    <link href="/home/css/clsa.css?date=261222041206" rel="stylesheet" type="text/css">
+
+
+    <!-- Google tag (gtag.js) -->
+    <script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '1uOltp4CzsTZu1iRxg8pug==');f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','G-MDCV2LDYX8');
+    </script>
+    <script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-MDCV2LDYX8');
+    </script>
+
+    <!-- Google tag (gtag.js) --> 
+    <script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+      new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '1uOltp4CzsTZu1iRxg8pug==');f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','G-6XGZC1XMLS');
+    </script>
+    <script escape nonce="1uOltp4CzsTZu1iRxg8pug=="> 
+        window.dataLayer = window.dataLayer || []; 
+        function gtag(){dataLayer.push(arguments);} 
+        gtag('js', new Date()); 
+        gtag('config', 'G-6XGZC1XMLS'); 
+    </script>
+
+    <!-- resources js-->
+    
+    
+    
+    <style>
+        .no-animate{
+            animation: none !important;
+        }
+    </style>
+	
+	<!-- Google tag (gtag.js) -->
+  <script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtag/js?id='+i+dl;j.setAttribute('nonce', '1uOltp4CzsTZu1iRxg8pug==');f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','DC-14194680');
+  </script>
+	<script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){dataLayer.push(arguments);}
+	  gtag('js', new Date());
+
+	  gtag('config', 'DC-14194680');
+	</script>
+	<!-- End of global snippet: Please do not remove -->
+	
+	
+	<!--
+	Event snippet for Citic - Sitewide on https://www.citicswarrants.com: Please do not remove.
+	Place this snippet on pages with events you’re tracking. 
+	Creation date: 02/22/2024
+	-->
+	<script escape nonce="1uOltp4CzsTZu1iRxg8pug==">
+	  gtag('event', 'conversion', {
+		'allow_custom_scripts': true,
+		'u1': '中信證券輪證網站',
+		'u2': 'http://www.citicswarrants.com/tc/404',
+		'u3': 'tc',
+		'send_to': 'DC-14194680/sitew0/citic0+standard'
+	  });
+	</script>
+	<noscript>
+	<img src="https://ad.doubleclick.net/ddm/activity/src=14194680;type=sitew0;cat=citic0;u1=%E4%B8%AD%E4%BF%A1%E8%AD%89%E5%88%B8%E8%BC%AA%E8%AD%89%E7%B6%B2%E7%AB%99;u2=http://www.citicswarrants.com/tc/404;u3=tc;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" alt="">
+  <img src="https://ad.doubleclick.net/ddm/activity/src=14194680;type=tcx3m0;cat=citic000;u1=%E4%B8%AD%E4%BF%A1%E8%AD%89%E5%88%B8%E8%BC%AA%E8%AD%89%E7%B6%B2%E7%AB%99;u2=http://www.citicswarrants.com/tc/404;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" alt="">
+	</noscript>
+	<!-- End of event snippet: Please do not remove -->
+	
+</head>
+
+
+<body>
+    <div class="menu">
+    <ul class="menu__ul">
+        <li class="menu__li">
+            <a href="/tc/index" class="menu__link">主頁</a>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">市場數據</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/underlying" class="menu__link-lv2">個股走勢</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/calendar" class="menu__link-lv2">交易日曆</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">輪證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/os-map" class="menu__link-lv2">牛熊證街貨分布</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/stock-connect" class="menu__link-lv2">港股通</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/closing-auction" class="menu__link-lv2">收市競價變化</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">認股證</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/search/warrant" class="menu__link-lv2">認股證搜尋</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/terms" class="menu__link-lv2">認股證條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">認股證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/new-listing" class="menu__link-lv2">新上市認股證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/calculator" class="menu__link-lv2">計算機</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/warrant/settlement" class="menu__link-lv2">結算價查詢</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/document" class="menu__link-lv2">文件及公告</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">牛熊證</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/quick-search" class="menu__link-lv2">「信」搜牛熊</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/search/cbbc" class="menu__link-lv2">牛熊證搜尋</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/terms" class="menu__link-lv2">牛熊證條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/os-map" class="menu__link-lv2">牛熊證街貨圖</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/market/money-flow" class="menu__link-lv2">牛熊證資金流向</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/new-listing" class="menu__link-lv2">新上市牛熊證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/knock-out" class="menu__link-lv2">牛熊證剩餘價值速查</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/cbbc/calculator" class="menu__link-lv2">計算機</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/document/type/cbbc" class="menu__link-lv2">文件及公告</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">市場焦點 <span class="menu__badge"><img src="/home/images/icons/icon-flame.png" alt="" class="menu__badge-icon">NEW</span></span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <span class="menu__link-lv2 menu__link-lv2--subheader">AI專頁</span>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-five" class="menu__link-lv2 menu__link-lv2--trending">聯想(0992)進入增長新階段？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-four" class="menu__link-lv2 menu__link-lv2--trending">Meta Muse橫行出世，AI Agent機不可失？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-two" class="menu__link-lv2 menu__link-lv2--trending">中際旭創(3308)為何受資金追捧？</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending" class="menu__link-lv2 menu__link-lv2--trending">智譜(2513)及MiniMax(0100)首批輪證登場！</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <span class="menu__link-lv2 menu__link-lv2--subheader">生科專頁</span>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/trending-three" class="menu__link-lv2 menu__link-lv2--trending">國產創新藥板塊「炒完又炒」！如何有效部署？</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">輪證教學</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/news/focus" class="menu__link-lv2">信證焦點</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/news/article" class="menu__link-lv2">「信」而有證</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/video-channel" class="menu__link-lv2">信證頻道</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/app-education" target="_blank" class="menu__link-lv2">信證手機應用程式 – 信搜牛熊</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/full-education" class="menu__link-lv2">信證教室 – 基礎篇</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/education/picture-education" class="menu__link-lv2">信證教室 – 一圖秒學</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/home/pdf/faq_c.pdf" target="_blank" class="menu__link-lv2">常見問題</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/home/pdf/principles_c.pdf" target="_blank" class="menu__link-lv2">業界準則</a>
+                </li>
+            </ul>
+        </li>
+        <li class="menu__li">
+            <span href="#" class="menu__link hv-submenu">關於我們</span>
+            <ul class="menu__ul-lv2">
+                <li class="menu__li-lv2">
+                    <a href="https://www.citics.com.hk/company-profile.php" target="_blank" class="menu__link-lv2">公司簡介</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/terms-of-use" class="menu__link-lv2">使用條款</a>
+                </li>
+                <li class="menu__li-lv2">
+                    <a href="/tc/privacy" class="menu__link-lv2">私隱政策聲明</a>
+                </li>
+            </ul>
+        </li>
+    </ul>
+    <div class="menu__lang">
+        <a class="menu__lang-btn" data-lang="sc">
+            简
+        </a>
+        <a class="menu__lang-btn" data-lang="en">
+            EN
+        </a>
+    </div>
+</div>
+<div class="menu__mask"></div>
+ 
+    <header class=" header">
+    <div class="container header__container">
+        <a class="header__logo" href="/tc/index">
+            <img src="/home/images/clsa-logo.jpg" alt="">
+        </a>
+
+        <div class="header__contact d-none d-xl-block">
+            <div class="text-red">本結構性產品並無抵押品</div>
+            <div class="hstack flex-bottom"><div class="hotline">熱線: (852) 26008008 <br class="d-xxl-none"> (交易時段早上9:30 - 中午12:00及下午1:00 - 4:00)  </div><a class="email" href="mailto:warrants@citics.com.hk">warrants@citics.com.hk</a></div>
+        </div>
+
+        <div class="header__search">
+            <input type="text" class="header__search-input" placeholder="請輸入輪證或正股編號">
+            <div class="header__search-container">
+                <div class="header__search-box">
+                    <div class="header__search-title history-title">你的搜尋記錄</div>
+                    <div class="header__search-noHistory header-search-start" style="display: none">
+                        <div class="header__search-title">快速搜尋</div>
+                        <img src="/home/images/icons/icon-header-search.svg" alt="">
+                        請輸入產品或相關資產編號/名稱
+                    </div>
+
+                    <div class="header__search-noHistory header-no-result" style="display: none">
+                        <img src="/home/images/icons/icon-no-result.svg" alt="">
+                        找不到相關資料
+                    </div>
+                    <div class="header__search-history"></div>
+                    <div class="header__search-result"></div>
+                    <div class="header__search-timestamp fs-1">
+                        最後更新時間: <span id="header-timestamp"></span>(15分鐘延遲)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="header__menu-btn">
+            <div class="header__menu-name d-none d-md-block">
+                目錄
+            </div>
+            <span class="header__menu-line line1"></span>
+            <span class="header__menu-line line2"></span>
+            <span class="header__menu-line line3"></span>
+        </a>
+        <a class="header__menu-close">
+            <img src="/home/images/icons/icon-close.svg" alt="">
+        </a>
+    </div>
+</header>
+
+<nav class="site-nav" aria-label="主導航">
+    <div class="container site-nav__container">
+        <ul class="site-nav__list">
+            <li class="site-nav__item site-nav__item--home" data-nav-key="home">
+                <a href="/tc/index" class="site-nav__link site-nav__link--home" title="主頁">
+                    <svg class="site-nav__home-icon" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewbox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                        <path d="M 16 2.59375 L 15.28125 3.28125 L 2.28125 16.28125 L 3.71875 17.71875 L 5 16.4375 L 5 28 L 14 28 L 14 18 L 18 18 L 18 28 L 27 28 L 27 16.4375 L 28.28125 17.71875 L 29.71875 16.28125 L 16.71875 3.28125 Z M 16 5.4375 L 25 14.4375 L 25 26 L 20 26 L 20 16 L 12 16 L 12 26 L 7 26 L 7 14.4375 Z"></path>
+                    </svg>
+                </a>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="market">
+                <span class="site-nav__link">市場數據</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/underlying">個股走勢</a></li>
+                    <li><a href="/tc/market/calendar">交易日曆</a></li>
+                    <li><a href="/tc/market/money-flow">輪證資金流向</a></li>
+                    <li><a href="/tc/cbbc/os-map">牛熊證街貨分布</a></li>
+                    <li><a href="/tc/market/stock-connect">港股通</a></li>
+                    <li><a href="/tc/market/closing-auction">收市競價變化</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="warrant">
+                <span class="site-nav__link">認股證</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/search/warrant">認股證搜尋</a></li>
+                    <li><a href="/tc/warrant/terms">認股證條款</a></li>
+                    <li><a href="/tc/market/money-flow">認股證資金流向</a></li>
+                    <li><a href="/tc/warrant/new-listing">新上市認股證</a></li>
+                    <li><a href="/tc/warrant/calculator">計算機</a></li>
+                    <li><a href="/tc/warrant/settlement">結算價查詢</a></li>
+                    <li><a href="/tc/document">文件及公告</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="cbbc">
+                <span class="site-nav__link">牛熊證</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/cbbc/quick-search">「信」搜牛熊</a></li>
+                    <li><a href="/tc/search/cbbc">牛熊證搜尋</a></li>
+                    <li><a href="/tc/cbbc/terms">牛熊證條款</a></li>
+                    <li><a href="/tc/cbbc/os-map">牛熊證街貨圖</a></li>
+                    <li><a href="/tc/market/money-flow">牛熊證資金流向</a></li>
+                    <li><a href="/tc/cbbc/new-listing">新上市牛熊證</a></li>
+                    <li><a href="/tc/cbbc/knock-out">牛熊證剩餘價值速查</a></li>
+                    <li><a href="/tc/cbbc/calculator">計算機</a></li>
+                    <li><a href="/tc/document/type/cbbc">文件及公告</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="trending">
+                <span class="site-nav__link">
+                    市場焦點
+                    
+                    <span class="menu__badge"><img src="/home/images/icons/icon-flame.png" alt="" class="site-nav__badge-icon">NEW</span>
+                </span>
+                <ul class="site-nav__dropdown site-nav__dropdown--mega">
+                    <li class="site-nav__dropdown-mega">
+                        <ul class="site-nav__dropdown-sidebar">
+                            <li class="site-nav__dropdown-tab-item">
+                                <button type="button" class="site-nav__dropdown-tab">AI專頁</button>
+                                <div class="site-nav__dropdown-panel">
+                                    <ul class="site-nav__dropdown-panel-links">
+                                        <li><a href="/tc/trending-five" class="site-nav__dropdown-link--trending">聯想(0992)進入增長新階段？</a></li>
+                                        <li><a href="/tc/trending-four" class="site-nav__dropdown-link--trending">Meta Muse橫行出世，AI Agent機不可失？</a></li>
+                                        <li><a href="/tc/trending-two" class="site-nav__dropdown-link--trending">中際旭創(3308)為何受資金追捧？</a></li>
+                                        <li><a href="/tc/trending" class="site-nav__dropdown-link--trending">智譜(2513)及MiniMax(0100)首批輪證登場！</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                            <li class="site-nav__dropdown-tab-item">
+                                <button type="button" class="site-nav__dropdown-tab">生科專頁</button>
+                                <div class="site-nav__dropdown-panel">
+                                    <ul class="site-nav__dropdown-panel-links">
+                                        <li><a href="/tc/trending-three" class="site-nav__dropdown-link--trending">國產創新藥板塊「炒完又炒」！如何有效部署？</a></li>
+                                    </ul>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="education">
+                <span class="site-nav__link">輪證教學</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="/tc/education/news/focus">信證焦點</a></li>
+                    <li><a href="/tc/education/news/article">「信」而有證</a></li>
+                    <li><a href="/tc/education/video-channel">信證頻道</a></li>
+                    <li><a href="/tc/education/app-education" target="_blank">信證手機應用程式 – 信搜牛熊</a></li>
+                    <li><a href="/tc/education/full-education">信證教室 – 基礎篇</a></li>
+                    <li><a href="/tc/education/picture-education">信證教室 – 一圖秒學</a></li>
+                    <li><a href="/home/pdf/faq_c.pdf" target="_blank">常見問題</a></li>
+                    <li><a href="/home/pdf/principles_c.pdf" target="_blank">業界準則</a></li>
+                </ul>
+            </li>
+            <li class="site-nav__item site-nav__item--has-dropdown" data-nav-key="about">
+                <span class="site-nav__link">關於我們</span>
+                <ul class="site-nav__dropdown">
+                    <li><a href="https://www.citics.com.hk/company-profile.php" target="_blank">公司簡介</a></li>
+                    <li><a href="/tc/terms-of-use">使用條款</a></li>
+                    <li><a href="/tc/privacy">私隱政策聲明</a></li>
+                </ul>
+            </li>
+        </ul>
+        <div class="site-nav__lang">
+            <a class="site-nav__lang-btn" data-lang="sc" href="#">简</a>
+            <a class="site-nav__lang-btn" data-lang="en" href="#">EN</a>
+        </div>
+    </div>
+</nav> 
+    <main class="animate__animated animate__fadeInUpSmall animate__faster">
+    <div class="container">
+        <h1 class="error-title">
+            <span class="color-red">抱歉，我們找不到您想瀏覽的頁面</span>
+        </h1>
+        <p class="error-p">可能因為該頁面已被移除或其他原因，您可以到我們的主頁或以下列出的其他專頁尋找你想要的資訊。<br>你亦可以直接電郵至 <a href="mailto:warrants@citics.com.hk">warrants@citics.com.hk</a>或致電我們的熱線(852)26008008查詢，我們將盡快跟進。</p>
+        <div class="error-box"><img class="error-img" src="/home/images/no-result.svg" alt=""></div>
+        <!--         <div class="error-btn-group">
+            <a class="btn btn-primary" href="/">回到主頁</a>
+            <a class="btn btn-primary" href="/tc/search">認股證搜尋</a>
+            <a class="btn btn-primary" href="/tc/search/type/bull">牛熊證搜尋</a>
+            <a class="btn btn-primary" href="/tc/document">認股證文件及公告</a>
+            <a class="btn btn-primary" href="/tc/document/type/cbbc">牛熊證文件及公告</a>
+        </div> -->
+        <div class="ccbox">
+            <div class="btn-group d-flex flex-wrap  option-content drag-area" id="date">
+                <a class="btn btn-pill" href="/tc/index">回到主頁</a>
+                <a class="btn btn-pill" href="/tc/search">認股證搜尋</a>
+                <a class="btn btn-pill" href="/tc/search/type/bull">牛熊證搜尋</a>
+                <a class="btn btn-pill" href="/tc/document">認股證文件及公告</a>
+                <a class="btn btn-pill" href="/tc/document/type/cbbc">牛熊證文件及公告</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<style>
+    .ccbox {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .btn-pill {
+        border: 1px solid #d40a0e !important;
+    color: #d40a0e !important;
+    font-size: 14px !important;
+    height: 28px !important;
+    }
+
+    .error-btn-group {
+        display: flex;
+    }
+
+    .color-red {
+        color: #d40a0e !important;
+    }
+
+
+    .error-p {
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .error-title {
+        font-size: 2.4rem;
+        font-weight: 600;
+        text-align: center;
+        margin: 0 auto;
+        padding: 2rem 0 1rem 0;
+    }
+
+    body {
+        background: #fff;
+    }
+
+
+    .error-img {
+        width: 480px;
+        margin: 0 auto;
+        display: block;
+        max-width: 90%;
+    }
+
+    @media (max-width: 768px) {
+        .error-title {
+            font-size: 1.6rem;
+        }
+
+        .ccbox .btn-group {
+            justify-content: center;
+        }
+
+        .error-p {
+            font-size: 1rem;
+        }
+    }
+</style>
+    <footer class="footer">
+
+    <div class="container">
+        <h1 class="main-title mb-4">
+            捷徑
+        </h1>
+
+        <div class="row mb-4 gy-3 gx-4">
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/app-education">信搜牛熊 App</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/search">認股證搜尋</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/search/type/CBBC">牛熊證搜尋</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/cbbc/os-map">牛熊證街貨圖</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/article">信證焦點</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/market/money-flow"> 資金流</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/market/stock-connect">港股通數據</a>
+            </div>
+            <div class="col-6 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/full-education">信證教室—基礎篇</a>
+            </div>
+            <div class="col-12 col-md-auto">
+                <a class="btn btn-shortcut" href="/tc/education/picture-education">信證教室—一圖秒學</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="link-line mb-5"></div>
+
+    <div class="container">
+        <div class="risk " style="line-height: 1.4;">
+            <h2 class="fs-2 fw-600 mb-2">風險披露及免責聲明</h2>
+            <p class="mb-2">本結構性產品並無抵押品，如發行人無力償債或違約，投資者可能無法收回部份或全部應收款項。</p>
+            <p class="mb-2">結構性產品屬複雜產品，投資前閣下應詳閱有關上市文件，完全了解其性質及潛在風險，自行評估箇中風險，並於需要時尋求專業意見。以上資料僅供參考，並不構成購買或出售結構性産品或達成任何交易的要約、遊說、邀請、意見或建議，亦不構成投資意見或服務。結構性產品的價格可急跌或急升，投資者或會損失所有投資。牛熊證設有強制收回機制，因此有可能提早終止，在此情況下（i）N類牛熊證投資者會損失於牛熊證的全部投資；而（ii）R類牛熊證之剩餘價值則可能為零。過往表現並非未來表現的指標。結構性產品的二級市場可能有限。</p>
+            <p class="mb-5">所有數據及圖表僅作參考用途。所有例子僅作說明用途。</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md">
+                <div class="row">
+                    <div class="col-auto">
+                        本結構性產品並無抵押品
+                    </div>
+                    <div class="col-auto">
+                        Copyright ©<span id="footeryear"></span> 中信証券經紀(香港)有限公司，版權所有
+                    </div>
+                    <div class="w-100"></div>
+                    <div class="col-md-auto ">
+                        熱線：(852) 26008008 <br class="d-md-none">(交易時段早上9:30 - 中午12:00及下午1:00 - 4:00) <a class="email" href="mailto:warrants@citics.com.hk">warrants@citics.com.hk</a>
+                    </div>
+
+                    <div class="col-auto">
+                        資訊由 財經智珠網 提供 [<a class="db-tc">免責聲明</a>]
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-auto ml-md-auto">
+                <div class="footer__quick-bar row">
+                    <div class="col-auto border-right">
+                        <a href="/tc/terms-of-use" class="footer__quick-link">使用條款</a>
+                    </div>
+                    <div class="col-auto border-right">
+                        <a href="/tc/privacy" class="footer__quick-link">私隱聲明</a>
+                    </div>
+                    <div class="col-auto ">
+                        <a href="/home/pdf/faq_c.pdf" target="_blank" class="footer__quick-link">常見問題</a>
+                    </div>
+                    <!--                     <div  class="col-auto ">
+                        <a href="/tc/risk-disclosure" class="footer__quick-link">風險披露及免責聲明</a>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <p class="mb-0">上市結構性產品持有人可於任何營業日（星期六、星期日及公眾假期除外）的一般營業時間內，於香港中環添美道1號中信大廈26樓應要求免費索取各上市文件及公告之印刷本。</p>
+    </div>
+</footer>
+
+<div class="footer-icon-list">
+    <ul class="footer-icon-list__ul">
+        <li class="footer-icon-list__li">
+            <a href="/tc/market/calendar" class="footer-icon-list__link calendar">
+                交易日曆
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/cbbc/os-map" class="footer-icon-list__link cbbc-map">
+                牛熊證重貨區
+            </a>
+        </li>
+        <li class="footer-icon-list__li footer-search-icon">
+            <a href="/tc/search" class="footer-icon-list__link search">
+                「信」搜輪證
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/warrant/new-listing" class="footer-icon-list__link new-list">
+                新上市產品
+            </a>
+        </li>
+        <li class="footer-icon-list__li">
+            <a href="/tc/education/news/focus" class="footer-icon-list__link focus">
+                信證焦點
+            </a>
+        </li>
+    </ul>
+</div>
+
+
+
+
+<style>
+    .footer-icon-list__link.search {
+        height: 66px;
+        margin-top: -6px;
+        background-color: #fff;
+        border-radius: 12px 12px 0 0;
+        padding-top: 45px;
+        box-shadow: 0 2px 6px rgba(56, 65, 74, .2);
+        -webkit-appearance: none;
+        -webkit-box-shadow: 0 2px 6px rgba(56, 65, 74, .2);
+        background: url(/home/images/footer-icon/icon-search.svg) no-repeat top 10px center #fff;
+        margin-left: 3px;
+        margin-right: 3px;
+    }
+</style>
+    <div class="modal fade" id="dbpower-terms" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-md modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body small">
+                <h2 class="fw-600 fs-5">免責聲明：</h2>
+                <p>
+                    財經智珠網有限公司 、「香港交易所資訊服務有限公司、其控股公司及／或該等控股公司的任何附屬公司」、中國投資信息有限公司、第三方資訊供應商均竭力確保所提供資訊的準確和可靠度，但不能保證其絕對準確和可靠，且亦不會承擔因任何不準確或遺漏而引起的任何損失或損害的責任(不管是否侵權法下的責任或合約責任又或其他責任)。
+                    <br>
+                    <br>
+                    <!-- 「基本報價服務」旨在提供投資參考資料。「基本報價服務」只提供基本巿場資訊作參考用途，投資者應考慮是否須要更詳細的巿場資訊作參考或協助他們作投資決定。 -->
+					「中央結算系統持股紀錄」旨在提供投資參考資料。您不得以任何格式和任何方式仿製、複製、下載或儲存此處提供的任何內容、文件、提要或數據。香港交易所資訊服務有限公司、其控股公司及/或該等控股公司的任何附屬公司均力確保提供資料的準確和可靠度，但不能保證其絕對準確和可靠，且亦不會承擔因任何不準確或遺漏而引起的任何損失或損害的責任(不管是否侵權法下的責任或合約責任又或其他責任)。
+
+                </p>
+                <p class="text-right p-0"><img src="/home/images/dbpower-logo.gif" alt="財經智珠網有限公司商標"></p>
+                
+            </div>
+        </div>
+    </div>
+</div> 
+    <script src="/home/js/clsa-app.js?date=261222041206" nonce="1uOltp4CzsTZu1iRxg8pug=="></script><script src="/home/js/clsa-script.js?date=261222041206" nonce="1uOltp4CzsTZu1iRxg8pug=="></script><script nonce="1uOltp4CzsTZu1iRxg8pug==">
+        const lang = 'tc';
+        const pageTitle = '中信證券輪證網站';
+        const curUrl = 'http://www.citicswarrants.com/tc/404';
+        const gtagType = 'tcx3m0';
+    </script><script nonce="1uOltp4CzsTZu1iRxg8pug==">
+    $('.db-tc').on('click',function(){
+        $('#dbpower-terms').modal('show')
+    })
+
+    var d = new Date();
+    var x = document.getElementById("footeryear");
+    x.innerHTML = d.getFullYear();
+</script>
+</body></html>
