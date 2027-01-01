@@ -13,9 +13,9 @@
     --bg-input: #0a1120;
     --border: #1e293b;
     --border-bright: #334155;
-    --text-primary: #f1f5f9;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
     --accent-blue: #3b82f6;
     --accent-blue-hover: #2563eb;
     --accent-cyan: #38bdf8;
@@ -149,8 +149,8 @@
   .idx-card:hover { border-color: var(--border-bright); background: var(--bg-card-hover); }
   .idx-card.active { border-color: #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,0.35); }
   .idx-card-l .idx-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .idx-card-l .idx-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-  .idx-card-l .idx-src { font-size: 10px; color: var(--accent-cyan); margin-top: 2px; opacity: 0.9; }
+  .idx-card-l .idx-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
+  .idx-card-l .idx-src { font-size: 12px; color: var(--accent-cyan); margin-top: 2px; opacity: 0.95; }
   .sub-card { position: relative; }
   .corner-badge {
     font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
@@ -160,7 +160,7 @@
   .corner-verified { background: var(--bull-bg); color: var(--bull); border-color: rgba(16,185,129,0.4); }
   .idx-card-r { text-align: right; }
   .idx-card-r .idx-val { font-size: 16px; font-weight: 800; }
-  .idx-card-r .idx-chg { font-size: 11px; font-weight: 700; }
+  .idx-card-r .idx-chg { font-size: 12px; font-weight: 700; }
   .pulse-toolbar {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 8px; margin-bottom: -4px; padding: 0 2px;
@@ -203,7 +203,7 @@
 
   .meta-row {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    margin-top: 5px; font-size: 11px; color: var(--text-muted);
+    margin-top: 5px; font-size: 12px; color: var(--text-secondary);
   }
   .meta-warn {
     color: var(--warn); background: var(--warn-bg); padding: 1px 6px;
@@ -237,7 +237,7 @@
 
   .ohlc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 8px 0 4px; font-size: 12px; }
   .ohlc-item span.k { color: var(--text-muted); margin-right: 3px; }
-  .legend-hint { font-size: 11px; color: var(--text-muted); padding: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .legend-hint { font-size: 12px; color: var(--text-secondary); padding: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 10px; }
   .inspector-banner {
     background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-bright);
     border-left: 3px solid var(--accent-cyan); border-radius: 6px;
@@ -251,7 +251,7 @@
   }
   canvas.chart-canvas { display: block; width: 100%; cursor: crosshair; }
   .chart-footer-legend {
-    margin-top: 8px; font-size: 11px; color: var(--text-muted);
+    margin-top: 8px; font-size: 12px; color: var(--text-secondary);
     display: flex; flex-wrap: wrap; gap: 12px; line-height: 1.6;
   }
   .swatch { display: inline-block; width: 10px; height: 2px; vertical-align: middle; margin-right: 4px; }
@@ -292,9 +292,9 @@
   .kpi-box {
     background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
   }
-  .kpi-box .k-lbl { font-size: 11px; color: var(--text-muted); }
+  .kpi-box .k-lbl { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
   .kpi-box .k-val { font-size: 17px; font-weight: 800; margin-top: 3px; }
-  .kpi-box .k-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .kpi-box .k-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.45; }
 
   .sub-card {
     background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
@@ -312,7 +312,7 @@
   .checklist-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 7px; margin-top: 8px; }
   .chk-item {
     display: flex; align-items: center; gap: 7px; padding: 6px 9px;
-    background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-size: 11px; cursor: pointer;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; font-size: 12px; cursor: pointer;
   }
   .chk-item input { accent-color: var(--accent-cyan); cursor: pointer; }
   .chk-item.done { border-color: rgba(16,185,129,0.35); color: var(--text-primary); }
@@ -329,10 +329,10 @@
     flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
   }
   .section-title { font-size: 15px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 7px; }
-  .section-sub { font-size: 11px; color: var(--text-muted); }
+  .section-sub { font-size: 12px; color: var(--text-secondary); }
 
   .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; align-items: end; }
-  .field label { display: block; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .field label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
   .field input, .field select, .field textarea {
     width: 100%; background: var(--bg-input); border: 1px solid var(--border-bright);
     color: var(--text-primary); border-radius: 6px; padding: 6px 9px; font-size: 12px; outline: none;
@@ -341,14 +341,14 @@
   .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-blue); }
 
   table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  table.data-table th { text-align: left; color: var(--text-muted); font-weight: 600; font-size: 11px; padding: 7px 6px; border-bottom: 1px solid var(--border); }
+  table.data-table th { text-align: left; color: var(--text-secondary); font-weight: 600; font-size: 12px; padding: 7px 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   table.data-table td { padding: 7px 6px; border-bottom: 1px solid rgba(30, 41, 59, 0.6); vertical-align: middle; }
   .empty-state { text-align: center; padding: 16px 12px; color: var(--text-muted); font-size: 12px; border: 1px dashed var(--border); border-radius: 8px; }
 
   .event-compare-box { margin-top: 12px; padding: 11px 12px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; }
   .compare-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .metric-mini { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
-  .metric-mini .lbl { font-size: 10px; color: var(--text-muted); }
+  .metric-mini .lbl { font-size: 12px; color: var(--text-secondary); }
   .metric-mini .val { font-size: 13px; font-weight: 700; margin-top: 2px; }
 
   /* 6-Card Rule-Based Summary */
@@ -365,7 +365,7 @@
   .kv-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 12px; }
   .kv-k { color: var(--text-secondary); }
   .kv-v { font-weight: 600; text-align: right; }
-  .card-footnote { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.8); font-size: 11px; color: var(--text-muted); line-height: 1.5; }
+  .card-footnote { margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.8); font-size: 12px; color: var(--text-secondary); line-height: 1.55; }
 
   /* AI Panel */
   .ai-panel {
@@ -393,7 +393,7 @@
   .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
   .modal-section { margin-bottom: 14px; padding: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
   .modal-section h4 { font-size: 13px; margin-bottom: 8px; color: var(--accent-cyan); }
-  .help-txt { font-size: 11px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+  .help-txt { font-size: 12px; color: var(--text-secondary); margin-top: 6px; line-height: 1.55; }
 
   .toast {
     position: fixed; bottom: 20px; right: 20px; background: #1e293b; color: #fff;
@@ -411,14 +411,64 @@
   .text-purple { color: #c4b5fd; }
 
   .disclaimer-bar {
-    text-align: center; font-size: 11px; color: var(--text-muted);
+    text-align: center; font-size: 12px; color: var(--text-secondary);
     padding: 10px 12px; border-top: 1px solid var(--border); margin-top: 4px;
+  }
+
+  /* P2-5: Password key input + clear/toggle buttons */
+  .key-input-row { display: flex; align-items: center; gap: 6px; }
+  .key-input-row input { flex: 1; min-width: 0; }
+  .btn-clear-key { padding: 6px 9px; font-size: 12px; color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+  .btn-clear-key:hover { background: rgba(239,68,68,0.16); border-color: #ef4444; }
+
+  /* P1-7: Separate Roadmap Section */
+  details.roadmap-section {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px 16px;
+  }
+  details.roadmap-section > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center;
+    justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700;
+    color: var(--text-primary); user-select: none;
+  }
+  details.roadmap-section > summary::-webkit-details-marker { display: none; }
+  details.roadmap-section[open] > summary { margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* P2-6: Horizontal Table Scroll & 390px Mobile Topbar Drawer */
+  .table-scroll-wrap {
+    width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border-radius: 6px;
+  }
+  .table-scroll-wrap table.data-table { min-width: 520px; }
+
+  .mobile-menu-btn { display: none; }
+  .topbar-collapsible { display: contents; }
+
+  @media (max-width: 640px) {
+    header.topbar { padding: 8px 12px; }
+    .mobile-menu-btn { display: inline-flex; }
+    .topbar-inner { gap: 8px; }
+    .brand-sub { display: none; }
+    .topbar-collapsible {
+      display: none; width: 100%; flex-direction: column; gap: 8px;
+      padding-top: 8px; border-top: 1px solid var(--border);
+    }
+    header.topbar.mobile-open .topbar-collapsible { display: flex; }
+    .quick-bar { display: none; margin-top: 8px; }
+    header.topbar.mobile-open .quick-bar { display: flex; }
+    .search-wrap { max-width: 100%; width: 100%; min-width: 0; }
+    .right-controls { width: 100%; justify-content: flex-start; }
+    .mode-badge { font-size: 11px; white-space: normal; line-height: 1.3; }
+    main.container { padding: 10px 10px 36px; gap: 12px; }
+    .panel, .reports-hub, .ai-panel { padding: 12px; }
+    .compare-metrics { grid-template-columns: 1fr; }
+    .kpi-row-4 { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header class="topbar">
+<header class="topbar" id="topHeader">
   <div class="topbar-inner">
     <div class="brand-group">
       <div class="brand-icon">B</div>
@@ -430,17 +480,21 @@
       </div>
     </div>
 
-    <div class="search-wrap">
-      <input id="tickerInput" class="search-input" type="text" placeholder="輸入指數或股票：HSI / IXIC / DJI / 0700 / NVDA" />
-      <button id="btnSearch" class="btn btn-primary">查詢</button>
-    </div>
+    <button id="btnMobileMenu" class="btn btn-sm mobile-menu-btn" aria-expanded="false">☰ 搜尋・標的・工具</button>
 
-    <div class="right-controls">
-      <input id="csvFileInput" type="file" accept=".csv,.txt" style="display:none;" />
-      <button id="btnImportCsv" class="btn" title="匯入 TradingView / Yahoo CSV（支援恒指、納指、道指及任何個股）">📂 匯入 CSV</button>
-      <button id="btnOpenReportImport" class="btn btn-amber" title="貼上你的牛熊證／期權／HSI終端盤後 JSON 更新圖表">📥 導入報告 JSON</button>
-      <span id="modeBadge" class="mode-badge mode-demo">DEMO 離線模式</span>
-      <button id="btnSettings" class="btn">⚙️ 設定</button>
+    <div class="topbar-collapsible">
+      <div class="search-wrap">
+        <input id="tickerInput" class="search-input" type="text" placeholder="輸入指數或股票：HSI / IXIC / DJI / 0700 / NVDA" />
+        <button id="btnSearch" class="btn btn-primary">查詢</button>
+      </div>
+
+      <div class="right-controls">
+        <input id="csvFileInput" type="file" accept=".csv,.txt" style="display:none;" />
+        <button id="btnImportCsv" class="btn" title="匯入 TradingView / Yahoo CSV（支援恒指、納指、道指及任何個股）">📂 匯入 CSV</button>
+        <button id="btnOpenReportImport" class="btn btn-amber" title="貼上你的牛熊證／期權／HSI終端盤後 JSON 更新圖表">📥 導入報告 JSON</button>
+        <span id="modeBadge" class="mode-badge mode-demo">DEMO 離線模式</span>
+        <button id="btnSettings" class="btn">⚙️ 設定</button>
+      </div>
     </div>
   </div>
 
@@ -468,7 +522,7 @@
   <div class="pulse-toolbar">
     <div class="pulse-toolbar-l">
       <span>🌍 三大核心指數 EOD 收市脈搏</span>
-      <span id="pulseStatusText" class="text-muted num" style="font-size:11px;font-weight:500;">檢查本機快取中...</span>
+      <span id="pulseStatusText" class="text-muted num" style="font-size:12px;font-weight:500;">檢查本機快取中...</span>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button id="btnClearCache" class="btn btn-sm" title="清除本機已儲存的行情快取">🗑️ 清空快取</button>
@@ -666,13 +720,6 @@
         </div>
       </div>
 
-      <div class="sub-card" style="margin-top:12px;">
-        <h4>
-          <span>HSI Futures Research Terminal — 13 頁研究終端開發藍圖與階段核對清單（點擊可儲存進度）</span>
-          <span class="num text-cyan" id="termProgressTxt">0 / 13</span>
-        </h4>
-        <div class="checklist-grid" id="terminalChecklist"></div>
-      </div>
     </div>
 
     <!-- TAB 4: FUSION SYNTHESIS -->
@@ -778,6 +825,16 @@
     </div>
   </section>
 
+  <!-- P1-7: Dedicated Roadmap Section (separated from analytics tabs) -->
+  <details class="roadmap-section" id="roadmapSection">
+    <summary>
+      <span>🗺️ Roadmap 開發藍圖 — HSI Futures Research Terminal 13 頁研究終端進度清單（點擊展開／勾選可本機儲存・不影響數據分析）</span>
+      <span class="num text-cyan" id="termProgressTxt">0 / 13</span>
+    </summary>
+    <div class="help-txt" style="margin-bottom:8px;">此區僅用於紀錄研究終端 13 個模組的開發與核對進度，與上方行情及三報告數據運算完全獨立。</div>
+    <div class="checklist-grid" id="terminalChecklist"></div>
+  </details>
+
   <div class="disclaimer-bar">
     ⚠️ 數據衛生與合規聲明：本系統所有指數、個股、牛熊證街貨、期權 OI 牆及終端回測數據均為 EOD 收市數據或示範快照（非即時盤口），嚴格區分「示範模擬」與「用戶導入快照」，未提供數據一律標記「未能核實」。本平台僅供量化研究與教學用途，不提供自動下單、不作任何回報保證，亦不構成投資建議。
   </div>
@@ -814,12 +871,20 @@
         </select>
       </div>
       <div class="field" style="margin-bottom:10px;">
-        <label>Twelve Data API Key（選填）</label>
-        <input id="cfgTwelveKey" type="password" placeholder="貼上 Twelve Data API Key" />
+        <label>Twelve Data API Key（選填・僅存本機瀏覽器）</label>
+        <div class="key-input-row">
+          <input id="cfgTwelveKey" type="password" autocomplete="off" placeholder="貼上 Twelve Data API Key" />
+          <button type="button" class="btn btn-sm" data-toggle-pw="cfgTwelveKey" title="顯示／隱藏">👁️</button>
+          <button type="button" class="btn btn-sm btn-clear-key" data-clear-key="cfgTwelveKey" title="清除此 Key">✕ 清除</button>
+        </div>
       </div>
       <div class="field">
-        <label>EODHD API Key（選填）</label>
-        <input id="cfgEodhdKey" type="password" placeholder="貼上 EODHD API Token" />
+        <label>EODHD API Key（選填・僅存本機瀏覽器）</label>
+        <div class="key-input-row">
+          <input id="cfgEodhdKey" type="password" autocomplete="off" placeholder="貼上 EODHD API Token" />
+          <button type="button" class="btn btn-sm" data-toggle-pw="cfgEodhdKey" title="顯示／隱藏">👁️</button>
+          <button type="button" class="btn btn-sm btn-clear-key" data-clear-key="cfgEodhdKey" title="清除此 Key">✕ 清除</button>
+        </div>
       </div>
     </div>
 
@@ -833,8 +898,12 @@
         </select>
       </div>
       <div class="field" style="margin-bottom:8px;">
-        <label>AI API Key（僅存於本機瀏覽器）</label>
-        <input id="cfgAiKey" type="password" placeholder="不填仍可免費使用本地聯合量化報告" />
+        <label>AI API Key（選填・僅存於本機瀏覽器）</label>
+        <div class="key-input-row">
+          <input id="cfgAiKey" type="password" autocomplete="off" placeholder="不填仍可免費使用本地聯合量化報告" />
+          <button type="button" class="btn btn-sm" data-toggle-pw="cfgAiKey" title="顯示／隱藏">👁️</button>
+          <button type="button" class="btn btn-sm btn-clear-key" data-clear-key="cfgAiKey" title="清除此 Key">✕ 清除</button>
+        </div>
       </div>
       <div class="field">
         <label>自訂 OpenAI Endpoint</label>
@@ -1306,6 +1375,8 @@
       version: 'HSI Futures Research Terminal V8 / v2',
       regimeSummary: '中性震盪・等待放量突破 23,800 或回測 23,000',
       strategyName: 'PA-Adaptive Hull + PVT + WBB + 2×ATR Stop',
+      backtestPeriod: '2025-01-02 ~ 2025-03-31 (示範樣本)',
+      costAssumption: '每邊 1.5 點滑點＋HK$30 佣金/張（示範口徑）',
       totalTrades: 360,
       cumReturnPct: 35.86,
       cumPnlHkd: 3585.6,
@@ -2382,7 +2453,8 @@
       ctx.fillText(meta.isIndex ? p.toFixed(0) : p.toFixed(p < 10 ? 3 : 2), cssW - padR + 6, y + 3);
     }
 
-    const labelEvery = Math.max(1, Math.round(visCount / (cssW < 600 ? 5 : 8)));
+    const maxDateLabels = cssW < 480 ? 3 : (cssW < 760 ? 5 : 7);
+    const labelEvery = Math.max(1, Math.ceil(visCount / maxDateLabels));
     for (let i = vStart; i <= vEnd; i += labelEvery) {
       const x = Math.round(idxToX(i)) + 0.5;
       ctx.strokeStyle = 'rgba(30,41,59,0.4)';
@@ -2391,8 +2463,10 @@
       ctx.moveTo(x, p2Top); ctx.lineTo(x, p2Top + p2H);
       ctx.moveTo(x, p3Top); ctx.lineTo(x, p3Top + p3H);
       ctx.stroke();
-      ctx.fillStyle = '#64748b'; ctx.textAlign = 'center';
-      ctx.fillText(bars[i].date.slice(2, 10), x, h - 7);
+      if (x > padL + 36 && x < cssW - padR - 36) {
+        ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center'; ctx.font = '10px ui-monospace, monospace';
+        ctx.fillText(bars[i].date, x, h - 7);
+      }
     }
 
     ctx.strokeStyle = '#1e293b';
@@ -2472,50 +2546,87 @@
         ctx.fillText(s.type, idxToX(s.idx), s.type === 'SH' ? priceToY(s.price) - 10 : priceToY(s.price) + 12);
       });
     }
+    // Per-bar vertical badge stacking to eliminate overlapping labels (P2-1)
+    const topStack = new Map(), botStack = new Map();
+    const placeTop = idx => {
+      const n = topStack.get(idx) || 0; topStack.set(idx, n + 1);
+      return Math.max(p1Top + 10, priceToY(bars[idx].high) - 13 - n * 16);
+    };
+    const placeBot = idx => {
+      const n = botStack.get(idx) || 0; botStack.set(idx, n + 1);
+      return Math.min(p1Top + p1H - 10, priceToY(bars[idx].low) + 14 + n * 16);
+    };
+
     if (state.layers.breakouts) {
       breakouts.forEach(bo => {
         if (bo.idx < vStart || bo.idx > vEnd) return;
         const bg = bo.code === 'FB' ? '#f59e0b' : (bo.direction === 'bull' ? '#0ea5e9' : '#f43f5e');
-        drawBadge(ctx, idxToX(bo.idx), bo.direction === 'bull' ? priceToY(bars[bo.idx].low) + 14 : priceToY(bars[bo.idx].high) - 14, bo.code, bg, '#fff');
+        drawBadge(ctx, idxToX(bo.idx), bo.direction === 'bull' ? placeBot(bo.idx) : placeTop(bo.idx), bo.code, bg, '#fff');
       });
     }
     if (state.layers.candles) {
       candlePatterns.forEach(cp => {
         if (cp.idx < vStart || cp.idx > vEnd) return;
         const bg = cp.bias === 'bull' ? colors.bull : (cp.bias === 'bear' ? colors.bear : '#64748b');
-        drawBadge(ctx, idxToX(cp.idx), priceToY(bars[cp.idx].high) - 12, 'C', bg, '#fff');
+        drawBadge(ctx, idxToX(cp.idx), placeTop(cp.idx), 'C', bg, '#fff');
       });
     }
     if (state.layers.patterns) {
       chartPatterns.forEach(cp => {
         if (cp.endIdx < vStart || cp.endIdx > vEnd) return;
-        drawBadge(ctx, idxToX(cp.endIdx), priceToY(bars[cp.endIdx].high) - 24, cp.code, '#8b5cf6', '#fff');
+        drawBadge(ctx, idxToX(cp.endIdx), placeTop(cp.endIdx), cp.code, '#8b5cf6', '#fff');
       });
     }
     if (state.layers.events) {
+      const evStack = new Map();
       (allEvents[meta.symbol] || []).forEach(ev => {
         const idx = findClosestBarIdx(bars, ev.date);
         if (idx >= vStart && idx <= vEnd) {
           const x = idxToX(idx);
+          const en = evStack.get(idx) || 0; evStack.set(idx, en + 1);
           ctx.save(); ctx.strokeStyle = 'rgba(244,114,182,0.35)'; ctx.setLineDash([2, 3]);
           ctx.beginPath(); ctx.moveTo(x, p1Top); ctx.lineTo(x, p1Top + p1H); ctx.stroke(); ctx.restore();
-          drawBadge(ctx, x, p1Top + 14, 'E', '#ec4899', '#fff');
+          drawBadge(ctx, x, p1Top + 14 + en * 16, 'E', '#ec4899', '#fff');
         }
       });
     }
     ctx.restore();
 
-    // Right Axis Tags
+    // Right Axis Tags with collision-avoidance spacing (P2-1)
+    const axisTags = [];
     if (state.layers.sr) {
       sr.all.forEach(l => {
         const y = priceToY(l.price);
         if (y >= p1Top + 6 && y <= p1Top + p1H - 6) {
-          drawAxisTag(ctx, cssW - padR + 2, y, `${l.kind} ${meta.isIndex ? l.price.toFixed(0) : l.price.toFixed(1)}×${l.touches}`, l.kind === 'R' ? '#dc2626' : '#059669');
+          axisTags.push({
+            y, priority: 1,
+            text: `${l.kind} ${meta.isIndex ? l.price.toFixed(0) : l.price.toFixed(1)}×${l.touches}`,
+            bg: l.kind === 'R' ? '#dc2626' : '#059669'
+          });
         }
       });
     }
     const lb = bars[bars.length - 1];
-    drawAxisTag(ctx, cssW - padR + 2, priceToY(lb.close), meta.isIndex ? lb.close.toFixed(0) : lb.close.toFixed(2), lb.close >= lb.open ? colors.bull : colors.bear);
+    axisTags.push({
+      y: priceToY(lb.close), priority: 2,
+      text: meta.isIndex ? lb.close.toFixed(0) : lb.close.toFixed(2),
+      bg: lb.close >= lb.open ? colors.bull : colors.bear
+    });
+    axisTags.sort((a, b) => a.y - b.y);
+    const minGap = 18;
+    for (let i = 1; i < axisTags.length; i++) {
+      if (axisTags[i].y - axisTags[i - 1].y < minGap) {
+        axisTags[i].y = axisTags[i - 1].y + minGap;
+      }
+    }
+    for (let i = axisTags.length - 1; i >= 0; i--) {
+      if (axisTags[i].y > p1Top + p1H - 8) axisTags[i].y = p1Top + p1H - 8;
+      if (i > 0 && axisTags[i].y - axisTags[i - 1].y < minGap) {
+        axisTags[i - 1].y = Math.max(p1Top + 8, axisTags[i].y - minGap);
+      }
+    }
+    axisTags.filter(t => t.priority === 1).forEach(t => drawAxisTag(ctx, cssW - padR + 2, t.y, t.text, t.bg));
+    axisTags.filter(t => t.priority === 2).forEach(t => drawAxisTag(ctx, cssW - padR + 2, t.y, t.text, t.bg));
 
     // Pane 2: RSI
     const rsiToY = v => p2Top + ((100 - v) / 100) * p2H;
@@ -2786,12 +2897,12 @@
       <div class="kpi-box">
         <div class="k-lbl">上方熊證最重貨區</div>
         <div class="k-val num text-bull">${heaviestBear ? heaviestBear.zone : '未能核實'}</div>
-        <div class="k-sub">${heaviestBear ? `對沖張數 ${heaviestBear.bear.toLocaleString()}・距現貨 +${heaviestBear.mid - spot} 點` : '--'}</div>
+        <div class="k-sub">${heaviestBear ? `對沖張數 ${heaviestBear.bear.toLocaleString()}・距現貨 ${heaviestBear.mid - spot >= 0 ? '+' : ''}${heaviestBear.mid - spot} 點<br>計法：區間中位 ${heaviestBear.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
       </div>
       <div class="kpi-box">
         <div class="k-lbl">下方牛證最重貨區</div>
         <div class="k-val num text-bear">${heaviestBull ? heaviestBull.zone : '未能核實'}</div>
-        <div class="k-sub">${heaviestBull ? `對沖張數 ${heaviestBull.bull.toLocaleString()}・距現貨 ${heaviestBull.mid - spot} 點` : '--'}</div>
+        <div class="k-sub">${heaviestBull ? `對沖張數 ${heaviestBull.bull.toLocaleString()}・距現貨 ${heaviestBull.mid - spot >= 0 ? '+' : ''}${heaviestBull.mid - spot} 點<br>計法：區間中位 ${heaviestBull.mid.toLocaleString()} − 現貨 ${spot.toLocaleString()}` : '--'}</div>
       </div>
     `;
 
@@ -2818,51 +2929,79 @@
   function drawCbbcChart() {
     const el = document.getElementById('cbbcCanvas');
     if (!el || el.offsetParent === null) return;
-    const { c: ctx, w, h } = prepCanvas(el, 320);
+    const { c: ctx, w, h } = prepCanvas(el, 345);
     const buckets = reportsData.cbbc.buckets;
     const spot = Number(reportsData.spotHsi || 23380);
 
     ctx.fillStyle = '#090f1c'; ctx.fillRect(0, 0, w, h);
-    const padL = 105, padR = 24, padT = 26, padB = 22;
+    const padL = 108, padR = 26, padT = 30, padB = 38;
     const plotW = w - padL - padR, plotH = h - padT - padB;
     const midX = padL + plotW * 0.5;
-    const maxVal = Math.max(100, ...buckets.map(b => Math.max(b.bear, b.bull))) * 1.15;
+    const halfSpan = plotW * 0.45;
+    const rawMax = Math.max(100, ...buckets.map(b => Math.max(b.bear, b.bull)));
+    const tickStep = rawMax <= 500 ? 250 : (rawMax <= 1200 ? 500 : 1000);
+    const maxVal = Math.ceil((rawMax * 1.15) / tickStep) * tickStep;
     const rowH = plotH / Math.max(1, buckets.length);
 
-    // Center axis
-    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(midX, padT - 6); ctx.lineTo(midX, h - padB); ctx.stroke();
+    // Symmetric vertical scale gridlines & bottom X-axis ticks (P1-2)
+    ctx.strokeStyle = 'rgba(51,65,85,0.45)';
+    ctx.lineWidth = 1;
+    ctx.font = '11px ui-monospace, monospace';
+    const tickFracs = [0.5, 1.0];
+    tickFracs.forEach(frac => {
+      const val = Math.round(maxVal * frac);
+      const dx = halfSpan * frac;
+      [midX - dx, midX + dx].forEach(tx => {
+        ctx.save(); ctx.setLineDash([2, 3]);
+        ctx.beginPath(); ctx.moveTo(tx, padT); ctx.lineTo(tx, h - padB); ctx.stroke();
+        ctx.restore();
+        ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'center';
+        ctx.fillText(val.toLocaleString(), tx, h - padB + 14);
+      });
+    });
+    // Center 0 axis & bottom baseline
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(midX, padT - 4); ctx.lineTo(midX, h - padB);
+    ctx.moveTo(padL, h - padB); ctx.lineTo(w - padR, h - padB);
+    ctx.stroke();
+    ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center';
+    ctx.fillText('0', midX, h - padB + 14);
+    ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+    ctx.fillText('對沖期指張數（左：牛證街貨 ｜ 右：熊證街貨）', midX, h - 7);
 
-    // Header labels
-    ctx.font = 'bold 11px sans-serif';
-    ctx.fillStyle = '#f87171'; ctx.textAlign = 'right'; ctx.fillText('← 牛證街貨 (下方支持/殺牛區)', midX - 10, 16);
-    ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';  ctx.fillText('熊證街貨 (上方阻力/屠熊區) →', midX + 10, 16);
+    // Header labels strictly aligned with bar directions (left=red bull, right=green bear)
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillStyle = '#f87171'; ctx.textAlign = 'right';
+    ctx.fillText('← 牛證街貨（左伸・紅條）', midX - 10, 18);
+    ctx.fillStyle = '#34d399'; ctx.textAlign = 'left';
+    ctx.fillText('熊證街貨（右伸・綠條）→', midX + 10, 18);
 
     let spotLineY = null;
     buckets.forEach((b, i) => {
       const y = padT + i * rowH;
-      const barH = Math.max(10, rowH * 0.62);
+      const barH = Math.max(11, rowH * 0.6);
       const cy = y + rowH / 2;
 
       // Zone label
-      ctx.fillStyle = '#94a3b8'; ctx.font = '10px ui-monospace, monospace'; ctx.textAlign = 'right';
-      ctx.fillText(b.zone, padL - 8, cy + 3);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText(b.zone, padL - 8, cy + 4);
 
       // Subtle row grid
-      ctx.strokeStyle = 'rgba(30,41,59,0.45)';
+      ctx.strokeStyle = 'rgba(30,41,59,0.5)';
       ctx.beginPath(); ctx.moveTo(padL, y + rowH); ctx.lineTo(w - padR, y + rowH); ctx.stroke();
 
       if (b.bear > 0) {
-        const bw = (b.bear / maxVal) * (plotW * 0.46);
-        ctx.fillStyle = 'rgba(16,185,129,0.78)';
+        const bw = (b.bear / maxVal) * halfSpan;
+        ctx.fillStyle = 'rgba(16,185,129,0.82)';
         drawRoundRectPath(ctx, midX + 2, cy - barH / 2, bw, barH, 3); ctx.fill();
-        ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'left'; ctx.fillText(String(b.bear), midX + bw + 6, cy + 3);
+        ctx.fillStyle = '#a7f3d0'; ctx.textAlign = 'left'; ctx.fillText(b.bear.toLocaleString(), midX + bw + 6, cy + 4);
       }
       if (b.bull > 0) {
-        const bw = (b.bull / maxVal) * (plotW * 0.46);
-        ctx.fillStyle = 'rgba(239,68,68,0.78)';
+        const bw = (b.bull / maxVal) * halfSpan;
+        ctx.fillStyle = 'rgba(239,68,68,0.82)';
         drawRoundRectPath(ctx, midX - 2 - bw, cy - barH / 2, bw, barH, 3); ctx.fill();
-        ctx.fillStyle = '#fecaca'; ctx.textAlign = 'right'; ctx.fillText(String(b.bull), midX - bw - 6, cy + 3);
+        ctx.fillStyle = '#fecaca'; ctx.textAlign = 'right'; ctx.fillText(b.bull.toLocaleString(), midX - bw - 6, cy + 4);
       }
 
       if (spotLineY == null && i < buckets.length - 1 && spot <= b.mid && spot >= buckets[i + 1].mid) {
@@ -2873,8 +3012,8 @@
     if (spotLineY != null) {
       ctx.save(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
       ctx.beginPath(); ctx.moveTo(padL, spotLineY); ctx.lineTo(w - padR, spotLineY); ctx.stroke();
-      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px ui-monospace, monospace'; ctx.textAlign = 'right';
-      ctx.fillText(`HSI 現貨 ${spot}`, w - padR - 4, spotLineY - 4);
+      ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 11px ui-monospace, monospace'; ctx.textAlign = 'right';
+      ctx.fillText(`HSI 現貨 ${spot.toLocaleString()}`, w - padR - 4, spotLineY - 5);
       ctx.restore();
     }
     if (!reportsData.isVerifiedImport) {
@@ -2953,7 +3092,7 @@
     const strikes = o.strikes;
 
     ctx.fillStyle = '#090f1c'; ctx.fillRect(0, 0, w, h);
-    const padL = 46, padR = 16, padT = 26, padB = 34;
+    const padL = 46, padR = 16, padT = 40, padB = 34;
     const plotW = w - padL - padR, plotH = h - padT - padB;
     const maxOi = Math.max(1000, ...strikes.map(s => Math.max(s.callOi, s.putOi))) * 1.15;
     const step = plotW / strikes.length;
@@ -3005,7 +3144,7 @@
     ctx.save(); ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + plotH); ctx.stroke();
     ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 10px ui-monospace, monospace'; ctx.textAlign = 'center';
-    ctx.fillText(`Spot ${spot}`, sx, padT - 8);
+    ctx.fillText(`Spot ${spot}`, Math.max(padL + 36, Math.min(w - padR - 36, sx)), padT - 6);
 
     const mx = strikeToX(o.maxPain);
     ctx.strokeStyle = '#c084fc';
@@ -3078,9 +3217,13 @@
         <div class="k-sub">${escapeHtml(t.regimeSummary)}</div>
       </div>
       <div class="kpi-box">
-        <div class="k-lbl">回測累計回報 (${t.totalTrades} 筆)</div>
+        <div class="k-lbl">回測累計回報（共 ${t.totalTrades} 筆交易）</div>
         <div class="k-val num text-bull">+${t.cumReturnPct.toFixed(2)}%</div>
-        <div class="k-sub">累計淨利 HK$${t.cumPnlHkd.toLocaleString()}（歷史樣本・不保證未來）</div>
+        <div class="k-sub">
+          累計淨利 HK$${t.cumPnlHkd.toLocaleString()}（不保證未來）<br>
+          期間：${escapeHtml(t.backtestPeriod || '未能核實')}<br>
+          成本：${escapeHtml(t.costAssumption || '未計入交易成本（未能核實）')}
+        </div>
       </div>
       <div class="kpi-box">
         <div class="k-lbl">Leave-One-Out 穩健回報</div>
@@ -3252,10 +3395,10 @@
   function drawFusionRadar() {
     const el = document.getElementById('fusionRadarCanvas');
     if (!el || el.offsetParent === null) return;
-    const { c: ctx, w, h } = prepCanvas(el, 290);
+    const { c: ctx, w, h } = prepCanvas(el, 350);
     ctx.fillStyle = '#090f1c'; ctx.fillRect(0, 0, w, h);
 
-    const cx = w / 2, cy = h / 2 + 6, R = Math.min(w, h) * 0.34;
+    const cx = w / 2, cy = h / 2 + 10, R = Math.min(w * 0.34, h * 0.36);
     const curD = state.data;
     const nonHsi = Boolean(curD && !isHsiSelected());
     const stale = computeStaleInfo();
@@ -3276,10 +3419,10 @@
       { label: `時效風控 (${nonHsi ? '--' : hygieneScore})`, val: nonHsi ? 15 : hygieneScore }
     ];
 
-    // Rings
+    // Concentric Rings + Numeric Scale Ticks (25 / 50 / 75 / 100) (P2-4)
     for (let ring = 1; ring <= 4; ring++) {
       const rr = (R * ring) / 4;
-      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.4)' : 'rgba(51,65,85,0.6)';
+      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.4)' : 'rgba(71,85,105,0.75)';
       ctx.beginPath();
       axes.forEach((_, i) => {
         const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
@@ -3287,17 +3430,22 @@
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = isGreyed ? '#64748b' : '#94a3b8';
+      ctx.font = '10px ui-monospace, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(String(ring * 25), cx + 4, cy - rr + 3);
     }
 
-    // Spokes + Labels
-    ctx.font = 'bold 11px sans-serif';
+    // Spokes + Centered/Padded Labels
+    ctx.font = 'bold 12px sans-serif';
     axes.forEach((ax, i) => {
       const a = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
       const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
-      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.45)' : 'rgba(51,65,85,0.7)';
+      ctx.strokeStyle = isGreyed ? 'rgba(71,85,105,0.45)' : 'rgba(71,85,105,0.8)';
       ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
-      const lx = cx + Math.cos(a) * (R + 24), ly = cy + Math.sin(a) * (R + 18);
-      ctx.fillStyle = isGreyed ? '#64748b' : '#cbd5e1';
+      const lx = Math.max(54, Math.min(w - 54, cx + Math.cos(a) * (R + 28)));
+      const ly = Math.max(18, Math.min(h - 14, cy + Math.sin(a) * (R + 22)));
+      ctx.fillStyle = isGreyed ? '#64748b' : '#e2e8f0';
       ctx.textAlign = 'center'; ctx.fillText(ax.label, lx, ly + 4);
     });
 
@@ -3360,7 +3508,7 @@
     const banner = document.getElementById('inspectorBanner');
     banner.innerHTML = notes.length
       ? `<div>🔎 <strong>${b.date}</strong> — ${notes.join(' &nbsp;|&nbsp; ')}</div><span class="num text-cyan">已鎖定標記</span>`
-      : `<span>💡 游標移至或點按圖表上的 <strong>C / P / P? / E / BO / ▲B</strong> 標記即可查看精確量化依據。</span><span class="num text-muted">目前檢視：${b.date}</span>`;
+      : `<span>💡 游標移至或點按圖表上的 <strong>C / P / P? / E / BO / ▲B</strong> 標記即可查看精確量化依據。</span><span class="num text-cyan">${idx === bars.length - 1 ? '最新交易日：' : '目前檢視：'}${b.date}</span>`;
   }
 
   function renderAll() {
@@ -3399,7 +3547,11 @@
 
     document.getElementById('buyTitleSym').textContent = m.symbol;
     document.getElementById('summaryTitleSym').textContent = m.symbol;
-    document.getElementById('entryPriceLabel').textContent = `買入價格 (${m.currency})`;
+    document.getElementById('entryPriceLabel').textContent = m.isIndex ? `買入點位 (${m.currency})` : `買入價格 (${m.currency})`;
+    const epInp = document.getElementById('entryPrice');
+    if (epInp) epInp.placeholder = `如 ${fmtVal(d.last.close, m)}`;
+    const evInp = document.getElementById('eventTitle');
+    if (evInp) evInp.placeholder = m.market === 'HK_IDX' ? '如：期指月結轉倉 / 政策發佈' : (m.market === 'US_IDX' ? '如：聯儲局議息 / 非農公佈' : `如：${m.symbol} 業績公佈 / 重大消息`);
     document.getElementById('summaryMeta').textContent = `Rule-based・以 ${d.last.date} 數據計算・嚴格區分技術反彈與確認轉勢`;
     document.getElementById('aiTargetMeta').textContent = `分析對象：${m.symbol} (${m.name}) + 三大專業報告聯合審計・資料日期：${d.last.date}`;
 
@@ -3416,7 +3568,7 @@
   function renderEntries() {
     const d = state.data, list = allEntries[d.meta.symbol] || [], wrap = document.getElementById('entryListWrap');
     if (!list.length) { wrap.innerHTML = `<div class="empty-state">尚未有 ${d.meta.symbol} 的買入紀錄。</div>`; return; }
-    wrap.innerHTML = `<div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>日期</th><th>買入價</th><th>數量</th><th>浮動盈虧</th><th>備註</th><th></th></tr></thead><tbody>${
+    wrap.innerHTML = `<div class="table-scroll-wrap"><table class="data-table"><thead><tr><th>日期</th><th>買入價</th><th>數量</th><th>浮動盈虧</th><th>備註</th><th></th></tr></thead><tbody>${
       list.map((e, i) => {
         const pct = ((d.last.close - e.price) / e.price) * 100, cls = pct >= 0 ? 'text-bull' : 'text-bear';
         return `<tr><td class="num">${e.date}</td><td class="num">${fmtVal(e.price, d.meta)}</td><td class="num">${e.qty}</td><td class="num ${cls}"><strong>${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</strong></td><td class="text-muted">${escapeHtml(e.note || '—')}</td><td style="text-align:right;"><button class="btn btn-sm" onclick="window.__delEntry(${i})">刪除</button></td></tr>`;
@@ -3441,7 +3593,7 @@
       document.getElementById('eventCompareContent').innerHTML = '需要至少兩個事件才可比較。';
       return;
     }
-    wrap.innerHTML = `<div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>日期</th><th>事件標題</th><th>當日</th><th>量比</th><th>T+5/T+10</th><th></th></tr></thead><tbody>${
+    wrap.innerHTML = `<div class="table-scroll-wrap"><table class="data-table"><thead><tr><th>日期</th><th>事件標題</th><th>當日</th><th>量比</th><th>T+5/T+10</th><th></th></tr></thead><tbody>${
       list.map(ev => {
         const m = calcEventMetrics(ev), cls = m.dayRet >= 0 ? 'text-bull' : 'text-bear';
         const r5 = m.ret5 != null ? `${m.ret5 >= 0 ? '+' : ''}${m.ret5.toFixed(1)}%` : '--';
@@ -3529,10 +3681,11 @@
       <div class="summary-card">
         <div>
           <div class="card-top"><span class="card-kicker">PATTERN SIGNALS</span><span class="pill pill-blue">${d.candlePatterns.length + d.chartPatterns.length} 訊號</span></div>
-          <div class="card-headline">${d.candlePatterns.length} 陰陽燭・${d.chartPatterns.length} 圖表形態</div>
+          <div class="card-headline">${d.candlePatterns.length} 陰陽燭・${d.chartPatterns.length} 圖表形態（全數列出）</div>
           <div class="kv-list">
-            ${d.candlePatterns.slice(-2).reverse().map(c => `<div class="kv-row"><span class="kv-k">${c.date}</span><span class="kv-v">${c.name}</span></div>`).join('')}
-            ${d.chartPatterns.map(p => `<div class="kv-row"><span class="kv-k">${p.startDate}</span><span class="kv-v text-purple">${p.name} (${p.confirmed ? '確認' : '形成中'})</span></div>`).join('')}
+            ${d.candlePatterns.slice().reverse().map(c => `<div class="kv-row"><span class="kv-k num">${c.date}</span><span class="kv-v">${c.name}</span></div>`).join('')}
+            ${d.chartPatterns.map(p => `<div class="kv-row"><span class="kv-k num">${p.startDate}</span><span class="kv-v text-purple">${p.name} (${p.confirmed ? '確認' : '形成中'})</span></div>`).join('')}
+            ${(d.candlePatterns.length + d.chartPatterns.length === 0) ? '<div class="text-muted">近 30 根 K 線未檢出顯著形態</div>' : ''}
           </div>
         </div>
         <div class="card-footnote">・只使用歷史已形成 K 線，絕無未來函數</div>
@@ -3726,6 +3879,11 @@
   }
   mainCanvas.addEventListener('mousedown', e => { state.isDragging = true; state.dragStartX = e.clientX; state.dragStartView = state.viewStart; });
   window.addEventListener('mouseup', () => { state.isDragging = false; });
+  mainCanvas.addEventListener('mouseleave', () => {
+    if (!state.data || state.isDragging) return;
+    state.hoverIdx = state.data.bars.length - 1;
+    drawMainChart();
+  });
   mainCanvas.addEventListener('mousemove', e => {
     if (!state.data) return;
     if (state.isDragging) {
@@ -3964,6 +4122,40 @@
     if (tab === 'terminal') { drawEquityChart(); drawFactorIcChart(); }
     if (tab === 'fusion') drawFusionRadar();
   });
+
+  // P2-5: Password visibility toggle & one-click clear API key buttons
+  document.querySelectorAll('[data-toggle-pw]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.dataset.togglePw);
+      if (!inp) return;
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      btn.textContent = isPw ? '🙈' : '👁️';
+    });
+  });
+  document.querySelectorAll('[data-clear-key]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.clearKey;
+      const inp = document.getElementById(id);
+      if (inp) { inp.value = ''; inp.type = 'password'; }
+      if (id === 'cfgTwelveKey') config.twelveKey = '';
+      if (id === 'cfgEodhdKey') config.eodhdKey = '';
+      if (id === 'cfgAiKey') config.aiKey = '';
+      saveJSON(STORAGE_KEYS.CFG, config);
+      showToast('已清除該 API Key 並更新本機儲存');
+    });
+  });
+
+  // P2-6: Mobile 390px collapsible header drawer
+  const mobileMenuBtn = document.getElementById('btnMobileMenu');
+  const topHeaderEl = document.getElementById('topHeader');
+  if (mobileMenuBtn && topHeaderEl) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const opened = topHeaderEl.classList.toggle('mobile-open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(opened));
+      mobileMenuBtn.textContent = opened ? '✕ 收合選單' : '☰ 搜尋・標的・工具';
+    });
+  }
 
   // Bootstrap: auto-fetch live ^HSI, ^IXIC, ^DJI immediately on load
   applyColorScheme();
