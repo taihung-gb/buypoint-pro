@@ -541,6 +541,24 @@
   details.dev-tools-box > summary {
     cursor: pointer; font-size: 12.5px; font-weight: 700; color: #fca5a5;
   }
+  .cbbc-source-bar {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-input); border: 1px solid var(--border-bright);
+    border-radius: var(--radius-sm); padding: 3px 8px;
+  }
+  .cbbc-source-bar label {
+    font-size: 12px; font-weight: 700; color: var(--accent-cyan); white-space: nowrap;
+  }
+  .cbbc-source-bar select {
+    background: transparent; border: none; color: var(--text-primary);
+    font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+  }
+  .cbbc-source-bar select option { background: #0f172a; color: #f8fafc; }
+  .method-box {
+    margin-top: 10px; padding: 9px 12px; border-radius: 7px;
+    background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 12.5px; color: #e2e8f0; line-height: 1.55;
+  }
 </style>
 </head>
 <body>
@@ -694,7 +712,17 @@
           目前報告數據狀態：<strong class="text-warn">內置結構化示範快照（2026-12-24 盤後基準・請按「📥 導入報告 JSON」貼入你的最新 EOD 快照）</strong>
         </div>
       </div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <div class="cbbc-source-bar" title="選擇牛熊證街貨首選數據來源（自動儲存於本機，失敗時自動改用後備來源並明示）">
+          <label for="selCbbcSource">牛熊來源：</label>
+          <select id="selCbbcSource">
+            <option value="auto">自動（中信→瑞銀→摩通→中銀）</option>
+            <option value="citic">中信證券 (citicswarrants)</option>
+            <option value="ubs">瑞銀（瑞信舊工具）</option>
+            <option value="jpm">摩通 (jpmhkwarrants)</option>
+            <option value="boci">中銀國際 (bocifp)</option>
+          </select>
+        </div>
         <button id="btnDownloadReportTemplate" class="btn btn-sm btn-amber" title="下載三報告標準 JSON 範本檔，填妥後按「📥 導入報告 JSON」匯入">⬇️ 下載 JSON 範本檔</button>
         <button id="btnCopyCompactJson" class="btn btn-sm">📋 複製精簡聯合 JSON</button>
       </div>
@@ -726,6 +754,7 @@
         <div class="sub-card">
           <h4><span>牛熊證審計與資金口徑對照</span><span class="pill pill-blue" id="cbbcAuditTag">合規口徑</span></h4>
           <div id="cbbcAuditDetail"></div>
+          <div id="cbbcMethodologyBox" class="method-box"></div>
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
             <div style="font-size:12px;font-weight:700;color:var(--accent-cyan);margin-bottom:6px;">快速試算／調整現貨參考點位</div>
             <div class="form-row" style="margin-bottom:0;">
@@ -1093,6 +1122,7 @@
   const DEFAULT_CFG = {
     provider: 'auto',
     updatePolicy: 'manual',
+    cbbcSource: 'auto',
     twelveKey: '',
     eodhdKey: '',
     aiProvider: 'gemini',
@@ -2299,7 +2329,9 @@
     repoMarketData: null,
     repoMarketLoadedAt: 0,
     staleTestOverride: null, // null = auto-computed | 'force_open' | 'force_locked'
-    lastAiSymbol: null
+    lastAiSymbol: null,
+    cbbcAutoMeta: null,
+    cbbcMultiData: null
   };
 
   function syncSpotHsiFromLive(hsiData, mode) {
@@ -2494,6 +2526,223 @@
     }
     setViewportByTF(state.tfBars);
     renderAll();
+  }
+
+  function detectGitHubRawFileUrl(filename) {
+    try {
+      const host = window.location.hostname || '';
+      if (!host.endsWith('.github.io')) return null;
+      const owner = host.replace('.github.io', '');
+      const segs = (window.location.pathname || '').split('/').filter(Boolean);
+      const repo = segs.length > 0 ? segs[0] : `${owner}.github.io`;
+      return `https://raw.githubusercontent.com/${owner}/${repo}/main/${filename}`;
+    } catch {
+      return null;
+    }
+  }
+
+  const CBBC_PRIORITY = ['citic', 'ubs', 'jpm', 'boci'];
+  const CBBC_CATALOG = {
+    citic: {
+      name: '中信證券',
+      source: '中信證券 (citicswarrants.com)',
+      methodology: {
+        ratioMethod: '按全市場牛熊證街貨對沖期指張數佔比計算',
+        zoneInterval: '100 點收回價區間（依發行商分桶）',
+        unitLabel: '對沖期指張數（張）',
+        updateSchedule: '港股盤後更新'
+      }
+    },
+    ubs: {
+      name: '瑞銀（瑞信舊工具）',
+      source: '瑞銀 / 瑞信舊工具 (warrants.ubs.com)',
+      methodology: {
+        ratioMethod: '按全市場牛熊證街貨相對期指張數比例計算',
+        zoneInterval: '100 點收回價區間（依瑞銀街貨圖分桶）',
+        unitLabel: '相對期指張數（張）',
+        updateSchedule: '港股盤後更新'
+      }
+    },
+    jpm: {
+      name: '摩通',
+      source: '摩通 (jpmhkwarrants.com)',
+      methodology: {
+        ratioMethod: '按全市場牛熊證街貨比例統計',
+        zoneInterval: '100 點收回價區間',
+        unitLabel: '對沖期指張數（張）',
+        updateSchedule: '港股盤後更新'
+      }
+    },
+    boci: {
+      name: '中銀國際',
+      source: '中銀國際 (bocifp.com)',
+      methodology: {
+        ratioMethod: '按全市場牛熊證街貨相對期指張數比例計算（財經智珠網）',
+        zoneInterval: '100 點收回價區間（預設，另支援 50–500 點）',
+        unitLabel: '街貨相對期指對沖張數（張）［括號內為一日變化］',
+        updateSchedule: '每日 22:00（當日）及 08:00（上日）更新'
+      }
+    }
+  };
+
+  function applySelectedCbbcSource() {
+    const pref = config.cbbcSource || 'auto';
+    const selEl = document.getElementById('selCbbcSource');
+    if (selEl && selEl.value !== pref) selEl.value = pref;
+
+    const multi = state.cbbcMultiData;
+    if (!multi || !multi.sources) {
+      // No cbbc_data.json yet; keep current reportsData.cbbc untouched
+      return;
+    }
+
+    const sources = multi.sources;
+    const order = pref === 'auto'
+      ? CBBC_PRIORITY.slice()
+      : [pref, ...CBBC_PRIORITY.filter(k => k !== pref)];
+
+    let chosen = null;
+    let fallbackFromName = null;
+    let fallbackReason = null;
+
+    if (pref !== 'auto') {
+      const prefItem = sources[pref];
+      if (prefItem && prefItem.fetchStatus === 'ok' && prefItem.isRealData) {
+        chosen = prefItem;
+      } else {
+        fallbackFromName = (prefItem && prefItem.name) || (CBBC_CATALOG[pref] && CBBC_CATALOG[pref].name) || pref;
+        // 1st fallback: another source that succeeded today
+        const otherOk = order.slice(1).map(k => sources[k]).find(x => x && x.fetchStatus === 'ok' && x.isRealData);
+        if (otherOk) {
+          chosen = otherOk;
+          fallbackReason = `${fallbackFromName} 抓取失敗，已改用 ${otherOk.name} 數據（日期：${otherOk.asOfDate}）`;
+        } else if (prefItem && prefItem.isRealData && prefItem.asOfDate) {
+          // 2nd fallback: preferred source's own retained real data
+          chosen = prefItem;
+          fallbackReason = `${fallbackFromName} 今日抓取失敗，已保留上一份 ${fallbackFromName} 數據（日期：${prefItem.asOfDate}）`;
+        } else {
+          // 3rd fallback: any other source's retained real data
+          const otherRet = order.slice(1).map(k => sources[k]).find(x => x && x.isRealData && x.asOfDate);
+          if (otherRet) {
+            chosen = otherRet;
+            fallbackReason = `${fallbackFromName} 抓取失敗，已改用 ${otherRet.name} 保留數據（日期：${otherRet.asOfDate}）`;
+          }
+        }
+      }
+    } else {
+      // Auto mode: first 'ok' in priority order, else first 'failed_retained'
+      chosen = order.map(k => sources[k]).find(x => x && x.fetchStatus === 'ok' && x.isRealData)
+        || order.map(k => sources[k]).find(x => x && x.isRealData && x.asOfDate)
+        || null;
+      if (chosen && chosen.fetchStatus === 'failed_retained') {
+        fallbackReason = `全部 4 個來源今日抓取失敗，已保留 ${chosen.name} 上一份真實數據（日期：${chosen.asOfDate}）`;
+      }
+    }
+
+    if (chosen && chosen.isRealData && chosen.asOfDate) {
+      // Atomic single-source replacement — NEVER mix buckets or ratios across sources!
+      reportsData.cbbc.isRealAuto = true;
+      reportsData.cbbc.activeSourceId = chosen.id;
+      reportsData.cbbc.activeSourceName = chosen.name;
+      reportsData.cbbc.asOfDate = chosen.asOfDate;
+      reportsData.cbbc.sourceNote = `${chosen.source || chosen.name}（${fallbackReason || 'GitHub Actions 盤後自動抓取'}）`;
+      reportsData.cbbc.methodology = chosen.methodology || (CBBC_CATALOG[chosen.id] ? CBBC_CATALOG[chosen.id].methodology : null);
+      if (isFinite(Number(chosen.bullRatioPct))) reportsData.cbbc.bullRatioPct = Number(chosen.bullRatioPct);
+      if (isFinite(Number(chosen.bearRatioPct))) reportsData.cbbc.bearRatioPct = Number(chosen.bearRatioPct);
+      if (Array.isArray(chosen.buckets) && chosen.buckets.length >= 2) {
+        reportsData.cbbc.buckets = cloneObj(chosen.buckets);
+      }
+      if (isFinite(Number(chosen.spotHsi)) && Number(chosen.spotHsi) > 0 && !reportsData.isVerifiedImport) {
+        reportsData.spotHsi = Math.round(Number(chosen.spotHsi));
+        reportsData.spotHsiDate = chosen.asOfDate;
+      }
+
+      state.cbbcAutoMeta = {
+        fetchStatus: fallbackReason ? 'fallback_or_retained' : 'ok',
+        rawStatus: chosen.fetchStatus,
+        isRealData: true,
+        preferredId: pref,
+        activeId: chosen.id,
+        activeName: chosen.name,
+        source: chosen.source || chosen.name,
+        asOfDate: chosen.asOfDate,
+        fetchedAtHkt: chosen.fetchedAtHkt || null,
+        lastAttemptAtHkt: multi.lastAttemptAtHkt || chosen.lastAttemptAtHkt || null,
+        fallbackMessage: fallbackReason,
+        succeededSources: multi.succeededSources || [],
+        failedSources: multi.failedSources || []
+      };
+    } else {
+      // ALL 4 sources failed with zero historical real data — never masquerade demo as real!
+      reportsData.cbbc.isRealAuto = false;
+      reportsData.cbbc.activeSourceId = null;
+      reportsData.cbbc.activeSourceName = '示範快照（非真實數據）';
+      reportsData.cbbc.methodology = null;
+      state.cbbcAutoMeta = {
+        fetchStatus: 'failed_no_real_data',
+        isRealData: false,
+        preferredId: pref,
+        activeId: null,
+        activeName: null,
+        source: null,
+        asOfDate: null,
+        fetchedAtHkt: null,
+        lastAttemptAtHkt: multi.lastAttemptAtHkt || null,
+        fallbackMessage: pref !== 'auto'
+          ? `${(CBBC_CATALOG[pref] && CBBC_CATALOG[pref].name) || pref} 及全部後備來源均抓取失敗，尚無歷史真實數據`
+          : '全部 4 個來源均抓取失敗，尚無歷史真實數據',
+        succeededSources: multi.succeededSources || [],
+        failedSources: multi.failedSources || CBBC_PRIORITY
+      };
+    }
+
+    renderReportsHub();
+  }
+
+  async function tryLoadRepoCbbcData(forceRefresh = false) {
+    if (window.location.protocol === 'file:') return;
+    const rawUrl = detectGitHubRawFileUrl('cbbc_data.json');
+    const urls = [];
+    if (forceRefresh && rawUrl) urls.push(`${rawUrl}?t=${Date.now()}`);
+    urls.push(`./cbbc_data.json?t=${Date.now()}`);
+    if (!forceRefresh && rawUrl) urls.push(`${rawUrl}?t=${Date.now()}`);
+
+    let json = null;
+    for (const u of urls) {
+      try {
+        const res = await fetch(u, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const parsed = await res.json();
+        if (parsed && typeof parsed === 'object' && (parsed.sources || parsed.fetchStatus)) {
+          json = parsed;
+          break;
+        }
+      } catch { /* try next */ }
+    }
+    if (!json) return;
+
+    // Support both v2 multi-source schema and v1 single-source schema seamlessly
+    if (json.sources && typeof json.sources === 'object') {
+      state.cbbcMultiData = json;
+    } else {
+      const legacyId = String(json.source || '').includes('瑞銀') ? 'ubs'
+        : (String(json.source || '').includes('摩通') ? 'jpm'
+        : (String(json.source || '').includes('中銀') ? 'boci' : 'citic'));
+      state.cbbcMultiData = {
+        schemaVersion: 1,
+        lastAttemptAtHkt: json.lastAttemptAtHkt || null,
+        succeededSources: json.fetchStatus === 'ok' ? [legacyId] : [],
+        failedSources: json.fetchStatus === 'ok' ? [] : [legacyId],
+        sources: {
+          [legacyId]: {
+            id: legacyId,
+            name: (CBBC_CATALOG[legacyId] && CBBC_CATALOG[legacyId].name) || legacyId,
+            ...json
+          }
+        }
+      };
+    }
+    applySelectedCbbcSource();
   }
 
   async function tryLoadRepoDailySnapshot() {
@@ -3074,21 +3323,38 @@
       ? `子報告日期（<strong class="text-bull">${tagTxt}${lastImpTxt}</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`
       : `子報告日期（<strong class="text-warn">${tagTxt}</strong>）：牛熊 <span class="num">${escapeHtml(stale.cbbcDate)}</span>・期權 <span class="num">${escapeHtml(stale.optDate)}</span>・HSI終端 <span class="num">${escapeHtml(stale.termDate)}</span>${mismatchHtml}`;
 
-    // P0: Honest static snapshot notice + official source links + last import timestamp + outdated warning
+    // P0: Multi-source CBBC auto-fetch status + honest fallback + official source links
     const noticeEl = document.getElementById('reportsStaticNotice');
     if (noticeEl) {
       const linksHtml = `
         <div class="source-links-row">
           <span style="font-weight:700;color:#e2e8f0;">原始數據來源：</span>
-          <a class="source-link-pill" href="https://www.bocifp.com/tc/cbbc/cbbc-hsi-os" target="_blank" rel="noopener noreferrer">↗ 中銀國際牛熊證街貨</a>
-          <a class="source-link-pill" href="https://www.hkex.com.hk/Market-Data/Statistics/Derivatives-Market/Daily-Market-Reports?sc_lang=zh-HK" target="_blank" rel="noopener noreferrer">↗ HKEX 期權每日市場報告</a>
-          <a class="source-link-pill" href="https://www.hkex.com.hk/Mutual-Market/Stock-Connect/Statistics/Historical-Daily?sc_lang=zh-HK" target="_blank" rel="noopener noreferrer">↗ HKEX 港股通南向統計</a>
+          <a class="source-link-pill" href="https://www.citicswarrants.com/tc/cbbc/quick-search" target="_blank" rel="noopener noreferrer">↗ 中信證券牛熊證</a>
+          <a class="source-link-pill" href="https://warrants.ubs.com/" target="_blank" rel="noopener noreferrer">↗ 瑞銀牛熊證街貨圖</a>
+          <a class="source-link-pill" href="https://www.jpmhkwarrants.com/zh_hk/cbbc/cbbc-distribution" target="_blank" rel="noopener noreferrer">↗ 摩通牛熊街貨</a>
+          <a class="source-link-pill" href="https://www.hkex.com.hk/Market-Data/Statistics/Derivatives-Market/Daily-Market-Reports?sc_lang=zh-HK" target="_blank" rel="noopener noreferrer">↗ HKEX 期權日報</a>
         </div>
       `;
-      if (!reportsData.isVerifiedImport) {
+      const autoM = state.cbbcAutoMeta;
+      let cbbcLine = '';
+      const prefLabel = (config.cbbcSource && config.cbbcSource !== 'auto' && CBBC_CATALOG[config.cbbcSource])
+        ? CBBC_CATALOG[config.cbbcSource].name
+        : '自動（優先序）';
+      if (autoM && autoM.fetchStatus === 'ok' && autoM.isRealData) {
+        cbbcLine = `<div><strong>✅ 牛熊證街貨目前使用：${escapeHtml(autoM.activeName)}</strong>（數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜首選設定：${escapeHtml(prefLabel)}｜抓取時間：${escapeHtml(autoM.fetchedAtHkt || '--')}）。可隨時於右上角「牛熊來源」即時切換不同證券行口徑，毋須等待排程重跑。</div>`;
+      } else if (autoM && autoM.fetchStatus === 'fallback_or_retained' && autoM.isRealData) {
+        cbbcLine = `<div><strong>⚠️ ${escapeHtml(autoM.fallbackMessage)}</strong>（目前顯示來源：<strong>${escapeHtml(autoM.activeName)}</strong>｜數據日：<strong>${escapeHtml(autoM.asOfDate)}</strong>｜上次嘗試：${escapeHtml(autoM.lastAttemptAtHkt || '--')}）。詳情見 repo 內 <code>debug_cbbc/fetch_log.json</code>。</div>`;
+      } else if (autoM && autoM.fetchStatus === 'failed_no_real_data') {
+        cbbcLine = `<div><strong>⚠️ ${escapeHtml(autoM.fallbackMessage || '牛熊證全部來源自動抓取失敗')}（上次嘗試：${escapeHtml(autoM.lastAttemptAtHkt || '--')}）</strong>，暫顯示 <strong>${escapeHtml(stale.cbbcDate)} 示範快照（非真實數據）</strong>。請查閱 <code>debug_cbbc/fetch_log.json</code> 或手動按「📥 導入報告 JSON」。</div>`;
+      }
+
+      if (cbbcLine) {
+        noticeEl.className = (autoM && autoM.fetchStatus === 'ok') ? 'snapshot-notice is-imported' : 'snapshot-notice is-outdated';
+        noticeEl.innerHTML = `${cbbcLine}${linksHtml}`;
+      } else if (!reportsData.isVerifiedImport) {
         noticeEl.className = 'snapshot-notice';
         noticeEl.innerHTML = `
-          <div><strong>📢 數據自動化說明：本站不會自動更新牛熊證／期權／HSI 終端數據，以下為示範快照（${escapeHtml(stale.oldestDate)} 基準）。</strong>因中銀國際牛熊證屬動態防爬頁面、HKEX 盤後日報於雲端易受 WAF 攔截且終端回測屬本地運算，本站不以假數據充數；請按右上角「⬇️ 下載 JSON 範本檔」填妥後按「📥 導入報告 JSON」匯入（將自動存於本機瀏覽器）。</div>
+          <div><strong>📢 尚未偵測到 <code>cbbc_data.json</code>：目前牛熊證／期權／HSI 終端均為示範快照（${escapeHtml(stale.oldestDate)} 基準）。</strong>請啟用 <code>fetch_cbbc.yml</code>（每日 17:45 / 18:20 HKT 依序抓取中信→瑞銀→摩通）或按「⬇️ 下載 JSON 範本檔」填妥後按「📥 導入報告 JSON」。</div>
           ${linksHtml}
         `;
       } else if (isOlderThanMain) {
@@ -3100,14 +3366,27 @@
       } else {
         noticeEl.className = 'snapshot-notice is-imported';
         noticeEl.innerHTML = `
-          <div><strong>✅ 已載入本機導入快照</strong>（上次導入：<strong>${escapeHtml(reportsData.importedAtHkt || '已儲存於本機')}</strong>｜數據日：牛熊 ${escapeHtml(stale.cbbcDate)}・期權 ${escapeHtml(stale.optDate)}・終端 ${escapeHtml(stale.termDate)}）。本站不會自動更新牛熊／期權數據，盤後請手動導入最新 JSON。</div>
+          <div><strong>✅ 已載入本機導入快照</strong>（上次導入：<strong>${escapeHtml(reportsData.importedAtHkt || '已儲存於本機')}</strong>｜數據日：牛熊 ${escapeHtml(stale.cbbcDate)}・期權 ${escapeHtml(stale.optDate)}・終端 ${escapeHtml(stale.termDate)}）。</div>
           ${linksHtml}
         `;
       }
     }
 
     // P0-2: Set corner badges on every sub-report card
-    setCornerBadge('cbbcCornerBadge', stale.cbbcDate);
+    const cbbcIsReal = Boolean(reportsData.isVerifiedImport || (reportsData.cbbc && reportsData.cbbc.isRealAuto));
+    const cbbcBadgeEl = document.getElementById('cbbcCornerBadge');
+    if (cbbcBadgeEl) {
+      if (reportsData.cbbc && reportsData.cbbc.isRealAuto && state.cbbcAutoMeta && state.cbbcAutoMeta.fetchStatus === 'fallback_or_retained') {
+        cbbcBadgeEl.textContent = `${state.cbbcAutoMeta.activeName || '後備來源'} ${stale.cbbcDate}（已後備切換）`;
+        cbbcBadgeEl.className = 'corner-badge corner-demo';
+      } else if (cbbcIsReal) {
+        cbbcBadgeEl.textContent = `${reportsData.cbbc && reportsData.cbbc.isRealAuto ? (reportsData.cbbc.activeSourceName || '自動抓取') : '導入快照'} ${stale.cbbcDate}`;
+        cbbcBadgeEl.className = 'corner-badge corner-verified';
+      } else {
+        cbbcBadgeEl.textContent = `示範快照 ${stale.cbbcDate}`;
+        cbbcBadgeEl.className = 'corner-badge corner-demo';
+      }
+    }
     setCornerBadge('termEqCornerBadge', stale.termDate);
     setCornerBadge('termIcCornerBadge', stale.termDate);
     setCornerBadge('fusionRadarCornerBadge', stale.oldestDate);
@@ -3156,9 +3435,10 @@
 
     const cbbcDate = getSubReportDate('cbbc');
     const spotDate = reportsData.spotHsiDate || (state.indexCache['^HSI'] && state.indexCache['^HSI'].last ? state.indexCache['^HSI'].last.date : '未能核實');
+    const cbbcIsReal = Boolean(reportsData.isVerifiedImport || (reportsData.cbbc && reportsData.cbbc.isRealAuto));
     const cbbcTagEl = document.getElementById('cbbcAuditTag');
-    cbbcTagEl.textContent = `${reportsData.isVerifiedImport ? '導入快照' : '示範快照'} ${cbbcDate}`;
-    cbbcTagEl.className = `corner-badge ${reportsData.isVerifiedImport ? 'corner-verified' : 'corner-demo'}`;
+    cbbcTagEl.textContent = `${cbbcIsReal ? (reportsData.cbbc && reportsData.cbbc.isRealAuto ? '自動抓取' : '導入快照') : '示範快照'} ${cbbcDate}`;
+    cbbcTagEl.className = `corner-badge ${cbbcIsReal ? 'corner-verified' : 'corner-demo'}`;
     document.getElementById('cbbcAuditDetail').innerHTML = `
       <div class="kv-list">
         <div class="kv-row"><span class="kv-k">牛熊證報告日期</span><span class="kv-v num ${reportsData.isVerifiedImport ? 'text-bull' : 'text-warn'}">${escapeHtml(cbbcDate)}（${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}）</span></div>
@@ -3171,6 +3451,21 @@
       </div>
     `;
 
+    const mBox = document.getElementById('cbbcMethodologyBox');
+    if (mBox) {
+      const meth = c.methodology || (c.activeSourceId && CBBC_CATALOG[c.activeSourceId] ? CBBC_CATALOG[c.activeSourceId].methodology : null);
+      const activeLbl = c.isRealAuto
+        ? `${c.activeSourceName || '自動來源'}（數據日 ${cbbcDate}）`
+        : (reportsData.isVerifiedImport ? `用戶導入快照（數據日 ${cbbcDate}）` : `示範快照（${cbbcDate}・非真實數據）`);
+      mBox.innerHTML = `
+        <div style="font-weight:700;color:#7dd3fc;margin-bottom:4px;">📐 當前來源口徑說明 — ${escapeHtml(activeLbl)}</div>
+        <div>• <strong>牛熊比例計法：</strong>${escapeHtml(meth ? meth.ratioMethod : '按街貨相對期指張數比例計算')}</div>
+        <div>• <strong>收回區間劃分：</strong>${escapeHtml(meth ? meth.zoneInterval : '100–200 點收回價區間')}</div>
+        <div>• <strong>張數單位：</strong>${escapeHtml(meth ? meth.unitLabel : '對沖期指張數（張）')}</div>
+        <div>• <strong>更新節奏：</strong>${escapeHtml(meth ? meth.updateSchedule : '盤後更新')}</div>
+        <div style="margin-top:5px;color:#fde68a;">⚠️ <strong>口徑差異提醒：</strong>不同證券行嘅牛熊比例計法、區間劃分同張數單位唔完全一樣；切換來源後牛熊比或重貨區跳動屬口徑差異而非市況突變。重貨集中度指數嚴格僅以當前單一來源計算，絕不跨來源混算。</div>
+      `;
+    }
     drawCbbcChart();
   }
 
@@ -3264,7 +3559,7 @@
       ctx.fillText(`HSI 現貨 ${spot.toLocaleString()}`, w - padR - 4, spotLineY - 5);
       ctx.restore();
     }
-    if (!reportsData.isVerifiedImport) {
+    if (!reportsData.isVerifiedImport && !(reportsData.cbbc && reportsData.cbbc.isRealAuto)) {
       drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('cbbc')}`, 'DEMO SNAPSHOT');
     }
   }
@@ -4070,6 +4365,8 @@
       dateMismatchWarning: stale.dateMismatch,
       cbbcReport: {
         asOfDate: stale.cbbcDate,
+        activeSource: reportsData.cbbc.activeSourceName || (reportsData.isVerifiedImport ? '用戶導入' : '示範快照'),
+        methodology: reportsData.cbbc.methodology || null,
         bullBearRatio: `${reportsData.cbbc.bullRatioPct}% / ${reportsData.cbbc.bearRatioPct}%`,
         heavyZoneConcentrationIndexPct: conc.cappedPct != null ? Number(conc.cappedPct.toFixed(1)) : null,
         heavyZoneConcentrationFormula: conc.formula,
@@ -4427,6 +4724,7 @@
     config = {
       provider: document.getElementById('cfgProvider').value,
       updatePolicy: document.getElementById('cfgUpdatePolicy').value,
+      cbbcSource: config.cbbcSource || 'auto',
       twelveKey: document.getElementById('cfgTwelveKey').value.trim(),
       eodhdKey: document.getElementById('cfgEodhdKey').value.trim(),
       aiProvider: document.getElementById('cfgAiProvider').value,
@@ -4444,6 +4742,7 @@
 
   document.getElementById('btnRefreshIndices').addEventListener('click', () => {
     state.liveCache = {};
+    tryLoadRepoCbbcData(true);
     fetchThreeIndicesLive(true).then(() => {
       if (!['^HSI', '^IXIC', '^DJI'].includes(state.symbol)) {
         loadTicker(state.symbol, true);
@@ -4515,12 +4814,36 @@
     });
   }
 
+  // Multi-source CBBC selector (persisted in localStorage, instant switch)
+  const selCbbcEl = document.getElementById('selCbbcSource');
+  if (selCbbcEl) {
+    selCbbcEl.value = config.cbbcSource || 'auto';
+    selCbbcEl.addEventListener('change', e => {
+      config.cbbcSource = e.target.value;
+      saveJSON(STORAGE_KEYS.CFG, config);
+      if (state.cbbcMultiData && state.cbbcMultiData.sources) {
+        applySelectedCbbcSource();
+        const m = state.cbbcAutoMeta;
+        if (m && m.fallbackMessage) {
+          showToast(`⚠️ ${m.fallbackMessage}`, 4200);
+        } else if (m && m.activeName) {
+          showToast(`已切換牛熊來源為：${m.activeName}（${m.asOfDate}）— 留意不同券商口徑差異`, 3400);
+        }
+      } else {
+        const lbl = config.cbbcSource === 'auto' ? '自動優先序' : ((CBBC_CATALOG[config.cbbcSource] && CBBC_CATALOG[config.cbbcSource].name) || config.cbbcSource);
+        showToast(`已記住牛熊首選來源：${lbl}（待載入 cbbc_data.json 後生效）`, 3200);
+        renderReportsHub();
+      }
+    });
+  }
+
   // Bootstrap: auto-fetch live ^HSI, ^IXIC, ^DJI immediately on load
   applyColorScheme();
   document.getElementById('tickerInput').value = '^HSI';
   document.querySelectorAll('.ticker-chip').forEach(b => b.classList.toggle('active', b.dataset.sym === '^HSI'));
   renderReportsHub();
   tryLoadRepoDailySnapshot();
+  tryLoadRepoCbbcData(false);
   fetchThreeIndicesLive(false);
 })();
 </script>
