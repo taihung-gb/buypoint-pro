@@ -136,21 +136,29 @@
     display: flex; flex-direction: column; gap: 14px;
   }
 
-  /* Global 3-Index Pulse Strip */
+  /* Global 3-Index Pulse Strip (uniform height + non-wrapped title) */
   .index-strip {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    align-items: stretch;
   }
   @media (max-width: 780px) { .index-strip { grid-template-columns: 1fr; } }
   .idx-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 10px 14px; cursor: pointer; transition: all 0.15s;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    height: 100%; min-height: 98px;
   }
   .idx-card:hover { border-color: var(--border-bright); background: var(--bg-card-hover); }
   .idx-card.active { border-color: #a78bfa; box-shadow: 0 0 0 1px rgba(167,139,250,0.35); }
-  .idx-card-l .idx-title { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-  .idx-card-l .idx-sub { font-size: 12px; color: var(--text-secondary); margin-top: 3px; }
-  .idx-card-l .idx-src { font-size: 12px; color: var(--accent-cyan); margin-top: 2px; opacity: 0.95; }
+  .idx-card-l { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .idx-card-l .idx-title {
+    font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .idx-card-l .idx-badge-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .idx-card-l .idx-sub { font-size: 12.5px; color: #dbeafe; margin-top: 1px; }
+  .idx-card-l .idx-src { font-size: 12px; color: var(--accent-cyan); opacity: 0.95; }
+  .idx-card-r { text-align: right; flex-shrink: 0; }
   .sub-card { position: relative; }
   .corner-badge {
     font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
@@ -464,6 +472,34 @@
     .compare-metrics { grid-template-columns: 1fr; }
     .kpi-row-4 { grid-template-columns: 1fr; }
   }
+
+  /* Residual Fix 4 & 6: Non-truncated selects, >=12.5px high-contrast aux text, ATR help button */
+  .modal-box { max-width: 680px; }
+  .modal-box .field select {
+    width: 100%; font-size: 13px; padding: 8px 10px; line-height: 1.4;
+    white-space: normal; text-overflow: clip;
+  }
+  .src-tag { font-size: 11.5px; padding: 2px 7px; }
+  .corner-badge { font-size: 11.5px; padding: 2px 8px; }
+  .text-muted { color: #cbd5e1; }
+  .section-sub, .meta-row, .help-txt, .card-footnote, .legend-hint, .chart-footer-legend, .kpi-box .k-sub, .disclaimer-bar {
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .sub-meta-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
+    padding: 6px 10px; border-radius: 6px;
+    background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+    font-size: 12.5px; color: #e2e8f0;
+  }
+  .btn-help-circle {
+    width: 24px; height: 24px; padding: 0; border-radius: 50%;
+    justify-content: center; font-size: 12px; font-weight: 800;
+    background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.55); color: #fcd34d;
+  }
+  .btn-help-circle:hover { background: rgba(245, 158, 11, 0.3); border-color: #f59e0b; }
+  .atr-pill-hold { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.45); }
+  .atr-pill-breach { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
 </style>
 </head>
 <body>
@@ -544,6 +580,7 @@
           <span id="dispPrice" class="symbol-price num">--</span>
           <span id="dispChange" class="symbol-chg num">--</span>
           <span id="dispRegimePill" class="pill pill-neutral">--</span>
+          <span id="dispAtrStatusPill" class="pill atr-pill-hold">🛡️ 2×ATR 防守狀態：計算中</span>
         </div>
         <div class="meta-row">
           <span id="dispSource">數據來源：內置模擬示範數據 (Demo EOD)</span>
@@ -575,6 +612,7 @@
       <button class="toggle-pill active" data-layer="patterns">Chart Patterns</button>
       <button class="toggle-pill active" data-layer="events">Market Events</button>
       <button class="toggle-pill active" data-layer="atrStop">2×ATR 防守帶</button>
+      <button id="btnAtrHelp" type="button" class="btn btn-help-circle" title="查看 2×ATR 防守帶公式、三步用法與免責說明">？</button>
     </div>
 
     <div class="ohlc-bar num" id="ohlcBar"><span>載入圖表數據中...</span></div>
@@ -597,11 +635,11 @@
     </div>
 
     <div class="chart-footer-legend">
-      <span><span class="swatch" style="background:#f59e0b;"></span>SMA20</span>
+      <span><span class="swatch" style="background:#fde047;"></span>SMA20</span>
       <span><span class="swatch" style="background:#8b5cf6;"></span>SMA50</span>
       <span><span class="swatch" style="background:#38bdf8;"></span>RSI14 / MACD</span>
       <span><span class="swatch" style="background:#fb923c;"></span>Signal(9)</span>
-      <span><span class="swatch" style="background:#22d3ee;"></span>2×ATR 動態防守帶</span>
+      <span><span class="swatch" style="background:#f59e0b;height:3px;border-top:2px dashed #f59e0b;background:transparent;"></span>2×ATR 動態防守帶（琥珀虛線＋半透明填色）</span>
     </div>
   </section>
 
@@ -703,6 +741,7 @@
             <span>Walk-Forward 策略回測（IS 樣本內 / OOS 樣本外權益 & 回撤曲線）</span>
             <span class="corner-badge corner-demo" id="termEqCornerBadge">示範快照</span>
           </h4>
+          <div id="termEqMetaBar" class="sub-meta-bar num">期間：-- ｜ 交易次數：-- ｜ 成本：--</div>
           <div class="chart-shell"><canvas id="equityCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
             實線＝累計淨值曲線（藍＝IS 樣本內，綠＝OOS 樣本外）；虛線＝Leave-One-Out 逐筆剔除極端大賺單後的穩健曲線；底部紅色陰影＝回撤（Drawdown %）。
@@ -713,6 +752,7 @@
             <span>量化因子 IC 值與多重檢定穩健度（Factor IC Audit）</span>
             <span class="corner-badge corner-demo" id="termIcCornerBadge">示範快照</span>
           </h4>
+          <div id="termIcMetaBar" class="sub-meta-bar num">評估期間：-- ｜ 樣本筆數：-- ｜ 成本口徑：--</div>
           <div class="chart-shell"><canvas id="factorIcCanvas" class="chart-canvas"></canvas></div>
           <div class="help-txt">
             條形高度代表 20 日滾動資訊係數（IC），實心標註為通過多重檢定門檻（|IC| ≥ 0.04），灰色表示訊號穩定度不足、僅供輔助參考。
@@ -806,9 +846,9 @@
   <section class="ai-panel">
     <div class="section-head" style="margin-bottom:8px;">
       <div>
-        <div class="section-title">✨ AI Technical Insights（主圖 + 三報告聯合量化解讀）</div>
-        <div class="section-sub">
-          安全隔離：僅傳送技術指標與三報告量化摘要（自動剔除 API Key 與買入紀錄），免費支援本地一鍵聯合研究報告或 BYOK 連線模型。
+        <div id="aiPanelTitle" class="section-title">✨ AI Technical Insights（^HSI 主圖 + 三報告聯合量化解讀）</div>
+        <div id="aiPanelSub" class="section-sub">
+          安全隔離：僅傳送技術指標與三報告量化摘要（自動剔除 API Key 與買入紀錄），免費支援本地一鍵生成報告或 BYOK 連線模型。
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -828,7 +868,7 @@
   <!-- P1-7: Dedicated Roadmap Section (separated from analytics tabs) -->
   <details class="roadmap-section" id="roadmapSection">
     <summary>
-      <span>🗺️ Roadmap 開發藍圖 — HSI Futures Research Terminal 13 頁研究終端進度清單（點擊展開／勾選可本機儲存・不影響數據分析）</span>
+      <span>🗺️ Roadmap 開發藍圖 — HSI Futures Research Terminal 13 頁研究終端進度自評（點擊展開／手動勾選・不影響數據分析）</span>
       <span class="num text-cyan" id="termProgressTxt">0 / 13</span>
     </summary>
     <div class="help-txt" style="margin-bottom:8px;">此區僅用於紀錄研究終端 13 個模組的開發與核對進度，與上方行情及三報告數據運算完全獨立。</div>
@@ -853,20 +893,20 @@
       <div class="field" style="margin-bottom:10px;">
         <label>優先連線模式</label>
         <select id="cfgProvider">
-          <option value="auto">自動 EOD 收市（優先讀 GitHub Actions EOD 檔 → 自備 API Key → 免費代理 → 斷網退回 Demo）</option>
-          <option value="repo">只讀 GitHub Actions EOD 數據檔（market_data.json・最快零逾時）</option>
-          <option value="yahoo">Yahoo Finance（免 Key 優先查詢 ^HSI / ^IXIC / ^DJI / 港美股）</option>
-          <option value="stooq">Stooq Daily CSV（免 Key 備用 EOD 數據源・支援三大指數與港美股）</option>
-          <option value="twelvedata">Twelve Data API（自備 Key・無 CORS 限制）</option>
-          <option value="eodhd">EODHD API（自備 Key・支援 .INDX / .HK / .US）</option>
-          <option value="demo">純離線 Demo 模式（不連網・僅用內置模擬或 CSV）</option>
+          <option value="auto">自動 EOD（優先 GitHub 檔 → API → 代理 → Demo）</option>
+          <option value="repo">只讀 GitHub Actions EOD 檔（market_data.json）</option>
+          <option value="yahoo">Yahoo Finance（免 Key 免費 EOD 查詢）</option>
+          <option value="stooq">Stooq Daily CSV（免 Key 備用 EOD）</option>
+          <option value="twelvedata">Twelve Data API（自備 Key）</option>
+          <option value="eodhd">EODHD API（自備 Key）</option>
+          <option value="demo">純離線 Demo 模式（不連網）</option>
         </select>
       </div>
       <div class="field" style="margin-bottom:10px;">
         <label>更新頻率控制（防止重複連線導致限流）</label>
         <select id="cfgUpdatePolicy">
-          <option value="manual">已更新就不再自動抓・按「🔄 手動更新行情」才更新（推薦）</option>
-          <option value="daily">每日最多自動更新一次（當日已更新則直接讀本機快取）</option>
+          <option value="manual">手動更新（已快取不重抓・按按鈕才更新）</option>
+          <option value="daily">每日最多自動更新一次（同日讀快取）</option>
           <option value="always">每次開啟網頁都自動重新抓取</option>
         </select>
       </div>
@@ -893,8 +933,8 @@
       <div class="field" style="margin-bottom:8px;">
         <label>AI 引擎</label>
         <select id="cfgAiProvider">
-          <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
-          <option value="openai">OpenAI 相容接口 (GPT-4o-mini / DeepSeek)</option>
+          <option value="gemini">Google Gemini (gemini-2.5-flash)</option>
+          <option value="openai">OpenAI 相容 (GPT-4o-mini / DeepSeek)</option>
         </select>
       </div>
       <div class="field" style="margin-bottom:8px;">
@@ -946,6 +986,39 @@
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
       <button id="btnResetReportJson" class="btn">還原預設示範快照</button>
       <button id="btnApplyReportJson" class="btn btn-primary">驗證並套用至三大報告圖表</button>
+    </div>
+  </div>
+</div>
+
+<!-- 2×ATR Defense Band Help Modal -->
+<div class="modal-backdrop" id="atrHelpModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🛡️ 2×ATR 動態防守帶 — 公式與三步用法</h3>
+      <button id="btnCloseAtrHelp" class="btn btn-sm">關閉 ✕</button>
+    </div>
+    <div class="modal-section">
+      <h4>1. 計算公式（Wilder ATR 14）</h4>
+      <div class="help-txt" style="margin-top:0;">
+        • <strong>真實波幅 TR</strong> ＝ max(今日高 − 今日低, |今日高 − 昨收|, |今日低 − 昨收|)<br>
+        • <strong>ATR(14)</strong> ＝ 14 日 Wilder 平滑平均真實波幅（量度近期常規單日波動幅度）<br>
+        • <strong>防守帶（上升／守住狀態）</strong>：<code>Stop(t) = max(Stop(t-1), 收市價 − 2 × ATR(14))</code>（只上移不下移，鎖定緩衝）<br>
+        • <strong>翻轉（已跌穿狀態）</strong>：當收市價跌穿防守線，線位翻轉至價位上方 <code>收市價 + 2 × ATR(14)</code>，填色轉為半透明紅色提示結構轉弱。
+      </div>
+    </div>
+    <div class="modal-section">
+      <h4>2. 三步觀察用法</h4>
+      <div class="help-txt" style="margin-top:0;">
+        1. <strong>先看狀態與填色</strong>：標題徽章顯示「守住防守帶」且帶區為琥珀色，代表價格仍在 2×ATR 緩衝之上；若轉為紅色「已跌穿防守帶」（虛線移至價位上方），代表常規波幅緩衝已被跌破。<br>
+        2. <strong>再看右軸距離與 Hover 數值</strong>：右軸與主圖標註會顯示「2×ATR防守 XX,XXX・距現價 −X點（−X%）」，用於評估現價離防守線的空間是否過遠或貼近。<br>
+        3. <strong>配合結構與量能驗證</strong>：將 2×ATR 防守帶與水平支持位（S/R）、SMA20/50 趨勢定性及成交量對照，避免單憑單一根盤中影線誤判。
+      </div>
+    </div>
+    <div class="modal-section" style="border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.08);">
+      <h4 style="color:#fcd34d;">⚠️ 重要免責聲明（非買賣建議）</h4>
+      <div class="help-txt" style="margin-top:0;color:#fde68a;">
+        2×ATR 動態防守帶僅屬於<strong>歷史波動率統計參考與技術分析教學工具</strong>，不構成任何買入、賣出、止蝕或倉位操作建議；市場遇突發跳空或低流動性時可能大幅越過防守線，請自行獨立判斷並承擔風險。
+      </div>
     </div>
   </div>
 </div>
@@ -1293,19 +1366,19 @@
      4. THREE INTEGRATED REPORT DATA STORE (WITH STRICT HYGIENE)
      ========================================================= */
   const DEFAULT_TERMINAL_MODULES = [
-    { id: 'p01', title: '01. 總覽儀表板 & 風險紅綠燈', done: true },
-    { id: 'p02', title: '02. 數據導入管線 (TV CSV / Stooq)', done: true },
-    { id: 'p03', title: '03. HKEX OI & 結算價自動合併', done: true },
-    { id: 'p04', title: '04. 2026-12-18 回補審計與剔除敏感度', done: true },
-    { id: 'p05', title: '05. 技術因子庫 (ATR / HullMA / VWAP)', done: true },
-    { id: 'p06', title: '06. 因子 IC 統計與多重檢定', done: true },
-    { id: 'p07', title: '07. Walk-Forward IS/OOS 策略回測', done: true },
-    { id: 'p08', title: '08. Leave-One-Out 逐筆刪除測試', done: true },
-    { id: 'p09', title: '09. ATR 動態倉位與止蝕引擎', done: true },
-    { id: 'p10', title: '10. Stale Data 硬性風控閘門 (0張鎖定)', done: true },
-    { id: 'p11', title: '11. 盤後牛熊證與期權 OI 牆整合', done: true },
-    { id: 'p12', title: '12. 一鍵 AI Daily Brief 研究報告', done: true },
-    { id: 'p13', title: '13. 系統設定・本機備份與離線匯出', done: true }
+    { id: 'p01', title: '01. 總覽儀表板 & 風險紅綠燈', done: false },
+    { id: 'p02', title: '02. 數據導入管線 (TV CSV / Stooq)', done: false },
+    { id: 'p03', title: '03. HKEX OI & 結算價自動合併', done: false },
+    { id: 'p04', title: '04. 2026-12-18 回補審計與剔除敏感度', done: false },
+    { id: 'p05', title: '05. 技術因子庫 (ATR / HullMA / VWAP)', done: false },
+    { id: 'p06', title: '06. 因子 IC 統計與多重檢定', done: false },
+    { id: 'p07', title: '07. Walk-Forward IS/OOS 策略回測', done: false },
+    { id: 'p08', title: '08. Leave-One-Out 逐筆刪除測試', done: false },
+    { id: 'p09', title: '09. ATR 動態倉位與止蝕引擎', done: false },
+    { id: 'p10', title: '10. Stale Data 硬性風控閘門 (0張鎖定)', done: false },
+    { id: 'p11', title: '11. 盤後牛熊證與期權 OI 牆整合', done: false },
+    { id: 'p12', title: '12. 一鍵 AI Daily Brief 研究報告', done: false },
+    { id: 'p13', title: '13. 系統設定・本機備份與離線匯出', done: false }
   ];
 
   const DEFAULT_REPORTS = {
@@ -1347,6 +1420,7 @@
       ci95High: 24120,
       ci95Method: 'BS 隱含波幅 IV×√(DTE/252)×1.96σ',
       ci95Expiry: '2026-12-30 (近月結算)',
+      ci95CenterLabel: 'Max Pain 23,400（非現貨）',
       futuresOiDirection: 'UNCLEAR', // 'BULL' | 'BEAR' | 'UNCLEAR'
       putCallParityBasis: -18,
       breakevenPopPct: 61.5,
@@ -1622,9 +1696,14 @@
       if (policy === 'always') return null;
       if (policy === 'daily' && entry.savedDate !== getTodayHktDateStr()) return null;
     }
+    const cleanSrc = String(entry.source || 'EOD 收市數據')
+      .replace(/實盤日線\s*\(Live EOD\)/gi, 'EOD 收市日線')
+      .replace(/GitHub Actions\s*實盤/g, 'GitHub Actions EOD')
+      .replace(/實盤/g, 'EOD')
+      .replace(/\bLIVE\b/gi, 'EOD');
     return {
       bars: entry.bars,
-      source: `${entry.source} [本機快取・${entry.savedAtHkt || entry.savedDate}]`,
+      source: `${cleanSrc} [本機快取・${entry.savedAtHkt || entry.savedDate}]`,
       mode: 'live',
       fromRepo: !!entry.fromRepo,
       fromLocalCache: true,
@@ -2154,7 +2233,8 @@
     liveCache: {},
     repoMarketData: null,
     repoMarketLoadedAt: 0,
-    staleTestOverride: null // null = auto-computed | 'force_open' | 'force_locked'
+    staleTestOverride: null, // null = auto-computed | 'force_open' | 'force_locked'
+    lastAiSymbol: null
   };
 
   function syncSpotHsiFromLive(hsiData, mode) {
@@ -2279,10 +2359,10 @@
         <div class="idx-card ${isAct ? 'active' : ''}" data-idx-sym="${sym}">
           <div class="idx-card-l">
             <div class="idx-title">
-              <span class="mkt-dot mkt-idx"></span>${d.meta.name}
-              <span class="num text-muted" style="font-size:11px;">${sym}</span>
-              ${tagHtml}
+              <span class="mkt-dot mkt-idx"></span><span>${d.meta.name}</span>
+              <span class="num text-muted" style="font-size:12px;font-weight:500;">${sym}</span>
             </div>
+            <div class="idx-badge-row">${tagHtml}</div>
             <div class="idx-sub">${d.regime.label} ・ RSI ${d.curRsi != null ? d.curRsi.toFixed(1) : '--'} ・ ATR ${d.atrLast.toFixed(0)}</div>
             <div class="idx-src">來源：${escapeHtml(srcShort)}</div>
           </div>
@@ -2513,8 +2593,26 @@
         ctx.beginPath(); ctx.moveTo(idxToX(cp.startIdx), ny); ctx.lineTo(idxToX(Math.min(bars.length - 1, cp.endIdx + 16)), ny); ctx.stroke(); ctx.restore();
       });
     }
-    if (state.layers.atrStop) drawLine(ctx, atrStopLine, vStart, vEnd, idxToX, priceToY, '#22d3ee', 1.3, [3, 3]);
-    drawLine(ctx, sma20, vStart, vEnd, idxToX, priceToY, '#f59e0b', 1.6);
+    // 2×ATR Defense Band: translucent fill between price and stop line + 2px amber dashed line
+    if (state.layers.atrStop) {
+      for (let i = Math.max(vStart + 1, 1); i <= vEnd; i++) {
+        if (atrStopLine[i - 1] == null || atrStopLine[i] == null) continue;
+        const x0 = idxToX(i - 1), x1 = idxToX(i);
+        const yc0 = priceToY(bars[i - 1].close), yc1 = priceToY(bars[i].close);
+        const ys0 = priceToY(atrStopLine[i - 1]), ys1 = priceToY(atrStopLine[i]);
+        const isBreached = bars[i].close < atrStopLine[i];
+        ctx.fillStyle = isBreached ? 'rgba(239, 68, 68, 0.17)' : 'rgba(245, 158, 11, 0.14)';
+        ctx.beginPath();
+        ctx.moveTo(x0, yc0);
+        ctx.lineTo(x1, yc1);
+        ctx.lineTo(x1, ys1);
+        ctx.lineTo(x0, ys0);
+        ctx.closePath();
+        ctx.fill();
+      }
+      drawLine(ctx, atrStopLine, vStart, vEnd, idxToX, priceToY, '#f59e0b', 2.2, [6, 4]);
+    }
+    drawLine(ctx, sma20, vStart, vEnd, idxToX, priceToY, '#fde047', 1.5);
     drawLine(ctx, sma50, vStart, vEnd, idxToX, priceToY, '#8b5cf6', 1.6);
 
     // Candles
@@ -2607,8 +2705,41 @@
       });
     }
     const lb = bars[bars.length - 1];
+    const lastStop = atrStopLine[bars.length - 1];
+    if (state.layers.atrStop && lastStop != null && isFinite(lastStop)) {
+      const stopY = priceToY(lastStop);
+      const breached = lb.close < lastStop;
+      if (stopY >= p1Top + 6 && stopY <= p1Top + p1H - 6) {
+        axisTags.push({
+          y: stopY, priority: 2,
+          text: `ATR ${meta.isIndex ? lastStop.toFixed(0) : lastStop.toFixed(1)}`,
+          bg: breached ? '#dc2626' : '#d97706'
+        });
+      }
+      // Clear callout inside Pane 1 right edge: 2×ATR防守 XX,XXX・距現價 −X點（−X%）
+      const diffPts = lastStop - lb.close;
+      const diffPct = lb.close ? (diffPts / lb.close) * 100 : 0;
+      const signPts = diffPts >= 0 ? '+' : '−';
+      const signPct = diffPct >= 0 ? '+' : '−';
+      const unitStr = meta.isIndex ? '點' : '';
+      const calloutTxt = `2×ATR防守 ${fmtVal(lastStop, meta)}・距現價 ${signPts}${Math.abs(diffPts).toFixed(meta.isIndex ? 0 : 2)}${unitStr}（${signPct}${Math.abs(diffPct).toFixed(2)}%）｜${breached ? '已跌穿防守帶' : '守住防守帶'}`;
+      ctx.save();
+      ctx.font = 'bold 11px ui-monospace, monospace';
+      const tw = ctx.measureText(calloutTxt).width + 14;
+      const bx = Math.max(padL + 4, cssW - padR - tw - 6);
+      const by = Math.max(p1Top + 6, Math.min(p1Top + p1H - 26, stopY - 11));
+      ctx.fillStyle = breached ? 'rgba(127, 29, 29, 0.92)' : 'rgba(120, 53, 15, 0.92)';
+      ctx.strokeStyle = breached ? '#ef4444' : '#f59e0b';
+      ctx.lineWidth = 1.2;
+      drawRoundRectPath(ctx, bx, by, tw, 21, 4);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = breached ? '#fecaca' : '#fef3c7';
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(calloutTxt, bx + 7, by + 11);
+      ctx.restore();
+    }
     axisTags.push({
-      y: priceToY(lb.close), priority: 2,
+      y: priceToY(lb.close), priority: 3,
       text: meta.isIndex ? lb.close.toFixed(0) : lb.close.toFixed(2),
       bg: lb.close >= lb.open ? colors.bull : colors.bear
     });
@@ -2627,6 +2758,7 @@
     }
     axisTags.filter(t => t.priority === 1).forEach(t => drawAxisTag(ctx, cssW - padR + 2, t.y, t.text, t.bg));
     axisTags.filter(t => t.priority === 2).forEach(t => drawAxisTag(ctx, cssW - padR + 2, t.y, t.text, t.bg));
+    axisTags.filter(t => t.priority === 3).forEach(t => drawAxisTag(ctx, cssW - padR + 2, t.y, t.text, t.bg));
 
     // Pane 2: RSI
     const rsiToY = v => p2Top + ((100 - v) / 100) * p2H;
@@ -2734,7 +2866,17 @@
     const method = typeof o.ci95Method === 'string' ? o.ci95Method.trim() : '';
     const expiry = typeof o.ci95Expiry === 'string' ? o.ci95Expiry.trim() : '';
     if (!isFinite(low) || !isFinite(high) || high <= low || !method || !expiry) return null;
-    return { low, high, method, expiry };
+    const mDate = expiry.match(/(\d{4}-\d{2}-\d{2})/);
+    const expiryDateStr = mDate ? mDate[1] : null;
+    const expiryEndMs = expiryDateStr ? Date.parse(`${expiryDateStr}T16:30:00+08:00`) : null;
+    const isExpired = Boolean(expiryEndMs != null && isFinite(expiryEndMs) && Date.now() > expiryEndMs);
+    const mid = Math.round((low + high) / 2);
+    const centerLabel = (typeof o.ci95CenterLabel === 'string' && o.ci95CenterLabel.trim())
+      ? o.ci95CenterLabel.trim()
+      : (o.maxPain && Math.abs(mid - Number(o.maxPain)) <= 50
+        ? `Max Pain ${Number(o.maxPain).toLocaleString()}（非現貨）`
+        : `區間中值 ${mid.toLocaleString()}`);
+    return { low, high, method, expiry, expiryDateStr, isExpired, centerLabel };
   }
 
   function setCornerBadge(elId, dateStr) {
@@ -3030,7 +3172,7 @@
 
     const optTitleEl = document.getElementById('optChartTitle');
     if (optTitleEl) {
-      optTitleEl.textContent = ci
+      optTitleEl.textContent = (ci && !ci.isExpired)
         ? 'HKEX 恒指期權 OI 牆（Call / Put OI）+ 95% 置信區間'
         : 'HKEX 恒指期權 OI 牆（Call / Put Open Interest）';
     }
@@ -3067,7 +3209,9 @@
     `;
 
     const ciRowHtml = ci
-      ? `<div class="kv-row"><span class="kv-k">95% 置信區間 (${escapeHtml(ci.expiry)})</span><span class="kv-v num text-cyan">${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}<br><span style="font-size:10px;color:var(--text-muted);">方法：${escapeHtml(ci.method)}</span></span></div>`
+      ? (ci.isExpired
+        ? `<div class="kv-row"><span class="kv-k text-warn">95% 置信區間（已到期・已隱藏）</span><span class="kv-v text-warn">到期日 ${escapeHtml(ci.expiry)} 已過，圖表波幅帶已自動隱藏（原中心基準：${escapeHtml(ci.centerLabel)}）</span></div>`
+        : `<div class="kv-row"><span class="kv-k">95% 置信區間 (${escapeHtml(ci.expiry)})</span><span class="kv-v num text-cyan">${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}<br><span style="font-size:12px;color:var(--text-secondary);">中心基準：${escapeHtml(ci.centerLabel)}｜方法：${escapeHtml(ci.method)}</span></span></div>`)
       : '';
     document.getElementById('optStrategyPanel').innerHTML = `
       <div class="kv-list">
@@ -3105,7 +3249,8 @@
 
     // 95% CI shaded band — ONLY drawn when method & expiry are explicitly provided
     const ci = getValidCi95(o);
-    if (ci) {
+    const ciActive = Boolean(ci && !ci.isExpired);
+    if (ciActive) {
       const xLow = Math.max(padL, strikeToX(ci.low));
       const xHigh = Math.min(w - padR, strikeToX(ci.high));
       ctx.fillStyle = 'rgba(56, 189, 248, 0.08)';
@@ -3155,8 +3300,10 @@
     ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left';
     ctx.fillStyle = '#ef4444'; ctx.fillText('■ Call OI (阻力牆)', padL + 4, 15);
     ctx.fillStyle = '#10b981'; ctx.fillText('■ Put OI (支持牆)', padL + 115, 15);
-    if (ci) {
-      ctx.fillStyle = '#38bdf8'; ctx.fillText(`▒ 95% CI (${ci.expiry})`, padL + 220, 15);
+    if (ciActive) {
+      ctx.fillStyle = '#38bdf8'; ctx.fillText(`▒ 95% CI・中心 ${ci.centerLabel} (${ci.expiry})`, padL + 220, 15);
+    } else if (ci && ci.isExpired) {
+      ctx.fillStyle = '#f59e0b'; ctx.fillText(`95% CI 已到期 (${ci.expiryDateStr || ci.expiry})・已隱藏`, padL + 220, 15);
     }
     if (!reportsData.isVerifiedImport) {
       drawCanvasWatermark(ctx, w, h, `示範快照 ${getSubReportDate('options')}`, 'DEMO SNAPSHOT');
@@ -3239,7 +3386,7 @@
 
     // 13-page checklist
     const doneCount = terminalChecklist.filter(x => x.done).length;
-    document.getElementById('termProgressTxt').textContent = `已完成 ${doneCount} / ${terminalChecklist.length} 模組`;
+    document.getElementById('termProgressTxt').textContent = `進度自評 ${doneCount} / ${terminalChecklist.length}（手動勾選）`;
     const listEl = document.getElementById('terminalChecklist');
     listEl.innerHTML = terminalChecklist.map((m, idx) => `
       <label class="chk-item ${m.done ? 'done' : ''}">
@@ -3256,6 +3403,10 @@
       });
     });
 
+    const eqMeta = document.getElementById('termEqMetaBar');
+    if (eqMeta) eqMeta.textContent = `期間：${t.backtestPeriod || '未能核實'} ｜ 交易次數：${t.totalTrades} 筆 ｜ 成本：${t.costAssumption || '未能核實'}`;
+    const icMeta = document.getElementById('termIcMetaBar');
+    if (icMeta) icMeta.textContent = `評估期間：${t.backtestPeriod || '未能核實'} ｜ 樣本筆數：${t.totalTrades} 筆 ｜ 成本口徑：${t.costAssumption || '未能核實'}`;
     drawEquityChart();
     drawFactorIcChart();
   }
@@ -3375,7 +3526,7 @@
       return;
     }
 
-    const ciTxt = ci ? `95% CI ${ci.low}~${ci.high} (${escapeHtml(ci.expiry)}) ・ ` : '';
+    const ciTxt = (ci && !ci.isExpired) ? `95% CI ${ci.low}~${ci.high}（中心 ${escapeHtml(ci.centerLabel)}・${escapeHtml(ci.expiry)}） ・ ` : (ci && ci.isExpired ? `95% CI 已到期 (${escapeHtml(ci.expiryDateStr || ci.expiry)}) 已隱藏 ・ ` : '');
     document.getElementById('fusionSummaryContent').innerHTML = `
       <div class="kv-list">
         <div class="kv-row"><span class="kv-k">主圖 EOD 日期與狀態</span><span class="kv-v text-cyan">${curD ? `${curD.meta.symbol} [${curD.last.date}]・${curD.regime.label}` : '--'}</span></div>
@@ -3395,10 +3546,10 @@
   function drawFusionRadar() {
     const el = document.getElementById('fusionRadarCanvas');
     if (!el || el.offsetParent === null) return;
-    const { c: ctx, w, h } = prepCanvas(el, 350);
+    const { c: ctx, w, h } = prepCanvas(el, 410);
     ctx.fillStyle = '#090f1c'; ctx.fillRect(0, 0, w, h);
 
-    const cx = w / 2, cy = h / 2 + 10, R = Math.min(w * 0.34, h * 0.36);
+    const cx = w / 2, cy = h / 2 + 12, R = Math.min(w * 0.38, h * 0.38);
     const curD = state.data;
     const nonHsi = Boolean(curD && !isHsiSelected());
     const stale = computeStaleInfo();
@@ -3480,11 +3631,19 @@
   }
 
   function updateOhlcBar(idx) {
-    const { bars, sma20, sma50, meta } = state.data;
+    const { bars, sma20, sma50, atrStopLine, meta } = state.data;
     const b = bars[idx]; if (!b) return;
     const prev = bars[Math.max(0, idx - 1)];
     const dp = prev.close ? ((b.close - prev.close) / prev.close) * 100 : 0;
     const cls = dp >= 0 ? 'text-bull' : 'text-bear';
+    const sv = atrStopLine[idx];
+    let atrHtml = '<span class="ohlc-item" style="color:#f59e0b;"><span class="k" style="color:#f59e0b;">2×ATR防守</span>--</span>';
+    if (sv != null && isFinite(sv)) {
+      const breached = b.close < sv;
+      const diffPct = b.close ? ((sv - b.close) / b.close) * 100 : 0;
+      const sCol = breached ? '#fca5a5' : '#fcd34d';
+      atrHtml = `<span class="ohlc-item" style="color:${sCol};"><span class="k" style="color:${sCol};">2×ATR防守</span><strong>${fmtVal(sv, meta)}</strong> (${diffPct >= 0 ? '+' : '−'}${Math.abs(diffPct).toFixed(2)}%・${breached ? '已跌穿' : '守住'})</span>`;
+    }
     document.getElementById('ohlcBar').innerHTML = `
       <span class="ohlc-item"><strong>${b.date}</strong></span>
       <span class="ohlc-item"><span class="k">O</span>${fmtVal(b.open, meta)}</span>
@@ -3492,8 +3651,9 @@
       <span class="ohlc-item"><span class="k">L</span>${fmtVal(b.low, meta)}</span>
       <span class="ohlc-item"><span class="k">C</span><strong class="${cls}">${fmtVal(b.close, meta)} (${dp >= 0 ? '+' : ''}${dp.toFixed(2)}%)</strong></span>
       <span class="ohlc-item"><span class="k">Vol</span>${fmtVol(b.volume)}</span>
-      <span class="ohlc-item" style="color:#f59e0b;"><span class="k" style="color:#f59e0b;">SMA20</span>${sma20[idx] != null ? fmtVal(sma20[idx], meta) : '--'}</span>
+      <span class="ohlc-item" style="color:#fde047;"><span class="k" style="color:#fde047;">SMA20</span>${sma20[idx] != null ? fmtVal(sma20[idx], meta) : '--'}</span>
       <span class="ohlc-item" style="color:#a78bfa;"><span class="k" style="color:#a78bfa;">SMA50</span>${sma50[idx] != null ? fmtVal(sma50[idx], meta) : '--'}</span>
+      ${atrHtml}
     `;
   }
 
@@ -3530,6 +3690,25 @@
     const rp = document.getElementById('dispRegimePill');
     rp.textContent = d.regime.label; rp.className = `pill ${d.regime.badge}`;
 
+    // ATR-4: Dynamic 2×ATR defense status pill
+    const atrPill = document.getElementById('dispAtrStatusPill');
+    const lastAtrStop = d.atrStopLine[d.bars.length - 1];
+    if (atrPill) {
+      if (lastAtrStop != null && isFinite(lastAtrStop)) {
+        const isBreached = d.last.close < lastAtrStop;
+        const diffPts = lastAtrStop - d.last.close;
+        const diffPct = d.last.close ? (diffPts / d.last.close) * 100 : 0;
+        const sign = diffPct >= 0 ? '+' : '−';
+        atrPill.textContent = isBreached
+          ? `⚠️ 已跌穿 2×ATR 防守帶（${fmtVal(lastAtrStop, m)}・${sign}${Math.abs(diffPct).toFixed(2)}%）`
+          : `🛡️ 守住 2×ATR 防守帶（${fmtVal(lastAtrStop, m)}・${sign}${Math.abs(diffPct).toFixed(2)}%）`;
+        atrPill.className = `pill ${isBreached ? 'atr-pill-breach' : 'atr-pill-hold'}`;
+      } else {
+        atrPill.textContent = '🛡️ 2×ATR 防守帶：未能核實';
+        atrPill.className = 'pill pill-neutral';
+      }
+    }
+
     document.getElementById('dispSource').textContent = `數據來源：${state.sourceLabel}`;
     document.getElementById('dispDate').textContent = d.last.date;
     document.getElementById('dispAtr').textContent = `${fmtVal(d.atrLast, m)} (${((d.atrLast / d.last.close) * 100).toFixed(2)}%)`;
@@ -3553,7 +3732,33 @@
     const evInp = document.getElementById('eventTitle');
     if (evInp) evInp.placeholder = m.market === 'HK_IDX' ? '如：期指月結轉倉 / 政策發佈' : (m.market === 'US_IDX' ? '如：聯儲局議息 / 非農公佈' : `如：${m.symbol} 業績公佈 / 重大消息`);
     document.getElementById('summaryMeta').textContent = `Rule-based・以 ${d.last.date} 數據計算・嚴格區分技術反彈與確認轉勢`;
-    document.getElementById('aiTargetMeta').textContent = `分析對象：${m.symbol} (${m.name}) + 三大專業報告聯合審計・資料日期：${d.last.date}`;
+    // FIX 7: Dynamic AI Insights title & subtitle matching active symbol
+    const hsiSel = isHsiSelected();
+    const aiTitleEl = document.getElementById('aiPanelTitle');
+    const aiSubEl = document.getElementById('aiPanelSub');
+    if (aiTitleEl) {
+      aiTitleEl.textContent = hsiSel
+        ? `✨ AI Technical Insights（^HSI 主圖 + 三報告聯合量化解讀）`
+        : `✨ AI Technical Insights（${m.symbol} 技術面量化解讀・已停用 HSI 三報告）`;
+    }
+    if (aiSubEl) {
+      aiSubEl.textContent = hsiSel
+        ? '安全隔離：僅傳送 ^HSI 技術指標與三報告量化摘要（自動剔除 API Key 與買入紀錄），免費支援本地一鍵生成報告或 BYOK 連線模型。'
+        : `安全隔離：當前為非 ^HSI 標的，只傳送 ${m.symbol} 技術指標與三大指數背景對照（已自動停用 HSI 三報告、剔除 API Key 與買入紀錄）。`;
+    }
+    document.getElementById('aiTargetMeta').textContent = hsiSel
+      ? `分析對象：${m.symbol} (${m.name}) + 三大專業報告聯合審計・EOD 日期：${d.last.date}`
+      : `分析對象：${m.symbol} (${m.name}) 獨立技術分析（已停用 HSI 三報告）・EOD 日期：${d.last.date}`;
+
+    // FIX 3 (BUG): Automatically clear stale AI report content when switching ticker!
+    if (state.lastAiSymbol && state.lastAiSymbol !== m.symbol) {
+      state.lastAiSymbol = null;
+      document.getElementById('aiOutputWrap').innerHTML = `
+        <div class="empty-state" style="border-color:rgba(139,92,246,0.35);">
+          已切換至 <strong>${escapeHtml(m.symbol)} (${escapeHtml(m.name)})</strong>，先前標的的舊報告已自動清除。請點擊上方「⚡ 一鍵生成聯合研究報告」重新生成本標的報告。
+        </div>
+      `;
+    }
 
     if (!document.getElementById('entryDate').value) document.getElementById('entryDate').value = d.last.date;
     if (!document.getElementById('eventDate').value) document.getElementById('eventDate').value = d.last.date;
@@ -3746,8 +3951,10 @@
       futuresOiDirection: o.futuresOiDirection,
       rolloverNextPct: o.rollover.rollPct
     };
-    if (ci) {
-      optPayload.ci95 = { low: ci.low, high: ci.high, method: ci.method, expiry: ci.expiry };
+    if (ci && !ci.isExpired) {
+      optPayload.ci95 = { low: ci.low, high: ci.high, centerBasis: ci.centerLabel, method: ci.method, expiry: ci.expiry, expired: false };
+    } else if (ci && ci.isExpired) {
+      optPayload.ci95Status = `已到期 (${ci.expiry})・已隱藏`;
     }
 
     return {
@@ -3802,7 +4009,7 @@
           <h4>2. 港股牛熊證 + 期權 OI 牆聯合審計</h4>
           <ul>
             <li>牛熊結構 [${escapeHtml(stale.cbbcDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：牛熊街貨比 ${reportsData.cbbc.bullRatioPct.toFixed(1)}% / ${reportsData.cbbc.bearRatioPct.toFixed(1)}%，重貨集中度指數（非概率）<strong>${conc.cappedPct != null ? conc.cappedPct.toFixed(1) + '%' : '未能核實'}</strong>（公式：${conc.formula}）；南向加權主分 +${sb.primaryWeighted.toFixed(2)} 億（原始 +${sb.rawTotal.toFixed(2)} 億）。</li>
-            <li>期權結構 [${escapeHtml(stale.optDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：IV Rank ${o.ivRank}%，${ci ? `95% 置信區間 <strong>${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}</strong>（${escapeHtml(ci.method)}・到期 ${escapeHtml(ci.expiry)}），` : ''}Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
+            <li>期權結構 [${escapeHtml(stale.optDate)}・${reportsData.isVerifiedImport ? '導入快照' : '示範快照'}]：IV Rank ${o.ivRank}%，${(ci && !ci.isExpired) ? `95% 置信區間 <strong>${ci.low.toLocaleString()} ~ ${ci.high.toLocaleString()}</strong>（中心：${escapeHtml(ci.centerLabel)}・${escapeHtml(ci.method)}・到期 ${escapeHtml(ci.expiry)}），` : (ci && ci.isExpired ? `95% 置信區間已於 ${escapeHtml(ci.expiry)} 到期並隱藏，` : '')}Max Pain ${o.maxPain.toLocaleString()}；期貨 OI 方向狀態：<strong>${o.futuresOiDirection === 'UNCLEAR' ? '方向未明（嚴格拒給方向分）' : o.futuresOiDirection}</strong>。</li>
           </ul>
         </div>
         <div class="ai-block">
@@ -3833,6 +4040,7 @@
         </div>
       </div>
     `;
+    state.lastAiSymbol = m.symbol;
     showToast(hsiActive ? '已生成「主圖 + 三報告」聯合量化研究報告' : `已生成 ${m.symbol} 技術報告（已停用 HSI 三報告結論）`);
   }
 
@@ -3860,7 +4068,8 @@
         const j = await res.json(); if (j.error) throw new Error(j.error.message);
         text = j.choices?.[0]?.message?.content || '';
       }
-      wrap.innerHTML = `<div class="ai-block full" style="white-space:pre-wrap;margin-top:8px;"><h4>✨ Live AI 聯合研究報告 (BYOK)</h4><p>${escapeHtml(text)}</p></div>`;
+      state.lastAiSymbol = state.data.meta.symbol;
+      wrap.innerHTML = `<div class="ai-block full" style="white-space:pre-wrap;margin-top:8px;"><h4>✨ AI 量化研究報告 — ${escapeHtml(state.data.meta.symbol)} (BYOK)</h4><p>${escapeHtml(text)}</p></div>`;
     } catch (err) {
       showToast(`Live AI 呼叫失敗（${err.message}），已切換本地報告`, 3500);
       generateLocalJointReport();
@@ -4145,6 +4354,16 @@
       showToast('已清除該 API Key 並更新本機儲存');
     });
   });
+
+  // ATR-6: 2×ATR Defense Band Help Modal
+  const atrHelpModal = document.getElementById('atrHelpModal');
+  const btnAtrHelp = document.getElementById('btnAtrHelp');
+  const btnCloseAtrHelp = document.getElementById('btnCloseAtrHelp');
+  if (btnAtrHelp && atrHelpModal) {
+    btnAtrHelp.addEventListener('click', () => atrHelpModal.classList.add('open'));
+    if (btnCloseAtrHelp) btnCloseAtrHelp.addEventListener('click', () => atrHelpModal.classList.remove('open'));
+    atrHelpModal.addEventListener('click', e => { if (e.target === atrHelpModal) atrHelpModal.classList.remove('open'); });
+  }
 
   // P2-6: Mobile 390px collapsible header drawer
   const mobileMenuBtn = document.getElementById('btnMobileMenu');
