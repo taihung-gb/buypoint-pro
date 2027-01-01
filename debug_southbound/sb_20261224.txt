@@ -1,0 +1,438 @@
+URL: https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261224e.js
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: application/javascript
+BODY-LEN: 8562
+======================================================================
+tabData = [
+	{
+		"id": 0,
+		"date": "2026-12-24",
+		"market": "SSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["59,763.24"]
+							]
+						},
+						{
+							"td": [
+								["3,597,239"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["776.45"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "603259", "WUXI APPTEC", "878,879,608"]
+							]
+						},
+						{
+							"td": [
+								["2", "688256", "CAMBRICON TECHNOLOGIES CORPORATION", "767,380,561"]
+							]
+						},
+						{
+							"td": [
+								["3", "600519", "KWEICHOW MOUTAI", "685,627,136"]
+							]
+						},
+						{
+							"td": [
+								["4", "601899", "ZIJIN MINING", "568,462,071"]
+							]
+						},
+						{
+							"td": [
+								["5", "601398", "INDUSTRIAL AND COMMERCIAL BANK OF CHINA", "516,566,088"]
+							]
+						},
+						{
+							"td": [
+								["6", "600036", "CHINA MERCHANTS BANK", "481,944,863"]
+							]
+						},
+						{
+							"td": [
+								["7", "601100", "JIANGSU HENGLI HYDRAULIC", "463,350,003"]
+							]
+						},
+						{
+							"td": [
+								["8", "601288", "AGRICULTURAL BANK OF CHINA", "456,765,385"]
+							]
+						},
+						{
+							"td": [
+								["9", "603986", "GIGADEVICE SEMICONDUCTOR INC", "426,465,524"]
+							]
+						},
+						{
+							"td": [
+								["10", "600276", "JIANGSU HENGRUI PHARMACEUTICALS", "414,679,657"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 1,
+		"date": "2026-12-24",
+		"market": "SSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["33,976.94"]
+							]
+						},
+						{
+							"td": [
+								["17,434.84"]
+							]
+						},
+						{
+							"td": [
+								["16,542.10"]
+							]
+						},
+						{
+							"td": [
+								["899,333"]
+							]
+						},
+						{
+							"td": [
+								["454,148"]
+							]
+						},
+						{
+							"td": [
+								["445,185"]
+							]
+						},
+						{
+							"td": [
+								["852.84"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "00100", "MINIMAX-W", "1,498,642,168", "1,341,828,188", "2,840,470,356"]
+							]
+						},
+						{
+							"td": [
+								["2", "02513", "Z.AI", "1,002,794,620", "950,235,420", "1,953,030,040"]
+							]
+						},
+						{
+							"td": [
+								["3", "00700", "TENCENT", "853,024,040", "370,485,840", "1,223,509,880"]
+							]
+						},
+						{
+							"td": [
+								["4", "00981", "SMIC", "427,864,710", "569,065,458", "996,930,168"]
+							]
+						},
+						{
+							"td": [
+								["5", "02729", "GALAXIS TECH", "417,827,053", "421,621,061", "839,448,114"]
+							]
+						},
+						{
+							"td": [
+								["6", "01810", "XIAOMI-W", "346,435,564", "486,358,872", "832,794,436"]
+							]
+						},
+						{
+							"td": [
+								["7", "02723", "DEEPZERO", "392,938,080", "379,175,655", "772,113,735"]
+							]
+						},
+						{
+							"td": [
+								["8", "00917", "QUNABOX GROUP", "307,486,755", "306,274,954", "613,761,709"]
+							]
+						},
+						{
+							"td": [
+								["9", "09880", "UBTECH ROBOTICS", "301,809,562", "289,400,485", "591,210,047"]
+							]
+						},
+						{
+							"td": [
+								["10", "00005", "HSBC HOLDINGS", "464,357,640", "91,377,480", "555,735,120"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 2,
+		"date": "2026-12-24",
+		"market": "SZSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["65,149.46"]
+							]
+						},
+						{
+							"td": [
+								["4,076,222"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["1,475.89"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "300308", "ZHONGJI INNOLIGHT", "1,337,722,060"]
+							]
+						},
+						{
+							"td": [
+								["2", "2371", "NAURA TECHNOLOGY GROUP", "1,251,435,443"]
+							]
+						},
+						{
+							"td": [
+								["3", "300502", "EOPTOLINK TECHNOLOGY", "905,143,514"]
+							]
+						},
+						{
+							"td": [
+								["4", "300274", "SUNGROW POWER SUPPLY", "840,498,526"]
+							]
+						},
+						{
+							"td": [
+								["5", "2028", "SIEYUAN ELECTRIC", "795,744,282"]
+							]
+						},
+						{
+							"td": [
+								["6", "2475", "LUXSHARE PRECISION INDUSTRY", "744,308,521"]
+							]
+						},
+						{
+							"td": [
+								["7", "300750", "CONTEMPORARY AMPEREX TECHNOLOGY", "717,594,985"]
+							]
+						},
+						{
+							"td": [
+								["8", "2384", "SUZHOU DONGSHAN PRECISION MANUFACTURING", "670,710,460"]
+							]
+						},
+						{
+							"td": [
+								["9", "300394", "SUZHOU TFC OPTICAL COMMUNICATION", "601,115,126"]
+							]
+						},
+						{
+							"td": [
+								["10", "300433", "LENS TECHNOLOGY", "595,155,273"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 3,
+		"date": "2026-12-24",
+		"market": "SZSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["16,097.59"]
+							]
+						},
+						{
+							"td": [
+								["7,934.34"]
+							]
+						},
+						{
+							"td": [
+								["8,163.25"]
+							]
+						},
+						{
+							"td": [
+								["483,753"]
+							]
+						},
+						{
+							"td": [
+								["262,830"]
+							]
+						},
+						{
+							"td": [
+								["220,923"]
+							]
+						},
+						{
+							"td": [
+								["53.93"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "00100", "MINIMAX-W", "494,273,260", "416,452,290", "910,725,550"]
+							]
+						},
+						{
+							"td": [
+								["2", "02513", "Z.AI", "476,881,720", "428,875,960", "905,757,680"]
+							]
+						},
+						{
+							"td": [
+								["3", "00700", "TENCENT", "337,432,680", "426,137,396", "763,570,076"]
+							]
+						},
+						{
+							"td": [
+								["4", "00981", "SMIC", "197,374,050", "422,752,262", "620,126,312"]
+							]
+						},
+						{
+							"td": [
+								["5", "01810", "XIAOMI-W", "187,241,412", "191,504,811", "378,746,223"]
+							]
+						},
+						{
+							"td": [
+								["6", "09988", "BABA-W", "103,104,635", "182,362,815", "285,467,450"]
+							]
+						},
+						{
+							"td": [
+								["7", "00941", "CHINA MOBILE", "76,554,100", "181,787,100", "258,341,200"]
+							]
+						},
+						{
+							"td": [
+								["8", "06869", "YOFC", "95,094,125", "155,213,217", "250,307,342"]
+							]
+						},
+						{
+							"td": [
+								["9", "02729", "GALAXIS TECH", "114,146,867", "134,099,507", "248,246,374"]
+							]
+						},
+						{
+							"td": [
+								["10", "01548", "GENSCRIPT BIO", "136,855,180", "107,874,617", "244,729,797"]
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+]

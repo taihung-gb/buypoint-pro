@@ -1,0 +1,438 @@
+URL: https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261222e.js
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: application/javascript
+BODY-LEN: 8588
+======================================================================
+tabData = [
+	{
+		"id": 0,
+		"date": "2026-12-22",
+		"market": "SSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["80,834.79"]
+							]
+						},
+						{
+							"td": [
+								["4,546,707"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["2,236.22"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "600519", "KWEICHOW MOUTAI", "1,355,856,451"]
+							]
+						},
+						{
+							"td": [
+								["2", "603259", "WUXI APPTEC", "1,160,605,463"]
+							]
+						},
+						{
+							"td": [
+								["3", "688256", "CAMBRICON TECHNOLOGIES CORPORATION", "921,873,281"]
+							]
+						},
+						{
+							"td": [
+								["4", "603986", "GIGADEVICE SEMICONDUCTOR INC", "921,377,000"]
+							]
+						},
+						{
+							"td": [
+								["5", "601100", "JIANGSU HENGLI HYDRAULIC", "853,023,734"]
+							]
+						},
+						{
+							"td": [
+								["6", "600036", "CHINA MERCHANTS BANK", "796,692,697"]
+							]
+						},
+						{
+							"td": [
+								["7", "688498", "YUANJIE SEMICONDUCTOR TECHNOLOGY", "761,606,670"]
+							]
+						},
+						{
+							"td": [
+								["8", "600900", "CHINA YANGTZE POWER", "715,401,182"]
+							]
+						},
+						{
+							"td": [
+								["9", "600183", "SHENGYI TECHNOLOGY", "700,925,418"]
+							]
+						},
+						{
+							"td": [
+								["10", "601899", "ZIJIN MINING", "684,194,479"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 1,
+		"date": "2026-12-22",
+		"market": "SSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["58,378.70"]
+							]
+						},
+						{
+							"td": [
+								["30,338.47"]
+							]
+						},
+						{
+							"td": [
+								["28,040.23"]
+							]
+						},
+						{
+							"td": [
+								["1,481,900"]
+							]
+						},
+						{
+							"td": [
+								["796,242"]
+							]
+						},
+						{
+							"td": [
+								["685,658"]
+							]
+						},
+						{
+							"td": [
+								["1,154.57"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "02513", "Z.AI", "2,785,373,530", "2,481,107,960", "5,266,481,490"]
+							]
+						},
+						{
+							"td": [
+								["2", "00100", "MINIMAX-W", "2,572,198,124", "2,253,624,832", "4,825,822,956"]
+							]
+						},
+						{
+							"td": [
+								["3", "00981", "SMIC", "1,186,260,140", "1,460,999,346", "2,647,259,486"]
+							]
+						},
+						{
+							"td": [
+								["4", "00700", "TENCENT", "665,210,120", "1,073,702,555", "1,738,912,675"]
+							]
+						},
+						{
+							"td": [
+								["5", "09988", "BABA-W", "848,366,080", "432,169,623", "1,280,535,703"]
+							]
+						},
+						{
+							"td": [
+								["6", "01392", "HQVT", "701,850,630", "505,874,767", "1,207,725,397"]
+							]
+						},
+						{
+							"td": [
+								["7", "06869", "YOFC", "573,910,300", "533,801,956", "1,107,712,256"]
+							]
+						},
+						{
+							"td": [
+								["8", "02687", "ABLE DIGITAL", "560,959,092", "535,841,072", "1,096,800,164"]
+							]
+						},
+						{
+							"td": [
+								["9", "02723", "DEEPZERO", "544,178,410", "552,545,921", "1,096,724,331"]
+							]
+						},
+						{
+							"td": [
+								["10", "01347", "HUA HONG GRACE", "581,130,850", "494,980,800", "1,076,111,650"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 2,
+		"date": "2026-12-22",
+		"market": "SZSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["88,467.97"]
+							]
+						},
+						{
+							"td": [
+								["5,215,536"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["2,473.34"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "300308", "ZHONGJI INNOLIGHT", "2,219,264,329"]
+							]
+						},
+						{
+							"td": [
+								["2", "300750", "CONTEMPORARY AMPEREX TECHNOLOGY", "1,752,377,379"]
+							]
+						},
+						{
+							"td": [
+								["3", "2371", "NAURA TECHNOLOGY GROUP", "1,401,635,719"]
+							]
+						},
+						{
+							"td": [
+								["4", "300502", "EOPTOLINK TECHNOLOGY", "1,198,579,976"]
+							]
+						},
+						{
+							"td": [
+								["5", "2384", "SUZHOU DONGSHAN PRECISION MANUFACTURING", "1,084,100,791"]
+							]
+						},
+						{
+							"td": [
+								["6", "300394", "SUZHOU TFC OPTICAL COMMUNICATION", "904,463,746"]
+							]
+						},
+						{
+							"td": [
+								["7", "2463", "WUS PRINTED CIRCUIT KUNSHAN", "693,957,432"]
+							]
+						},
+						{
+							"td": [
+								["8", "2916", "SHENNAN CIRCUITS", "624,798,120"]
+							]
+						},
+						{
+							"td": [
+								["9", "300476", "VICTORY GIANT TECHNOLOGY HUIZHOU", "554,449,395"]
+							]
+						},
+						{
+							"td": [
+								["10", "158", "SHIJIAZHUANG CHANGSHAN BEIMING TECH", "525,083,436"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 3,
+		"date": "2026-12-22",
+		"market": "SZSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["28,441.78"]
+							]
+						},
+						{
+							"td": [
+								["12,367.53"]
+							]
+						},
+						{
+							"td": [
+								["16,074.25"]
+							]
+						},
+						{
+							"td": [
+								["818,687"]
+							]
+						},
+						{
+							"td": [
+								["403,908"]
+							]
+						},
+						{
+							"td": [
+								["414,779"]
+							]
+						},
+						{
+							"td": [
+								["417.92"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "02513", "Z.AI", "1,007,208,840", "1,148,799,352", "2,156,008,192"]
+							]
+						},
+						{
+							"td": [
+								["2", "00981", "SMIC", "585,311,630", "1,513,619,842", "2,098,931,472"]
+							]
+						},
+						{
+							"td": [
+								["3", "00100", "MINIMAX-W", "836,937,076", "894,409,620", "1,731,346,696"]
+							]
+						},
+						{
+							"td": [
+								["4", "09988", "BABA-W", "290,238,830", "687,618,105", "977,856,935"]
+							]
+						},
+						{
+							"td": [
+								["5", "00700", "TENCENT", "302,120,980", "517,727,764", "819,848,744"]
+							]
+						},
+						{
+							"td": [
+								["6", "01347", "HUA HONG GRACE", "203,158,650", "319,256,665", "522,415,315"]
+							]
+						},
+						{
+							"td": [
+								["7", "06869", "YOFC", "224,644,975", "283,204,748", "507,849,723"]
+							]
+						},
+						{
+							"td": [
+								["8", "01548", "GENSCRIPT BIO", "192,939,220", "274,805,072", "467,744,292"]
+							]
+						},
+						{
+							"td": [
+								["9", "00939", "CCB", "111,952,180", "308,633,230", "420,585,410"]
+							]
+						},
+						{
+							"td": [
+								["10", "01398", "ICBC", "241,844,495", "172,552,100", "414,396,595"]
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+]

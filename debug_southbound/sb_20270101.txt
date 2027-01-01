@@ -1,0 +1,438 @@
+URL: https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20270101e.js
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: application/javascript
+BODY-LEN: 6811
+======================================================================
+tabData = [
+	{
+		"id": 0,
+		"date": "2027-01-01",
+		"market": "SSE Northbound",
+		"tradingDay": 0,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["2", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["3", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["4", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["5", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["6", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["7", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["8", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["9", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["10", "-", "-", "-"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 1,
+		"date": "2027-01-01",
+		"market": "SSE Southbound",
+		"tradingDay": 0,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["2", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["3", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["4", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["5", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["6", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["7", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["8", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["9", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["10", "-", "-", "-", "-", "-"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 2,
+		"date": "2027-01-01",
+		"market": "SZSE Northbound",
+		"tradingDay": 0,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["2", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["3", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["4", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["5", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["6", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["7", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["8", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["9", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["10", "-", "-", "-"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 3,
+		"date": "2027-01-01",
+		"market": "SZSE Southbound",
+		"tradingDay": 0,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						},
+						{
+							"td": [
+								["-"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["2", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["3", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["4", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["5", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["6", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["7", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["8", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["9", "-", "-", "-", "-", "-"]
+							]
+						},
+						{
+							"td": [
+								["10", "-", "-", "-", "-", "-"]
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+]

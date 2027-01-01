@@ -1,0 +1,78 @@
+{
+  "attemptedAtHkt": "2027-01-02 04:10 HKT",
+  "succeeded": false,
+  "attempts": [
+    {
+      "date": "2027-01-01",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20270101e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20270101.txt",
+      "bodyLen": 6811
+    },
+    {
+      "date": "2026-12-31",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261231e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261231.txt",
+      "bodyLen": 8532
+    },
+    {
+      "date": "2026-12-30",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261230e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261230.txt",
+      "bodyLen": 8504
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261229e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261229.txt",
+      "bodyLen": 8558
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261228e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261228.txt",
+      "bodyLen": 8546
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261225e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261225.txt",
+      "bodyLen": 6811
+    },
+    {
+      "date": "2026-12-24",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261224e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261224.txt",
+      "bodyLen": 8562
+    },
+    {
+      "date": "2026-12-23",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261223e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261223.txt",
+      "bodyLen": 8544
+    },
+    {
+      "date": "2026-12-22",
+      "url": "https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261222e.js",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_southbound/sb_20261222.txt",
+      "bodyLen": 8588
+    }
+  ]
+}

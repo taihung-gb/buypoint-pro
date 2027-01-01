@@ -1,0 +1,10 @@
+{
+  "fetchStatus": "failed_no_real_data",
+  "isRealData": false,
+  "source": "HKEX 港股通每日數據 (滬+深)",
+  "sourceUrl": null,
+  "asOfDate": null,
+  "fetchedAtHkt": null,
+  "lastAttemptAtHkt": "2027-01-02 04:10 HKT",
+  "errorMessage": "HKEX 港股通抓取失敗（OK），且尚無歷史真實數據。詳見 debug_southbound/fetch_log.json。"
+}

@@ -1,0 +1,95 @@
+{
+  "fetchStatus": "ok",
+  "isRealData": true,
+  "source": "HKEX 恒指期權每日市場報告 (hsio)",
+  "sourceUrl": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/hsio261231.htm",
+  "asOfDate": "2026-12-31",
+  "fetchedAtHkt": "2027-01-02 04:10 HKT",
+  "lastAttemptAtHkt": "2027-01-02 04:10 HKT",
+  "ivRank": null,
+  "ivRankNote": "歷史樣本僅 1 日（需 ≥5 日方計算 IV Rank，不編造）",
+  "ivHistory": [
+    {
+      "date": "2026-12-31",
+      "ivPct": 17.0
+    }
+  ],
+  "spotRef": 22773.48,
+  "ivPct": 17.0,
+  "pcrOi": 1.44,
+  "maxPain": 22800,
+  "putCallParityBasis": 29,
+  "ci95Low": 20672,
+  "ci95High": 24875,
+  "ci95Method": "BS 隱含波幅 ATM IV(17.0%)×√(28/365)×1.96σ",
+  "ci95Expiry": "2027-01-28 (JAN-27 結算)",
+  "ci95CenterLabel": "現貨收市 22,773（2026-12-31）",
+  "futuresOiDirection": "UNCLEAR",
+  "breakevenPopPct": null,
+  "uoaAlert": "24,000 Call OI 變動 +102 張；22,400 Put OI 變動 +27 張（HKEX JAN-27）",
+  "strikes": [
+    {
+      "strike": 21800,
+      "callOi": 32,
+      "putOi": 557
+    },
+    {
+      "strike": 22000,
+      "callOi": 278,
+      "putOi": 804
+    },
+    {
+      "strike": 22200,
+      "callOi": 117,
+      "putOi": 877
+    },
+    {
+      "strike": 22400,
+      "callOi": 308,
+      "putOi": 872
+    },
+    {
+      "strike": 22600,
+      "callOi": 375,
+      "putOi": 421
+    },
+    {
+      "strike": 22800,
+      "callOi": 502,
+      "putOi": 213
+    },
+    {
+      "strike": 23000,
+      "callOi": 776,
+      "putOi": 547
+    },
+    {
+      "strike": 23200,
+      "callOi": 407,
+      "putOi": 122
+    },
+    {
+      "strike": 23400,
+      "callOi": 226,
+      "putOi": 129
+    },
+    {
+      "strike": 23600,
+      "callOi": 568,
+      "putOi": 63
+    },
+    {
+      "strike": 23800,
+      "callOi": 436,
+      "putOi": 68
+    }
+  ],
+  "rollover": {
+    "nearLabel": "JAN-27 (近月)",
+    "nextLabel": "FEB-27 (下月)",
+    "nearOi": 24515,
+    "nextOi": 7324,
+    "rollPct": 23.0
+  },
+  "errorMessage": null
+}

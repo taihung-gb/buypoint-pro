@@ -1,0 +1,162 @@
+{
+  "fetchStatus": "ok",
+  "isRealData": true,
+  "source": "GitHub Actions 由 market_data.json (^HSI EOD) 自動重算",
+  "asOfDate": "2026-12-31",
+  "computedAtHkt": "2027-01-02 04:10 HKT",
+  "updateMethod": "GitHub Actions 每日自動讀取 market_data.json (^HSI 日線) 執行因果 Walk-Forward 回測與 T+5 Spearman IC 計算",
+  "updateFrequency": "每交易日港股盤後（19:15 / 21:30 HKT）自動重算",
+  "version": "HSI Futures Research Terminal (EOD Auto-Recompute)",
+  "regimeSummary": "中性震盪結構・等待突破確認",
+  "strategyName": "PA-Adaptive HullMA(20) + 2×ATR(14) Trailing Stop（日線多頭）",
+  "backtestPeriod": "2025-10-02 ~ 2026-12-31（IS/OOS 60/40）",
+  "costAssumption": "雙邊 3 點滑點＋HK$60 佣金/張（小恒指 HK$10/點口徑）",
+  "benchmark": "^HSI Buy & Hold -16.54%（同期間基準）",
+  "icSamplePeriod": "2025-10-02 ~ 2026-12-23（303 個交易日）",
+  "icHorizon": "T+5 交易日前瞻收益（Spearman 秩相關）",
+  "icSignificance": "雙門檻 |IC| ≥ 0.04 且 |t-stat| ≥ 1.96 (p < 0.05)",
+  "totalTrades": 16,
+  "cumReturnPct": -15.68,
+  "cumPnlHkd": -44633.3,
+  "oosSharpe": 0.43,
+  "maxDrawdownPct": -19.09,
+  "looReturnPct": -22.96,
+  "equityCurve": [
+    {
+      "step": "10-02",
+      "isEq": 100.0,
+      "oosEq": null,
+      "looEq": 100.0,
+      "dd": 0.0
+    },
+    {
+      "step": "11-10",
+      "isEq": 93.69,
+      "oosEq": null,
+      "looEq": 93.69,
+      "dd": -6.31
+    },
+    {
+      "step": "12-15",
+      "isEq": 89.56,
+      "oosEq": null,
+      "looEq": 89.56,
+      "dd": -10.44
+    },
+    {
+      "step": "01-22",
+      "isEq": 91.33,
+      "oosEq": null,
+      "looEq": 91.33,
+      "dd": -8.67
+    },
+    {
+      "step": "03-03",
+      "isEq": 90.2,
+      "oosEq": null,
+      "looEq": 90.2,
+      "dd": -9.8
+    },
+    {
+      "step": "04-10",
+      "isEq": 87.37,
+      "oosEq": null,
+      "looEq": 87.37,
+      "dd": -12.63
+    },
+    {
+      "step": "05-18",
+      "isEq": 85.45,
+      "oosEq": null,
+      "looEq": 85.45,
+      "dd": -14.55
+    },
+    {
+      "step": "06-24",
+      "isEq": 80.91,
+      "oosEq": 80.91,
+      "looEq": 80.91,
+      "dd": -19.09
+    },
+    {
+      "step": "07-30",
+      "isEq": null,
+      "oosEq": 80.91,
+      "looEq": 80.91,
+      "dd": -19.09
+    },
+    {
+      "step": "09-03",
+      "isEq": null,
+      "oosEq": 86.72,
+      "looEq": 79.23,
+      "dd": -13.28
+    },
+    {
+      "step": "10-09",
+      "isEq": null,
+      "oosEq": 84.92,
+      "looEq": 77.59,
+      "dd": -15.08
+    },
+    {
+      "step": "11-16",
+      "isEq": null,
+      "oosEq": 85.28,
+      "looEq": 77.92,
+      "dd": -14.72
+    },
+    {
+      "step": "12-21",
+      "isEq": null,
+      "oosEq": 84.32,
+      "looEq": 77.04,
+      "dd": -15.68
+    },
+    {
+      "step": "12-30",
+      "isEq": null,
+      "oosEq": 84.32,
+      "looEq": 77.04,
+      "dd": -15.68
+    }
+  ],
+  "factorICs": [
+    {
+      "name": "SMA50 結構",
+      "ic": -0.238,
+      "tStat": -4.25,
+      "passed": true
+    },
+    {
+      "name": "2×ATR 波幅比",
+      "ic": -0.225,
+      "tStat": -4.01,
+      "passed": true
+    },
+    {
+      "name": "HullMA 斜率",
+      "ic": -0.21,
+      "tStat": -3.72,
+      "passed": true
+    },
+    {
+      "name": "10日動量",
+      "ic": -0.205,
+      "tStat": -3.63,
+      "passed": true
+    },
+    {
+      "name": "RSI14 反轉",
+      "ic": 0.183,
+      "tStat": 3.24,
+      "passed": true
+    },
+    {
+      "name": "SMA20 偏離",
+      "ic": -0.13,
+      "tStat": -2.28,
+      "passed": true
+    }
+  ]
+}

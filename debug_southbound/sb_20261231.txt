@@ -1,0 +1,438 @@
+URL: https://www.hkex.com.hk/eng/csm/DailyStat/data_tab_daily_20261231e.js
+STATUS: 200
+NOTE: OK
+CONTENT-TYPE: application/javascript
+BODY-LEN: 8532
+======================================================================
+tabData = [
+	{
+		"id": 0,
+		"date": "2026-12-31",
+		"market": "SSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["76,727.11"]
+							]
+						},
+						{
+							"td": [
+								["4,547,203"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["2,184.55"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "601899", "ZIJIN MINING", "2,132,692,833"]
+							]
+						},
+						{
+							"td": [
+								["2", "603993", "CMOC GROUP", "1,314,452,405"]
+							]
+						},
+						{
+							"td": [
+								["3", "600519", "KWEICHOW MOUTAI", "923,029,431"]
+							]
+						},
+						{
+							"td": [
+								["4", "603259", "WUXI APPTEC", "888,297,232"]
+							]
+						},
+						{
+							"td": [
+								["5", "600036", "CHINA MERCHANTS BANK", "727,702,482"]
+							]
+						},
+						{
+							"td": [
+								["6", "601288", "AGRICULTURAL BANK OF CHINA", "716,522,427"]
+							]
+						},
+						{
+							"td": [
+								["7", "688256", "CAMBRICON TECHNOLOGIES CORPORATION", "679,897,630"]
+							]
+						},
+						{
+							"td": [
+								["8", "601398", "INDUSTRIAL AND COMMERCIAL BANK OF CHINA", "597,253,441"]
+							]
+						},
+						{
+							"td": [
+								["9", "688041", "HYGON INFORMATION TECHNOLOGY", "548,226,726"]
+							]
+						},
+						{
+							"td": [
+								["10", "603986", "GIGADEVICE SEMICONDUCTOR INC", "538,672,868"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 1,
+		"date": "2026-12-31",
+		"market": "SSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["31,472.37"]
+							]
+						},
+						{
+							"td": [
+								["18,679.00"]
+							]
+						},
+						{
+							"td": [
+								["12,793.37"]
+							]
+						},
+						{
+							"td": [
+								["766,558"]
+							]
+						},
+						{
+							"td": [
+								["414,574"]
+							]
+						},
+						{
+							"td": [
+								["351,984"]
+							]
+						},
+						{
+							"td": [
+								["1,718.16"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "00100", "MINIMAX-W", "1,236,179,272", "1,266,904,364", "2,503,083,636"]
+							]
+						},
+						{
+							"td": [
+								["2", "02513", "Z.AI", "811,014,360", "599,617,060", "1,410,631,420"]
+							]
+						},
+						{
+							"td": [
+								["3", "02800", "TRACKER FUND", "1,243,798,580", "79,860", "1,243,878,440"]
+							]
+						},
+						{
+							"td": [
+								["4", "01288", "ABC", "797,737,160", "113,012,185", "910,749,345"]
+							]
+						},
+						{
+							"td": [
+								["5", "02899", "ZIJIN MINING", "675,202,300", "227,994,372", "903,196,672"]
+							]
+						},
+						{
+							"td": [
+								["6", "00700", "TENCENT", "576,468,320", "283,355,520", "859,823,840"]
+							]
+						},
+						{
+							"td": [
+								["7", "02723", "DEEPZERO", "394,942,632", "398,239,739", "793,182,371"]
+							]
+						},
+						{
+							"td": [
+								["8", "00883", "CNOOC", "450,100,780", "304,791,576", "754,892,356"]
+							]
+						},
+						{
+							"td": [
+								["9", "09988", "BABA-W", "370,931,415", "362,151,080", "733,082,495"]
+							]
+						},
+						{
+							"td": [
+								["10", "03988", "BANK OF CHINA", "626,068,455", "32,344,415", "658,412,870"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 2,
+		"date": "2026-12-31",
+		"market": "SZSE Northbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Total Trade Count", "DQB", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["79,475.73"]
+							]
+						},
+						{
+							"td": [
+								["4,895,586"]
+							]
+						},
+						{
+							"td": [
+								["999,999,999"]
+							]
+						},
+						{
+							"td": [
+								["2,790.70"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "300454", "SANGFOR TECHNOLOGIES INC", "1,525,360,462"]
+							]
+						},
+						{
+							"td": [
+								["2", "300750", "CONTEMPORARY AMPEREX TECHNOLOGY", "1,449,929,113"]
+							]
+						},
+						{
+							"td": [
+								["3", "2475", "LUXSHARE PRECISION INDUSTRY", "1,207,123,085"]
+							]
+						},
+						{
+							"td": [
+								["4", "300308", "ZHONGJI INNOLIGHT", "1,133,576,110"]
+							]
+						},
+						{
+							"td": [
+								["5", "2371", "NAURA TECHNOLOGY GROUP", "912,131,023"]
+							]
+						},
+						{
+							"td": [
+								["6", "333", "MIDEA GROUP", "653,109,233"]
+							]
+						},
+						{
+							"td": [
+								["7", "300017", "WANGSU SCIENCE AND TECHNOLOGY", "651,388,775"]
+							]
+						},
+						{
+							"td": [
+								["8", "2384", "SUZHOU DONGSHAN PRECISION MANUFACTURING", "638,848,239"]
+							]
+						},
+						{
+							"td": [
+								["9", "300502", "EOPTOLINK TECHNOLOGY", "598,045,366"]
+							]
+						},
+						{
+							"td": [
+								["10", "2439", "VENUSTECH GROUP INC", "535,706,238"]
+							]
+						}
+					]
+				}
+			}
+		]
+	},
+	{
+		"id": 3,
+		"date": "2026-12-31",
+		"market": "SZSE Southbound",
+		"tradingDay": 1,
+		"content": [
+			{
+				"style": 1,
+				"table": {
+					"classname": "tradingTable",
+					"schema": [
+						["Total Turnover", "Buy Turnover", "Sell Turnover", "Total Trade Count", "Buy Trade Count", "Sell Trade Count", "ETF Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["20,305.68"]
+							]
+						},
+						{
+							"td": [
+								["13,106.85"]
+							]
+						},
+						{
+							"td": [
+								["7,198.83"]
+							]
+						},
+						{
+							"td": [
+								["474,561"]
+							]
+						},
+						{
+							"td": [
+								["278,640"]
+							]
+						},
+						{
+							"td": [
+								["195,921"]
+							]
+						},
+						{
+							"td": [
+								["77.31"]
+							]
+						}
+					]
+				}
+			},
+			{
+				"style": 2,
+				"table": {
+					"classname": "top10Table",
+					"schema": [
+						["Rank", "Stock Code", "Stock Name", "Buy Turnover", "Sell Turnover", "Total Turnover"]
+					],
+					"tr": [
+						{
+							"td": [
+								["1", "01398", "ICBC", "1,859,879,430", "197,083,830", "2,056,963,260"]
+							]
+						},
+						{
+							"td": [
+								["2", "01288", "ABC", "1,190,842,595", "321,809,590", "1,512,652,185"]
+							]
+						},
+						{
+							"td": [
+								["3", "00700", "TENCENT", "521,923,960", "762,827,578", "1,284,751,538"]
+							]
+						},
+						{
+							"td": [
+								["4", "00939", "CCB", "1,090,520,660", "55,104,940", "1,145,625,600"]
+							]
+						},
+						{
+							"td": [
+								["5", "00100", "MINIMAX-W", "414,226,274", "432,251,560", "846,477,834"]
+							]
+						},
+						{
+							"td": [
+								["6", "02513", "Z.AI", "326,890,880", "260,788,115", "587,678,995"]
+							]
+						},
+						{
+							"td": [
+								["7", "02899", "ZIJIN MINING", "503,902,300", "35,792,120", "539,694,420"]
+							]
+						},
+						{
+							"td": [
+								["8", "00981", "SMIC", "197,866,730", "156,064,172", "353,930,902"]
+							]
+						},
+						{
+							"td": [
+								["9", "03690", "MEITUAN-W", "164,817,485", "165,060,050", "329,877,535"]
+							]
+						},
+						{
+							"td": [
+								["10", "09988", "BABA-W", "223,657,215", "102,008,001", "325,665,216"]
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+]

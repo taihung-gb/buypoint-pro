@@ -1,0 +1,22 @@
+{
+  "attemptedAtHkt": "2027-01-02 04:10 HKT",
+  "succeeded": true,
+  "attempts": [
+    {
+      "date": "2027-01-01",
+      "url": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/hsio270101.htm",
+      "status": 404,
+      "note": "HTTP 404: Not Found",
+      "debugFile": "debug_options/hsio270101.txt",
+      "bodyLen": 2578
+    },
+    {
+      "date": "2026-12-31",
+      "url": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/hsio261231.htm",
+      "status": 200,
+      "note": "OK",
+      "debugFile": "debug_options/hsio261231.txt",
+      "bodyLen": 343706
+    }
+  ]
+}
