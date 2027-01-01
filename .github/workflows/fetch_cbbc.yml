@@ -1,0 +1,58 @@
+name: Fetch HK CBBC Street Inventory (All 4 Sources)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'fetch_cbbc_data.py'
+      - '.github/workflows/fetch_cbbc.yml'
+  schedule:
+    # Mon-Fri 17:45 HKT (09:45 UTC), 18:20 HKT (10:20 UTC), 22:15 HKT (14:15 UTC for BOCI 22:00 update)
+    - cron: '45 9 * * 1-5'
+    - cron: '20 10 * * 1-5'
+    - cron: '15 14 * * 1-5'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-cbbc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run 4-source CBBC fetcher (CITIC, UBS, JPM, BOCI)
+        run: python fetch_cbbc_data.py
+
+      - name: Commit cbbc_data.json and per-source debug_cbbc logs
+        run: |
+          if [ -z "$(git status --porcelain cbbc_data.json debug_cbbc)" ]; then
+            echo "No changes in cbbc_data.json or debug_cbbc"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cbbc_data.json debug_cbbc
+          git commit -m "chore: update 4-source cbbc_data.json and debug_cbbc logs"
+          git push
+```[span_1](start_span)[span_1](end_span)
+
+---
+
+### 建立步驟（免下載、免開檔）
+
+1. 打開你的 GitHub 專案 `buypoint-pro` → 點擊上方 **Actions** 分頁 → 按右上角 **New workflow** → 點選頂部藍色連結 **set up a workflow yourself**。
+   * *驗證：* 畫面進入編輯器，上方路徑欄顯示 `buypoint-pro / .github / workflows / main.yml`。
+2. 只把最右邊的檔名 `main.yml` 改成全小寫 **`fetch_cbbc.yml`**（前面 `.github/workflows/` 保持不動，尾端不要多留空格）。
+   * *驗證：* 路徑欄顯示為 `buypoint-pro / .github / workflows / fetch_cbbc.yml`。
+3. 複製上方程式碼區塊的全部內容貼入編輯框，按右上角綠色 **Commit changes...** 提交到 `main` 分支。
+   * *驗證：* 提交後切回 **Actions** 分頁，左側清單會出現 **Fetch HK CBBC Street Inventory (All 4 Sources)**[span_2](start_span)[span_2](end_span)，且右側會在數秒內自動開始執行（黃點旋轉，約 30 秒後轉為綠色勾號 ✓，同時根目錄產生 `cbbc_data.json` 與 `debug_cbbc/` 資料夾[span_3](start_span)[span_3](end_span)）。
+
+> 提醒：`fetch_cbbc_data.py` 必須先上載到專案根目錄（與 `index.html` 同層），否則 Workflow 執行時會找不到檔案[span_4](start_span)[span_4](end_span)。如果你連 `fetch_cbbc_data.py` 也無法打開，同樣可以直接點 **Add file → Upload files** 整檔上載（毋須先打開），或叫我直接貼出純文字版給你複製。
+
+http://googleusercontent.com/lmdx_content/CHAAqjokuzDKIEGpmibwBFiblDwgqmadwarVMdYOIiNDubBFloqqHCYbzhgMWCEBEBzGkwScpHpzmVwRsvVOfdLbFKvvFOpaXiFgFSZEyGhaquGEMKNWECqsXtoSnnABRVlOQlFXaQaEAklgmUSzlclJTaFvgFUBHJXRtgZMuHecbiAXgAmYnwJQXdxOYtktelDwQftNDzZsbKJammZUHDZctPUinBBveDQgEZksVjjYScYxqQJjkpbFKKCTIOwpVKKykDWbgJtvEWimEYXcrejRRuDaARKAggwhFINYnDzfnxgPgsLrMCvkDEWGHePvkpEhMGmQaHQAOFPmmpxQcYrLiZIpLD903386
