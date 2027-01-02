@@ -4516,21 +4516,22 @@
     const mCbbc = stale.modules.cbbc, mOpt = stale.modules.options, mTerm = stale.modules.terminal;
     // Req 3: Only grey out the ENTIRE radar if non-HSI or ALL 3 modules are stale!
     const isAllGreyed = nonHsi || stale.allStale;
-    const freshCount = (mCbbc.stale ? 0 : 1) + (mOpt.stale ? 0 : 1) + (mTerm.stale ? 0 : 1);
+    const _sbReal = Boolean(reportsData.southboundIsRealAuto);
+    const freshCount = (mCbbc.stale ? 0 : 1) + (mOpt.stale ? 0 : 1) + (mTerm.stale ? 0 : 1) + (_sbReal ? 1 : 0);
 
     const techScore = curD ? Math.max(15, Math.min(95, 50 + curD.netScore * 12)) : 50;
     const conc = getHeavyZoneConcentration();
     const cbbcScore = conc.cappedPct != null ? Math.min(90, conc.cappedPct) : 0;
     const optScore = reportsData.options.futuresOiDirection === 'UNCLEAR' ? 45 : 72;
     const termScore = Math.max(10, Math.min(92, Math.round(reportsData.terminal.oosSharpe * 50)));
-    const hygieneScore = freshCount === 3 ? 90 : (freshCount === 2 ? 62 : (freshCount === 1 ? 38 : 15));
+    const hygieneScore = freshCount === 4 ? 90 : (freshCount === 3 ? 68 : (freshCount === 2 ? 48 : (freshCount === 1 ? 30 : 15)));
 
     const axes = [
       { label: `技術趨勢 (${nonHsi ? '--' : techScore})`, val: nonHsi ? 15 : techScore, locked: nonHsi },
       { label: nonHsi ? '重貨集中度 (--)' : (mCbbc.stale ? '重貨集中度 (過期鎖定)' : `重貨集中度 (${cbbcScore.toFixed(0)})`), val: (nonHsi || mCbbc.stale) ? 0 : cbbcScore, locked: nonHsi || mCbbc.stale },
       { label: nonHsi ? '期權結構 (--)' : (mOpt.stale ? '期權結構 (過期鎖定)' : `期權結構 (${optScore})`), val: (nonHsi || mOpt.stale) ? 0 : optScore, locked: nonHsi || mOpt.stale },
       { label: nonHsi ? '終端回測 (--)' : (mTerm.stale ? '終端回測 (過期鎖定)' : `終端回測 (${termScore})`), val: (nonHsi || mTerm.stale) ? 0 : termScore, locked: nonHsi || mTerm.stale },
-      { label: `時效風控 (${nonHsi ? '--' : `${freshCount}/3`})`, val: nonHsi ? 15 : hygieneScore, locked: nonHsi || stale.locked }
+      { label: `時效風控 (${nonHsi ? '--' : `${freshCount}/4`})`, val: nonHsi ? 15 : hygieneScore, locked: nonHsi || stale.locked }
     ];
 
     // Concentric Rings + Numeric Scale Ticks (25 / 50 / 75 / 100)
